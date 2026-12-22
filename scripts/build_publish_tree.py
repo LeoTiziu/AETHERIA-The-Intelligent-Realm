@@ -16,7 +16,7 @@ R = "runs/MORSM_MASTER_CONTINUATION"
 
 COPY = [  # (origem relativa à raiz de pesquisa, padrões, destino relativo)
     ("AETHERIA", ["aetheria/*.py", "bi/app.py", "docs/*.md", "models/*", "prompts/*", "examples/*", "assets/*", "scripts/*.py", "tests/*.py", ".streamlit/config.toml", "aeth.cmd", "pyproject.toml",
-                  "openapi.json", "README.md", "realm/*.*", "realm/img/*.*", "realm/img/sprites/*.*"], ""),
+                  "openapi.json", "README.md", "realm/*.*", "realm/img/*.*", "realm/img/sprites/*.*", "assets/screens/*.png"], ""),
     ("morsm_ai", ["**/*.py", "**/*.md", "static/STATIC_CONFIG.json", "static/versions/**/*.json"], "morsm_ai"),
     ("config", ["morsm.yaml"], "config"),
     ("runs/08B1R_CONTEXTUAL_POLICY_ENGINE/models", ["P11_FROZEN.joblib", "P11_FROZEN_PARAMS.json"], "runs/08B1R_CONTEXTUAL_POLICY_ENGINE/models"),
