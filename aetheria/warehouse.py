@@ -22,7 +22,7 @@ DB = AETH / "bi" / "results_warehouse.sqlite"
 REG = AETH / "registry"
 HIST = REG / "results_history.jsonl"
 MANUAL = REG / "manual_results.jsonl"
-POLICY_MODEL = {"P11": "aetheria-trim-1", "P11G": "aetheria-guard-1", "M1": "aetheria-lossless-0", "M0": "aetheria-passthrough"}
+POLICY_MODEL = {"P11": "merlyn-1", "P11G": "aelyn-1", "M1": "forge-1", "M0": "passthrough"}
 STATE_KEYS = ("estado", "estado_regra_pre_registrada", "status", "verdict_A1_REL", "rotulo", "decisao")
 
 

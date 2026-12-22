@@ -26,7 +26,7 @@
 
 ## Aliases de modelo
 
-`auto` (padrão do Static ativo, hoje trim-1), `trim`, `guard`, `lossless`, `passthrough`.
+`auto` (padrão do Static ativo, hoje merlyn-1), `merlyn`, `aelyn`, `forge`, `passthrough`. Os nomes antigos (`trim`, `guard`, `lossless` e `aetheria-*`) continuam valendo como apelidos.
 
 ## Saídas reais
 

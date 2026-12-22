@@ -31,10 +31,10 @@ O AETHERIA decide, por requisição, a compressão mais barata que o preditor co
 
 | Modelo | Uso |
 |---|---|
-| `aetheria-trim-1` | padrão; o mais econômico |
-| `aetheria-guard-1` | mais seguro em diffs e contextos mistos, menos econômico |
-| `aetheria-lossless-0` | só compressão sem perdas |
-| `aetheria-passthrough` | sem compressão |
+| `merlyn-1` | a inteligência: padrão e o mais econômico |
+| `aelyn-1` | a guardiã: mais segura em diffs e contextos mistos, menos econômica |
+| `forge-1` | o engenheiro: só compressão sem perdas |
+| `passthrough` | sem compressão |
 
 ## Regras
 - A economia informada é contrafactual: é a comparação com o contexto completo, sem fazer a segunda chamada.

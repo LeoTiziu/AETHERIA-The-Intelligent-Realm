@@ -9,7 +9,7 @@ def spec() -> dict:
     req = {"type": "object", "required": ["context", "question"], "properties": {
         "context": {"type": "string", "description": "contexto bruto (código, logs, JSON, diff, documento…)"},
         "question": {"type": "string", "description": "pergunta/tarefa sobre o contexto"},
-        "model": {"type": "string", "description": "aetheria-trim-1 | aetheria-guard-1 | aetheria-lossless-0 | aetheria-passthrough | auto", "default": "auto"},
+        "model": {"type": "string", "description": "merlyn-1 | aelyn-1 | forge-1 | passthrough | auto", "default": "auto"},
         "origin": {"type": "string", "enum": ["synthetic", "benchmark", "replay", "real_world"], "default": "real_world"},
         "project": {"type": "string", "description": "id do projeto (gravado só como HMAC)"}, "session": {"type": "string", "description": "id da sessão (HMAC)"},
         "llm_model": {"type": "string", "description": "/v1/chat: modelo Ollama local (padrão qwen2.5-coder:7b)"},

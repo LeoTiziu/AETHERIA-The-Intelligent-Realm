@@ -1,12 +1,12 @@
 [
  {
-  "id": "aetheria-trim-1",
+  "id": "merlyn-1",
   "object": "model",
   "owned_by": "aetheria-local",
   "policy": "P11",
   "status": "champion",
   "realm": "MERLYN — The Intelligence",
-  "summary": "Escolhe, por requisição, a compressão estrutural com recovery mais barata que o preditor considera segura; OOD → compressão sem perdas; inviável → contexto completo.",
+  "summary": "A inteligência: escolhe, por requisição, a compressão estrutural com recovery mais barata que o preditor considera segura; OOD → compressão sem perdas; inviável → contexto completo.",
   "scope": "famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real",
   "evidence": [
    {
@@ -57,13 +57,13 @@
   ]
  },
  {
-  "id": "aetheria-guard-1",
+  "id": "aelyn-1",
   "object": "model",
   "owned_by": "aetheria-local",
   "policy": "P11G",
   "status": "robust_challenger",
   "realm": "AELYN — The Guardian",
-  "summary": "trim-1 com fallback ao contexto completo para diffs (git_diff) e contextos mistos; mais segura nesses tipos, menos econômica.",
+  "summary": "A guardiã: merlyn-1 com fallback ao contexto completo para diffs (git_diff) e contextos mistos; mais segura nesses tipos, menos econômica.",
   "scope": "famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real",
   "evidence": [
    {
@@ -105,13 +105,13 @@
   ]
  },
  {
-  "id": "aetheria-lossless-0",
+  "id": "forge-1",
   "object": "model",
   "owned_by": "aetheria-local",
   "policy": "M1",
   "status": "baseline",
   "realm": "FORGE — The Engineer",
-  "summary": "Compressão sem perdas (L0) apenas; economia pequena.",
+  "summary": "O engenheiro: só compressão sem perdas (L0). Determinístico e sem risco de perda de informação; economia pequena.",
   "scope": "famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real",
   "evidence": [
    {
@@ -131,7 +131,7 @@
   ]
  },
  {
-  "id": "aetheria-passthrough",
+  "id": "passthrough",
   "object": "model",
   "owned_by": "aetheria-local",
   "policy": "M0",

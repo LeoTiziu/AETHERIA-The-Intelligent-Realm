@@ -21,7 +21,7 @@ def ci(engine, n: int = 40, seed: int = 0) -> dict:
     fails, k = [], 0
     for r in S.itertuples():
         c = cases[r.case_id]
-        o = engine.optimize(c["context"], c["question"], model="aetheria-trim-1", origin="synthetic")
+        o = engine.optimize(c["context"], c["question"], model="merlyn-1", origin="synthetic")
         row = P.loc[f"DEV__{r.case_id}__P11"]
         ok = o["action"] == r.acao_P11 and o["ood"] == bool(r.ood_flag) and o["prompt_sha256"] == row.prompt_sha256 and o["usage"]["input_tokens_logical"] == int(row.T_in_expected)
         k += 1
@@ -29,7 +29,7 @@ def ci(engine, n: int = 40, seed: int = 0) -> dict:
             fails.append({"fixture": "10ROB", "case_id": r.case_id, "esperado": r.acao_P11, "obtido": o["action"]})
     for r in D14.itertuples():
         c = cases14[r.case_id]
-        for mid, exp in (("aetheria-trim-1", r.acao_P11), ("aetheria-guard-1", r.acao_P11G)):
+        for mid, exp in (("merlyn-1", r.acao_P11), ("aelyn-1", r.acao_P11G)):
             o = engine.optimize(c["context"], c["question"], model=mid, origin="synthetic")
             k += 1
             if o["action"] != exp:

@@ -9,14 +9,17 @@ from .paths import RUNS, jread
 SCOPE = "famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real"
 
 CATALOG = {
-    "aetheria-trim-1": {"policy": "P11", "status": "champion", "realm": "MERLYN — The Intelligence", "summary": "Escolhe, por requisição, a compressão estrutural com recovery mais barata que o preditor considera segura; "
+    "merlyn-1": {"policy": "P11", "status": "champion", "realm": "MERLYN — The Intelligence", "summary": "A inteligência: escolhe, por requisição, a compressão estrutural com recovery mais barata que o preditor considera segura; "
                         "OOD → compressão sem perdas; inviável → contexto completo."},
-    "aetheria-guard-1": {"policy": "P11G", "status": "robust_challenger", "realm": "AELYN — The Guardian", "summary": "trim-1 com fallback ao contexto completo para diffs (git_diff) e contextos mistos; "
+    "aelyn-1": {"policy": "P11G", "status": "robust_challenger", "realm": "AELYN — The Guardian", "summary": "A guardiã: merlyn-1 com fallback ao contexto completo para diffs (git_diff) e contextos mistos; "
                          "mais segura nesses tipos, menos econômica."},
-    "aetheria-lossless-0": {"policy": "M1", "status": "baseline", "realm": "FORGE — The Engineer", "summary": "Compressão sem perdas (L0) apenas; economia pequena."},
-    "aetheria-passthrough": {"policy": "M0", "status": "baseline", "realm": "The Archives (referência)", "summary": "Contexto completo, sem compressão (referência)."},
+    "forge-1": {"policy": "M1", "status": "baseline", "realm": "FORGE — The Engineer", "summary": "O engenheiro: só compressão sem perdas (L0). Determinístico e sem risco de perda de informação; economia pequena."},
+    "passthrough": {"policy": "M0", "status": "baseline", "realm": "The Archives (referência)", "summary": "Contexto completo, sem compressão (referência)."},
 }
-ALIASES = {"auto": None, "trim": "aetheria-trim-1", "guard": "aetheria-guard-1", "lossless": "aetheria-lossless-0", "passthrough": "aetheria-passthrough"}
+# nomes do reino, nomes técnicos anteriores (compatibilidade) e atalhos
+ALIASES = {"auto": None, "merlyn": "merlyn-1", "aelyn": "aelyn-1", "forge": "forge-1",
+           "aetheria-trim-1": "merlyn-1", "aetheria-guard-1": "aelyn-1", "aetheria-lossless-0": "forge-1", "aetheria-passthrough": "passthrough",
+           "trim": "merlyn-1", "guard": "aelyn-1", "lossless": "forge-1"}
 
 
 def _row(rows, key, val):
@@ -29,24 +32,24 @@ def evidence() -> dict:
     try:
         c = jread(RUNS / "08B2_CONFIRMATORY/analysis/CONF_RESULT_08B2.json")
         t = c["testes_primarios"]
-        ev["aetheria-trim-1"].append({"study": "08B.2-CONF", "type": "confirmatory", "families": c["G"], "quality": t["C1"]["media"], "delta_vs_passthrough": t["C2"]["media"],
+        ev["merlyn-1"].append({"study": "08B.2-CONF", "type": "confirmatory", "families": c["G"], "quality": t["C1"]["media"], "delta_vs_passthrough": t["C2"]["media"],
                                       "economy": t["C3"]["media"], "verdict": c["estado"]})
     except Exception:  # noqa: BLE001
         pass
     try:
         d = jread(RUNS / "14_CONF_P11G/analysis/CONF_RESULT_14CONF.json")
-        for mid, key in (("aetheria-guard-1", "primario_P11G_vs_M0"), ("aetheria-trim-1", "secundario_P11_vs_M0")):
+        for mid, key in (("aelyn-1", "primario_P11G_vs_M0"), ("merlyn-1", "secundario_P11_vs_M0")):
             x = d[key]
             ev[mid].append({"study": "14-CONF", "type": "confirmatory", "families": d["G"], "quality": x["C1_quality"]["est"], "quality_lcb95": x["C1_quality"]["lcb95"],
                             "delta_vs_passthrough": x["C2_ni"]["est"], "delta_lcb95": x["C2_ni"]["lcb95"], "economy": x["C3_economy"]["est"], "economy_lcb95": x["C3_economy"]["lcb95"],
                             "worst_archetype": f"{x['C4_harm']['pior_arquetipo']} {x['C4_harm']['est']:+.3f}",
-                            "verdict": (d["estado"] if mid == "aetheria-guard-1" else ("passa C1–C4 (secundário)" if all(v["pass"] for v in x.values()) else "falha C1–C4"))})
-        ev["aetheria-passthrough"].append({"study": "14-CONF", "type": "confirmatory", "families": d["G"], "quality": d["q_M0"], "economy": 0.0})
+                            "verdict": (d["estado"] if mid == "aelyn-1" else ("passa C1–C4 (secundário)" if all(v["pass"] for v in x.values()) else "falha C1–C4"))})
+        ev["passthrough"].append({"study": "14-CONF", "type": "confirmatory", "families": d["G"], "quality": d["q_M0"], "economy": 0.0})
     except Exception:  # noqa: BLE001
         pass
     try:
         rows = jread(RUNS / "10_ROBUST/analysis/ROBUST_RESULT_10ROB.json")["resumo"]
-        for mid, arm in (("aetheria-trim-1", "P11"), ("aetheria-guard-1", "P11G"), ("aetheria-lossless-0", "M1")):
+        for mid, arm in (("merlyn-1", "P11"), ("aelyn-1", "P11G"), ("forge-1", "M1")):
             r = _row(rows, "arm", arm)
             if r:
                 ev[mid].append({"study": "10-ROBUST (ruído de contexto)", "type": "dev", "families": 40, "quality": r["E_Q"], "delta_vs_passthrough": r["d"], "economy": r["econ"],
@@ -55,7 +58,7 @@ def evidence() -> dict:
         pass
     try:
         rows = jread(RUNS / "11_CROSS_LLM/analysis/CROSS_RESULT_11CROSS.json")["resumo"]
-        for mid, arm in (("aetheria-trim-1", "P11"), ("aetheria-guard-1", "P11G")):
+        for mid, arm in (("merlyn-1", "P11"), ("aelyn-1", "P11G")):
             r = _row([x for x in rows if x["model"] == "llama3.1:8b"], "arm", arm)
             if r:
                 ev[mid].append({"study": "11-CROSS (llama3.1:8b)", "type": "dev", "families": 40, "quality": r["q"], "delta_vs_passthrough": r["d"], "delta_lcb99": r["d_lcb99"],
@@ -68,7 +71,7 @@ def evidence() -> dict:
 def resolve(model: str | None, default_policy: str) -> tuple[str, str]:
     """Retorna (model_id, policy). 'auto'/None = política padrão do Static ativo."""
     if model in (None, "", "auto"):
-        mid = next((k for k, v in CATALOG.items() if v["policy"] == default_policy), "aetheria-trim-1")
+        mid = next((k for k, v in CATALOG.items() if v["policy"] == default_policy), "merlyn-1")
         return mid, default_policy
     mid = ALIASES.get(model, model)
     if mid not in CATALOG:

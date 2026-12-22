@@ -13,7 +13,7 @@ import streamlit as st
 AETH = Path(__file__).resolve().parents[1]
 DB = AETH / "bi" / "results_warehouse.sqlite"
 HIST = AETH / "registry" / "results_history.jsonl"
-MAIN = ["aetheria-trim-1", "aetheria-guard-1", "aetheria-lossless-0", "aetheria-passthrough"]
+MAIN = ["merlyn-1", "aelyn-1", "forge-1", "passthrough"]
 COLORS = alt.Scale(domain=MAIN, range=["#5B2C83", "#1F6B4A", "#C9A227", "#8C8C8C"])  # roxo arcano, verde profundo, dourado, cinza
 ORDER = {"08B2": 1, "09MIX": 2, "10ROB": 3, "11CROSS": 4, "14CONF": 5}
 
@@ -57,8 +57,8 @@ if page == "Visão geral":
     c[1].metric("Confirmatórios", len(conf))
     c[2].metric("Chamadas ao LLM (estudos)", f"{pd.to_numeric(S.get('calls'), errors='coerce').sum():,.0f}".replace(",", " "))
     c[3].metric("Tokens (estudos)", f"{pd.to_numeric(S.get('tokens'), errors='coerce').sum() / 1e6:.1f} M")
-    c[4].metric("🧙 Champion (MERLYN)", "aetheria-trim-1 (P11)")
-    c[5].metric("🛡️ Guardião (AELYN)", "aetheria-guard-1 (P11G)")
+    c[4].metric("🧙 Champion (MERLYN)", "merlyn-1 (P11)")
+    c[5].metric("🛡️ Guardião (AELYN)", "aelyn-1 (P11G)")
     k = M[(M.study_id.isin(["08B2", "14CONF"])) & (M.model_id.isin(MAIN[:2]))]
     st.subheader("Evidência confirmatória")
     st.dataframe(k[["study_id", "model_id", "quality", "quality_lcb", "delta", "delta_lcb", "economy", "economy_lcb", "worst_archetype", "worst_delta", "passes"]].round(4),

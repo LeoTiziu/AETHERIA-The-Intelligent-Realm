@@ -36,7 +36,7 @@
      },
      "model": {
       "type": "string",
-      "description": "aetheria-trim-1 | aetheria-guard-1 | aetheria-lossless-0 | aetheria-passthrough | auto",
+      "description": "merlyn-1 | aelyn-1 | forge-1 | passthrough | auto",
       "default": "auto"
      },
      "origin": {

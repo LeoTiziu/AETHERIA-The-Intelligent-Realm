@@ -1,8 +1,8 @@
-# Model card — `aetheria-trim-1`
+# Model card — `merlyn-1`
 
 - Política do motor: **P11**
 - Status: **champion** · Reino: MERLYN — The Intelligence
-- Escolhe, por requisição, a compressão estrutural com recovery mais barata que o preditor considera segura; OOD → compressão sem perdas; inviável → contexto completo.
+- A inteligência: escolhe, por requisição, a compressão estrutural com recovery mais barata que o preditor considera segura; OOD → compressão sem perdas; inviável → contexto completo.
 - Artefato congelado: `runs/08B1R_CONTEXTUAL_POLICY_ENGINE/models/P11_FROZEN.joblib` (SHA256 `bc1f097c1e8dde6a8c5718248ef37337d08f39ae9e1fe4542ff0d85e1905b12c`)
 - Escopo da evidência: famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real
 

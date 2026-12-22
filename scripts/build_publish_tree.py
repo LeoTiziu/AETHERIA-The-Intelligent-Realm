@@ -61,6 +61,7 @@ for src, pats, dst in COPY:
 (DEST / "requirements.txt").write_text("# o motor foi validado com estas versões (ver docs/upgrade); instale num venv Python 3.11\n"
                                        "transformers==4.57.1\nhuggingface-hub==0.36.0\nsafetensors==0.6.2\ntorch\nscikit-learn\npandas\nnumpy\nscipy\njoblib\npyyaml\npyarrow\n", encoding="utf-8")
 (DEST / "requirements-bi.txt").write_text("streamlit==1.52.*\nstreamlit>=1.52\naltair\npandas\npyarrow\n", encoding="utf-8")
+(DEST / ".gitattributes").write_text("# os hashes do motor congelado dependem dos bytes exatos: nenhuma conversão de quebra de linha\n* -text\n", encoding="utf-8")
 # ---- varredura: segredos, caminhos e e-mails pessoais
 bad = []
 pat = [re.compile(r"C:\\\\?Users\\\\?leona", re.I), re.compile(r"[A-Za-z0-9._-]+@interativamente\.com"), re.compile(r"\bsk-[A-Za-z0-9_-]{20,}"), re.compile(r"\bhf_[A-Za-z0-9]{30,}"),

@@ -1,8 +1,8 @@
-# Model card — `aetheria-lossless-0`
+# Model card — `forge-1`
 
 - Política do motor: **M1**
 - Status: **baseline** · Reino: FORGE — The Engineer
-- Compressão sem perdas (L0) apenas; economia pequena.
+- O engenheiro: só compressão sem perdas (L0). Determinístico e sem risco de perda de informação; economia pequena.
 - Sem modelo aprendido (regra fixa).
 - Escopo da evidência: famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real
 

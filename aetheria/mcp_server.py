@@ -21,7 +21,7 @@ TOOLS = [
      "Use para perguntas objetivas sobre logs, código, JSON, diffs ou documentos longos.",
      "inputSchema": {"type": "object", "required": ["context", "question"], "properties": {
          "context": {"type": "string", "description": "contexto bruto"}, "question": {"type": "string", "description": "pergunta objetiva sobre o contexto"},
-         "model": {"type": "string", "description": "auto | aetheria-trim-1 | aetheria-guard-1 | aetheria-lossless-0 | aetheria-passthrough", "default": "auto"},
+         "model": {"type": "string", "description": "auto | merlyn-1 | aelyn-1 | forge-1 | passthrough", "default": "auto"},
          "include_prompt": {"type": "boolean", "default": True}, "project": {"type": "string"}}}},
     {"name": "aetheria_chat", "description": "Otimiza o contexto com o AETHERIA e responde com o LLM LOCAL (Ollama 127.0.0.1). Formato de resposta: 'ANSWER: <valor>'.",
      "inputSchema": {"type": "object", "required": ["context", "question"], "properties": {

@@ -33,7 +33,7 @@ No coração do reino existe uma força chamada **Aether**: a informação. Quan
 
 | Personagem | Papel no reino | O que é no código (todos reais e validados) |
 |---|---|---|
-| 🧙 **MERLYN** — The Intelligence | Estratégia: governa as decisões e aprende | Preditor de qualidade (Extra Trees por ação), política P11/P11G (`aetheria-trim-1`, `aetheria-guard-1`) e o módulo **Adaptive** (drift, challenger, calibração, gates; só em SHADOW, sem promoção automática) |
+| 🧙 **MERLYN** — The Intelligence | Estratégia: governa as decisões e aprende | Preditor de qualidade (Extra Trees por ação), política P11/P11G (`merlyn-1`, `aelyn-1`) e o módulo **Adaptive** (drift, challenger, calibração, gates; só em SHADOW, sem promoção automática) |
 | ⚙️ **FORGE** — The Engineer | Eficiência: mantém as máquinas e os recursos | Contagem exata de tokens, compressão estrutural L0/L1, recovery BM25, compositor de misturas e o motor de ações P01–P09 |
 | 🛡️ **AELYN** — The Guardian | Confiança: protege as fronteiras | Detector OOD (Mahalanobis + Ledoit–Wolf), fallbacks (OOD→M1, inviável→M0, P11G), gates G1–G12, redação de segredos, só-local, versões imutáveis e rollback |
 

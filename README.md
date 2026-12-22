@@ -47,9 +47,10 @@ Os quatro pilares técnicos: **CLI** · **PROMPT** ([docs/PROMPT.md](docs/PROMPT
 
 | Modelo | Evidência confirmatória | Qualidade vs contexto completo | Economia de tokens |
 |---|---|---|---|
-| `aetheria-trim-1` (padrão, P11) | 08B.2 (256 famílias) e 14-CONF (128 famílias novas) | não inferior (Δ −0,025 e −0,013; margem −0,05) | ~52–53 % |
-| `aetheria-guard-1` (P11G) | 14-CONF | não inferior (Δ +0,001) e mais seguro em diffs e contextos mistos | ~37 % |
+| 🧙 `merlyn-1` (padrão, P11) | 08B.2 (256 famílias) e 14-CONF (128 famílias novas) | não inferior (Δ −0,025 e −0,013; margem −0,05) | ~52–53 % |
+| 🛡️ `aelyn-1` (P11G) | 14-CONF | não inferior (Δ +0,001) e mais seguro em diffs e contextos mistos | ~37 % |
 
+- ⚙️ `forge-1` (compressão sem perdas, M1) é o modelo de risco zero; `passthrough` é o contexto completo, usado como referência.
 - **Escopo:** famílias sintéticas de 8 arquétipos, qwen2.5-coder:7b local, resposta em uma linha. **Ainda sem validação em tráfego real.**
 - A economia é **contrafactual**: comparação com o contexto completo, sem fazer a segunda chamada.
 

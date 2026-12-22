@@ -21,7 +21,7 @@
 
 ```json
 {
-  "id": "…", "object": "aetheria.optimization", "model": "aetheria-trim-1", "policy": "P11",
+  "id": "…", "object": "aetheria.optimization", "model": "merlyn-1", "policy": "P11",
   "engine": "MORSM-AI-Static-1.1.0", "action": "P01", "kind": "log", "ood": false,
   "messages": [{"role": "system", "content": "You are a helpful assistant."}, {"role": "user", "content": "Context:\n<<<\n…"}],
   "context_view": "…", "prompt_sha256": "…",
