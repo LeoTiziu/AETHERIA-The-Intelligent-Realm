@@ -78,7 +78,40 @@ def claude() -> dict:
         cmd = [exe, "mcp", "add", "aetheria", "-s", "user"] + sum([["-e", f"{k}={v}"] for k, v in ENV.items()], []) + ["--", str(PY), "-m", "aetheria.mcp_server"]
         r = subprocess.run(cmd, capture_output=True, text=True)
         mcp = {"registered": r.returncode == 0, "stdout": r.stdout.strip()[-300:], "stderr": r.stderr.strip()[-300:]}
-    return {"skill": str(sk), "mcp": mcp}
+    return {"skill": str(sk), "mcp": mcp, **claude_statusline(), **{"hook": claude_hook(True)["alterado"]}}
+
+
+def claude_statusline() -> dict:
+    p = HOME / ".claude" / "settings.json"
+    cfg = json.loads(p.read_text(encoding="utf-8-sig")) if p.exists() else {}
+    cur = (cfg.get("statusLine") or {}).get("command", "")
+    if cur and "aetheria" not in cur:
+        return {"statusline": "já existe uma status line do usuário; não substituída", "atual": cur[:120]}
+    b = backup(p, "claude_settings")
+    cfg["statusLine"] = {"type": "command", "command": f"\"{PY.as_posix()}\" \"{(AETH / 'aetheria' / 'statusline.py').as_posix()}\"", "padding": 0}
+    p.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"statusline": "instalada", "backup": str(b)}
+
+
+def claude_hook(enable: bool = True) -> dict:
+    """Acrescenta (ou remove) o hook Stop/SessionEnd do AETHERIA em ~/.claude/settings.json, sem tocar nos hooks existentes."""
+    p = HOME / ".claude" / "settings.json"
+    cfg = json.loads(p.read_text(encoding="utf-8-sig"))
+    cmd = f"\"{PY.as_posix()}\" \"{(AETH / 'aetheria' / 'hook.py').as_posix()}\""
+    b = backup(p, "claude_settings_hook")
+    changed = []
+    for ev in ("Stop", "SessionEnd"):
+        groups = cfg.setdefault("hooks", {}).setdefault(ev, [])
+        mine = lambda g: any("aetheria" in (h.get("command") or "") and "hook.py" in (h.get("command") or "") for h in g.get("hooks", []))  # noqa: E731
+        has = any(mine(g) for g in groups)
+        if enable and not has:
+            groups.append({"hooks": [{"type": "command", "command": cmd, "timeout": 15, "shell": "bash"}]})
+            changed.append(f"+{ev}")
+        if not enable and has:
+            cfg["hooks"][ev] = [g for g in groups if not mine(g)]
+            changed.append(f"-{ev}")
+    p.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"hook": "instalado" if enable else "removido", "alterado": changed, "backup": str(b), "command": cmd}
 
 
 def codex() -> dict:

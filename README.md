@@ -37,6 +37,8 @@ Todo o universo (regiões, ecossistema, paleta): [docs/REALM.md](docs/REALM.md).
 | Produto | O que é | Como entrar |
 |---|---|---|
 | **Aetheria Console** | CLI `aeth` e API local `127.0.0.1:8799` | [docs/CLI.md](docs/CLI.md) · [docs/API.md](docs/API.md) |
+| **Consumo por agente e modelo** | Claude Code (hook), Codex (rollouts), Ollama local e `:cloud` (proxy medidor), Antigravity (só atividade): tokens reais, sem texto | [docs/USAGE.md](docs/USAGE.md) · [Claude Code](docs/CLAUDE_USAGE.md) |
+| **Aetheria Realm** | o reino interativo: guardiões, grimórios, mapa e feed ao vivo | `aeth realm` · [docs/REALM_PANEL.md](docs/REALM_PANEL.md) |
 | **Aetheria Observatory** | painel de BI, gráficos e evolução dos modelos | `aeth bi` · [docs/BI.md](docs/BI.md) |
 | **Aetheria Guild** | skill e servidor MCP no Claude Code, Codex e Antigravity | `aeth install all` · [docs/INSTALL.md](docs/INSTALL.md) |
 | **Aetheria Labs** | experimentos, evidência e regressão | [docs/RESULTS_ANALYSIS.md](docs/RESULTS_ANALYSIS.md) · `aeth evals ci` |

@@ -35,10 +35,10 @@ class Engine:
                 "provider_output_tokens": llm.get("provider_output_tokens"), "logical_output_tokens": llm.get("logical_output_tokens")}
 
     def optimize(self, context: str, question: str, model: str | None = None, origin: str = "real_world", project=None, session=None, run_llm: bool = False,
-                 llm_model: str | None = None) -> dict:
+                 llm_model: str | None = None, run_id: str | None = None) -> dict:
         mid, pol = MD.resolve(model, self.default_policy)
         with self.lock:
-            r = self.opt.optimize(context, question, policy=pol, origin=origin, project=project, session=session, run_llm=run_llm, model=llm_model)
+            r = self.opt.optimize(context, question, policy=pol, origin=origin, project=project, session=session, run_llm=run_llm, model=llm_model, run_id=run_id)
         out = {"id": r["request_id"], "object": "aetheria.optimization", "model": mid, "policy": pol, "engine": r["static_version"], "action": r.get("action"),
                "kind": r.get("kind"), "ood": r.get("ood"), "fallback": r.get("fallback"), "messages": [{"role": "system", "content": r["system"]}, {"role": "user", "content": r["user"]}],
                "context_view": PR.context_view(r["user"]), "prompt_sha256": r.get("prompt_sha256"), "usage": self._usage(r), "timing_ms": {"decision": r.get("decision_time_ms"), "total": r.get("total_ms"),

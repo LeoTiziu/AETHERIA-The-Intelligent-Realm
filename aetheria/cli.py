@@ -93,6 +93,18 @@ def main(argv=None) -> int:
     pr.add_argument("name", nargs="?", default="skill", choices=["skill", "agents", "format"])
     pr.add_argument("--target", choices=["claude", "codex"])
     pr.add_argument("--dest")
+    cl = sub.add_parser("claude", help="consumo de tokens do Claude Code (hook Stop, lido do transcript)")
+    cl.add_argument("action", choices=["report", "backfill", "install-hook", "uninstall-hook"])
+    cl.add_argument("--all-projects", action="store_true")
+    ag = sub.add_parser("agents", help="consumo por agente e modelo (Claude Code, Codex, Ollama local e cloud, Antigravity)")
+    ag.add_argument("action", choices=["report", "collect", "verify"])
+    ag.add_argument("--agent", choices=["claude-code", "codex", "ollama", "antigravity"])
+    px = sub.add_parser("proxy", help="medidor de tokens do Ollama (local e :cloud), proxy transparente em 127.0.0.1")
+    px.add_argument("target", choices=["ollama"])
+    px.add_argument("--port", type=int, default=11435)
+    px.add_argument("--upstream", default="127.0.0.1:11434")
+    rl = sub.add_parser("realm", help="painel interativo do reino (mundo mágico) em 127.0.0.1")
+    rl.add_argument("--port", type=int, default=8520)
     bi = sub.add_parser("bi", help="painel de BI de resultados")
     bi.add_argument("action", nargs="?", default="serve", choices=["serve", "ingest"])
     bi.add_argument("--port", type=int, default=8510)
@@ -140,6 +152,44 @@ def main(argv=None) -> int:
             _p({"written": a.out})
         else:
             print(txt)
+        return 0
+    if a.cmd == "claude":
+        from . import agent_usage as AU
+        from . import install as I
+        if a.action == "report":
+            _p(AU.report("claude-code"))
+        elif a.action == "backfill":
+            _p(AU.backfill(all_projects=a.all_projects))
+        elif a.action == "install-hook":
+            _p(I.claude_hook(True))
+        else:
+            _p(I.claude_hook(False))
+        return 0
+    if a.cmd == "agents":
+        from . import agent_usage as AU
+        if a.action == "report":
+            AU.collect_all()
+            _p(AU.report(a.agent))
+        elif a.action == "collect":
+            _p(AU.collect_all())
+        else:
+            _p(AU.verify_codex())
+        return 0
+    if a.cmd == "proxy":
+        from .ollama_meter import run as prun
+        prun(a.port, a.upstream)
+        return 0
+    if a.cmd == "realm":
+        from .realm_server import serve as rserve
+        try:
+            httpd = rserve(a.port)
+        except OSError as e:
+            raise SystemExit(f"porta {a.port} indisponível ({e}); use --port <outra>")
+        print(f"Aetheria Realm em http://127.0.0.1:{a.port}  (Ctrl+C para sair)", flush=True)
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass
         return 0
     if a.cmd == "bi":
         from . import warehouse as W
@@ -195,7 +245,7 @@ def main(argv=None) -> int:
     elif a.cmd in ("optimize", "chat"):
         req = _req(a)
         r = eng.optimize(req["context"], req["question"], model=a.model, origin=a.origin, project=a.project, session=a.session, run_llm=a.cmd == "chat",
-                         llm_model=getattr(a, "llm_model", None))
+                         llm_model=getattr(a, "llm_model", None), run_id="cli")
         if not a.show_prompt:
             r.pop("messages", None)
             r.pop("context_view", None)

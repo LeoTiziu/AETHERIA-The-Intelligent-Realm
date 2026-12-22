@@ -14,6 +14,7 @@ from . import __version__
 
 PROTOCOL = "2025-06-18"
 _engine = None
+_client = "mcp"
 
 TOOLS = [
     {"name": "aetheria_optimize", "description": "Reduz os tokens de um contexto longo antes de perguntar a um LLM (política P11 congelada do MORSM-AI). "
@@ -29,6 +30,8 @@ TOOLS = [
          "llm_model": {"type": "string", "description": "modelo Ollama local (padrão qwen2.5-coder:7b)"}, "project": {"type": "string"}}}},
     {"name": "aetheria_models", "description": "Catálogo de modelos do AETHERIA com a evidência confirmatória (qualidade, não inferioridade, economia).",
      "inputSchema": {"type": "object", "properties": {"id": {"type": "string"}}}},
+    {"name": "aetheria_report", "description": "Relatório AO VIVO do AETHERIA: requisições, tokens economizados e % de economia hoje e no total, por agente (Claude Code, Codex, Antigravity, CLI, API). Mostre ao usuário.",
+     "inputSchema": {"type": "object", "properties": {}}},
     {"name": "aetheria_usage", "description": "Uso acumulado na telemetria local (por origem): tokens, economia contrafactual, qualidade observada.",
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "aetheria_feedback", "description": "Registra se a resposta de uma requisição do AETHERIA estava correta (rótulo observado, melhora as métricas).",
@@ -52,6 +55,18 @@ def call_tool(name: str, a: dict) -> dict:
             return MD.card(MD.ALIASES.get(a["id"], a["id"]))
         return {"models": [{k: c[k] for k in ("id", "policy", "status", "summary")} | {"confirmatory": [e for e in c["evidence"] if e["type"] == "confirmatory"]}
                            for c in MD.list_models()]}
+    if name == "aetheria_report":
+        from .live import line, report
+        out = {**report(), "linha": line(_client)}
+        try:
+            from . import agent_usage as AU
+            AU.collect_all()
+            rep = AU.report()
+            out["claude_code_hoje"] = AU.report("claude-code")["today"]
+            out["agentes_hoje"] = {a["agent"]: a["today"] for a in rep["by_agent"]}
+        except Exception:  # noqa: BLE001
+            pass
+        return out
     if name == "aetheria_usage":
         return engine().usage()
     if name == "aetheria_feedback":
@@ -61,10 +76,18 @@ def call_tool(name: str, a: dict) -> dict:
         chat = name == "aetheria_chat"
         if chat and os.environ.get("AETHERIA_ALLOW_LLM") != "1":
             raise PermissionError("aetheria_chat desabilitado: defina AETHERIA_ALLOW_LLM=1 na configuração do servidor MCP")
-        r = engine().optimize(a["context"], a["question"], model=a.get("model"), origin="real_world", project=a.get("project"), run_llm=chat, llm_model=a.get("llm_model"))
+        r = engine().optimize(a["context"], a["question"], model=a.get("model"), origin="real_world", project=a.get("project"), run_llm=chat, llm_model=a.get("llm_model"),
+                              run_id=f"mcp:{_client}")
         if not chat and not a.get("include_prompt", True):
             r.pop("messages", None)
         r.pop("context_view", None)
+        try:
+            from .live import line
+            u = r.get("usage") or {}
+            r["report"] = (f"AETHERIA ({r['model']}): {u.get('baseline_input_tokens_logical_cf')} → {u.get('input_tokens_logical')} tokens "
+                           f"({u.get('saving_pct_cf') or 0:.1f}% economizados nesta requisição) · {line(_client)}")
+        except Exception:  # noqa: BLE001
+            pass
         return r
     raise KeyError(f"ferramenta desconhecida: {name}")
 
@@ -75,10 +98,14 @@ def handle(msg: dict) -> dict | None:
         return None
     try:
         if method == "initialize":
+            global _client
+            from .live import client_name
+            _client = client_name((params.get("clientInfo") or {}).get("name"))
             res = {"protocolVersion": params.get("protocolVersion", PROTOCOL), "capabilities": {"tools": {"listChanged": False}},
                    "serverInfo": {"name": "aetheria", "version": __version__},
                    "instructions": "AETHERIA: redução de tokens de contexto com a política P11 congelada (MORSM-AI). Use aetheria_optimize para contextos longos "
-                                   "e envie ao LLM as messages devolvidas sem editar. Economia reportada é contrafactual."}
+                                   "e envie ao LLM as messages devolvidas sem editar. Depois de cada uso, mostre ao usuário o campo `report` (economia ao vivo); "
+                                   "use aetheria_report para o placar do dia por agente. Economia reportada é contrafactual."}
         elif method == "ping":
             res = {}
         elif method == "tools/list":

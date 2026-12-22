@@ -91,7 +91,7 @@ def make_handler(engine_factory):
                         raise _Err(422, "aeth_missing_fields", "campos obrigatórios: context (str), question (str)")
                     try:
                         r = eng().optimize(b["context"], b["question"], model=b.get("model"), origin=b.get("origin", "real_world"), project=b.get("project"),
-                                           session=b.get("session"), run_llm=p == "/v1/chat", llm_model=b.get("llm_model"))
+                                           session=b.get("session"), run_llm=p == "/v1/chat", llm_model=b.get("llm_model"), run_id="api")
                     except KeyError as e:
                         raise _Err(404, "aeth_model_not_found", str(e)) from e
                     if p == "/v1/optimize" and not b.get("include_prompt", True):

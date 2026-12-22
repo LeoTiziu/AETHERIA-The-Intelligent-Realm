@@ -27,6 +27,12 @@ O AETHERIA decide, por requisição, a compressão mais barata que o preditor co
 4. Para otimizar e responder num passo só: `aeth chat --json req.json` (Ollama local).
 5. Se souber se a resposta estava certa, registre o rótulo: `aeth feedback --request-id <id> --value 1`.
 
+## Informar o resultado ao usuário (sempre)
+
+- Depois de cada uso, mostre ao usuário a linha `report` da resposta (tokens antes → depois e economia da requisição, mais o placar do dia).
+- Quando o usuário pedir o placar, chame `aetheria_report` e mostre o total do dia e o total por agente.
+- Se souber se a resposta final estava certa, chame `aetheria_feedback` (valor 1 ou 0). É assim que a qualidade real é medida com o tempo.
+
 ## Modelos
 
 | Modelo | Uso |

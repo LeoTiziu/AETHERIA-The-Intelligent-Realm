@@ -43,12 +43,39 @@ H = hist()
 if S.empty:
     st.error("Warehouse vazio. Rode `aeth bi ingest`.")
     st.stop()
-pages = ["Visão geral", "Modelos (leaderboard)", "Evolução", "Arquétipos", "Produção e telemetria", "Adaptive", "Recursos", "Registro de resultados"]
+pages = ["🔴 Ao vivo (agentes)", "Visão geral", "Modelos (leaderboard)", "Evolução", "Arquétipos", "Produção e telemetria", "Adaptive", "Recursos", "Registro de resultados"]
 page = st.sidebar.radio("Página", pages)
 st.sidebar.caption(f"Última ingestão: {H[-1]['utc'] if H else '—'} · {len(H)} snapshots no histórico")
 st.sidebar.caption("Economia = 1 − tokens(modelo)/tokens(contexto completo). Confirmatório ≠ DEV. Telemetria `_cf` = contrafactual.")
 
-if page == "Visão geral":
+if page == "🔴 Ao vivo (agentes)":
+    import sys
+    sys.path.insert(0, str(AETH))
+    from aetheria import live as LV
+
+    @st.fragment(run_every=5)
+    def ao_vivo():
+        r = LV.report()
+        st.title("🔴 Aetheria Observatory — ao vivo")
+        st.caption(f"Atualiza a cada 5 s · uso real (origem real_world) · {r['note']}")
+        for lab, key in (("Hoje (UTC)", "today"), ("Desde a ativação", "all_time")):
+            t = r[key]["total"]
+            c = st.columns(4)
+            c[0].metric(f"{lab}: requisições", t["requests"])
+            c[1].metric("Tokens do contexto completo (cf)", f"{t['tokens_original_cf']:,}".replace(",", " "))
+            c[2].metric("Tokens enviados", f"{t['tokens_sent']:,}".replace(",", " "))
+            c[3].metric("Economia", f"{t['saving_pct_cf']:.1f} %" if t["saving_pct_cf"] is not None else "—", f"{t['tokens_saved_cf']:,} tokens".replace(",", " "))
+        ag = pd.DataFrame([{"agente": k, **v} for k, v in r["all_time"]["by_agent"].items()])
+        if len(ag):
+            st.subheader("Por agente (desde a ativação)")
+            st.altair_chart(alt.Chart(ag).mark_bar(color="#5B2C83").encode(x=alt.X("agente:N", title=None), y=alt.Y("tokens_saved_cf:Q", title="Tokens economizados (cf)"),
+                                                                           tooltip=list(ag.columns)).properties(height=240), use_container_width=True)
+            st.dataframe(ag, use_container_width=True, hide_index=True)
+        else:
+            st.info("Nenhum uso real ainda. Use o AETHERIA no Claude Code, Codex ou Antigravity (ferramenta aetheria_optimize) ou com `aeth optimize`.")
+    ao_vivo()
+
+elif page == "Visão geral":
     st.title("🔭 Aetheria Observatory")
     st.caption("The Intelligent Realm · onde cada token tem um propósito")
     conf = S[S.type == "confirmatory"]

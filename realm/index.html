@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETHERIA — The Intelligent Realm</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pixel.css">
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<nav>
+  <div class="crest"><span class="gem"></span>AETHERIA</div>
+  <div class="links">
+    <a href="#guardioes">Guardiões</a><a href="#reino">Reino</a><a href="#ao-vivo">Ao vivo</a><a href="#claude">Consumo</a><a href="#modelos">Modelos</a><a href="#labs">Labs</a>
+  </div>
+  <span class="live-pill"><i></i>AO VIVO</span>
+</nav>
+
+<main>
+  <header class="hero">
+    <canvas id="scene"></canvas>
+    <div>
+      <div class="tag">The Intelligent Realm</div>
+      <h1 id="title" class="sr" style="position:absolute;left:-9999px">Welcome to Aetheria</h1>
+      <canvas id="titlePx" aria-hidden="true"></canvas>
+      <p class="sub">Um reino onde inteligência, eficiência e confiança existem em equilíbrio. <b>Onde cada token tem um propósito.</b></p>
+      <div class="counters" id="counters"></div>
+      <div class="cta"><button class="btn" data-open="merlyn">Conhecer os guardiões</button><a class="btn ghost" href="#ao-vivo">Ver ao vivo</a></div>
+    </div>
+    <div class="stage" id="stage" aria-label="Os três guardiões: clique para abrir o grimório"></div>
+  </header>
+
+  <section id="guardioes">
+    <div class="eyebrow reveal">Os três guardiões</div>
+    <h2 class="reveal">MERLYN decide. FORGE otimiza. AELYN protege.</h2>
+    <p class="lead reveal">Passe o mouse para vê-los em ação; clique para abrir o grimório. Dentro dele, troque de guardião sem fechar (botões no topo, setas ← →).</p>
+    <div class="guardians" id="guardians"></div>
+  </section>
+
+  <section id="reino">
+    <div class="eyebrow reveal">O mapa do reino</div>
+    <h2 class="reveal">As regiões de Aetheria</h2>
+    <p class="lead reveal">O Aether (a informação) flui da Torre Arcana à Forja e às fronteiras de Emerald Watch. Clique numa região.</p>
+    <div class="map-wrap">
+      <div class="map reveal"><svg id="map" viewBox="0 0 640 420" width="100%"></svg></div>
+      <div class="region-info reveal" id="regionInfo" style="--d:.1s"></div>
+    </div>
+  </section>
+
+  <section id="ao-vivo">
+    <div class="eyebrow reveal">Aether Observatory</div>
+    <h2 class="reveal">O reino, ao vivo</h2>
+    <p class="lead reveal">Cada uso do AETHERIA no Claude Code, no Codex, no Antigravity, na CLI ou na API aparece aqui. Atualiza a cada 5 segundos.</p>
+    <div class="live-grid">
+      <div class="term reveal">
+        <div class="win-bar"><span class="runes"><i></i><i></i><i></i></span><b>observatory — feed</b><span class="pill" id="feedSrc" style="margin-left:auto">real_world</span></div>
+        <div class="term-body" id="term"></div>
+      </div>
+      <div class="agents" id="agents"></div>
+    </div>
+    <h3 class="reveal" style="margin-top:34px">Recibo de cada mensagem</h3>
+    <p class="muted reveal">Cada mensagem otimizada mostra o que foi economizado e a qualidade garantida. Verde = tokens poupados · 🛡️ = AELYN protegeu (sem perda de informação).</p>
+    <div class="wins" id="wins"></div>
+    <div class="receipts" id="receipts"></div>
+  </section>
+
+  <section id="claude">
+    <div class="eyebrow reveal">Aether Observatory · consumo dos agentes e modelos</div>
+    <h2 class="reveal">O que cada agente e cada modelo gasta</h2>
+    <p class="lead reveal">Claude Code, Codex e Ollama (local e <span class="pill gold">cloud</span>), com tokens contados pelo provedor a cada resposta. Sem texto gravado; “—” = o provedor não informa. É o consumo dos agentes, separado da economia do AETHERIA.</p>
+    <div class="counters" id="cc-counters"></div>
+    <div class="live-grid">
+      <div class="card reveal"><h4>Por agente</h4><div id="cc-agents"></div></div>
+      <div class="card reveal"><h4>Por modelo</h4><div id="cc-models"></div></div>
+    </div>
+    <div class="live-grid">
+      <div class="card reveal"><h4>Tokens por dia (entrada nova + saída)</h4><div id="cc-days"></div></div>
+      <div class="card reveal"><h4>Pedidos que mais consumiram (Claude Code)</h4><div id="cc-top"></div></div>
+    </div>
+    <p class="muted reveal" id="cc-note"></p>
+  </section>
+
+  <section id="modelos">
+    <div class="eyebrow reveal">Os modelos</div>
+    <h2 class="reveal">Políticas congeladas, com evidência</h2>
+    <p class="lead reveal">Cada modelo leva o nome de um guardião. Os números vêm dos experimentos, lidos dos relatórios.</p>
+    <div class="toggle reveal" id="studyToggle"><button data-s="14CONF" class="on">14-CONF</button><button data-s="08B2">08B.2</button><button data-s="10ROB">10-ROBUST</button><button data-s="11CROSS">11-CROSS (llama)</button></div>
+    <div class="models" id="models"></div>
+    <p class="muted reveal" style="margin-top:14px"><label><input type="checkbox" id="fullNums"> mostrar os números completos do estudo (Δ, limite inferior e aprovação)</label></p>
+  </section>
+
+  <section id="labs">
+    <div class="eyebrow reveal">MORSM Labs</div>
+    <h2 class="reveal">A jornada até o reino</h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="sig">AETHERIA</div>
+  <div>The Intelligent Realm · Powered by MORSM-AI · tudo local (127.0.0.1)</div>
+  <div class="muted" id="foot"></div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<div class="win" id="win" role="dialog" aria-modal="true"></div>
+<div class="tip" id="tip"></div>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
