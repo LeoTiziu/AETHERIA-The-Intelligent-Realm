@@ -1,0 +1,23 @@
+{
+  "phase": "CROSS",
+  "utc": "2026-12-21T19:46:49Z",
+  "checks": {
+    "cobertura_completa": true,
+    "ids_unicos": true,
+    "sem_abandono_definitivo": true,
+    "sem_truncamento_entrada_runtime": true,
+    "T_in_runtime_positivo": true,
+    "L0_verificado": true,
+    "recovery_contabilizado": true,
+    "ordem_executada_igual_plano": true,
+    "sem_familia_consecutiva": true,
+    "todos_bracos_por_caso": true,
+    "soma_tokens_consistente": true,
+    "sem_truncamento_inesperado": true
+  },
+  "status": "PASS",
+  "calls": 600,
+  "tokens": 2835620,
+  "elapsed_h": 0.38743055555555556,
+  "nota": "PASS depende de execução e integridade, não de desempenho"
+}

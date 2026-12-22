@@ -1,0 +1,5 @@
+etapa,fase,chamadas,tokens_logicos,horas,teto_chamadas_etapa,teto_tokens_etapa,chamadas_acumuladas_master,tokens_acumulados_master,teto_global_chamadas,teto_global_tokens,custo_financeiro
+08B2,CONF,3072,17996248,2.04,4500,30000000,3072,17996248,10000,75000000,0
+09MIX,PILOT+DEV,2392,7013601,,3000,20000000,5464,25009849,10000,75000000,0
+10ROB,PILOT,160,749691,0.06,3000,20000000,5624,25759540,10000,75000000,0
+10ROB,DEV,2400,12875884,1.45,3000,20000000,8024,38635424,10000,75000000,0

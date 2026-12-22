@@ -1,0 +1,15 @@
+﻿{
+ "step": "12-STATIC",
+ "utc": "2026-12-21T20:25:00Z",
+ "estado": "12STATIC_FROZEN_EQUIVALENT",
+ "versao": "MORSM-AI-Static-1.0.0",
+ "config_sha256": "c16519e75ecdbc9afdc2f82f077cd5f83e8d31dddd5605161774324857bedefb",
+ "politica_padrao": "P11G",
+ "alternativas": ["P11", "M0"],
+ "equivalencia_10ROB_DEV": {"casos": 480, "acao_P11": 480, "ood": 480, "P11G": 480, "prompts_e_T_in": 480, "PASS": true},
+ "testes": "5 passed",
+ "chamadas_llm": 0,
+ "analise_estatistica": "nao-aplica (sem modelo ajustado nem comparacao nova)",
+ "promocao_producao": "NAO_AUTORIZADA",
+ "proximo": "13-ADAPTIVE"
+}

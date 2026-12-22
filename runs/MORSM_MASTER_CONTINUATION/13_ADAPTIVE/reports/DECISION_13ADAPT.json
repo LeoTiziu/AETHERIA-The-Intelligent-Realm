@@ -1,0 +1,13 @@
+﻿{
+ "step": "13-ADAPTIVE",
+ "utc": "2026-12-21T20:10:00Z",
+ "estado": "13ADAPTIVE_CYCLE_COMPLETE_CHALLENGER_REJECTED",
+ "chamadas_llm": 0,
+ "drift": {"Z0_limpo": false, "Z1_Z2_ruido": true, "todos": true},
+ "challenger_v2": {"linhas_treino": 3030, "linhas_novas": 534, "decisao": "REJECT", "gate_falho": "calibration_gate (0,064 > 0,05)"},
+ "champion": "champion_v1 (P11 congelada, SHA bc1f097c...)",
+ "rollback_teste_ok": true,
+ "dominio_ood": "SUPORTE_INSUFICIENTE (10/50)",
+ "analise_estatistica": {"veredito": "SEM PROBLEMAS DETECTADOS", "exit": 0, "friedman_p": 1.0},
+ "promocao_producao": "NAO_AUTORIZADA"
+}

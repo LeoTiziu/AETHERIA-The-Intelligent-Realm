@@ -1,0 +1,38 @@
+# MORSM-AI — configuração operacional (criada no upgrade de 2026-12-21; nunca sobrescrever sem backup em UPGRADE/backup/)
+static:
+  active_version: "1.1.0"          # ponteiro efetivo fica em morsm_ai/static/versions/ACTIVE.json (alterado só por `morsm rollback`)
+  champion: P11
+  robust_challenger: P11G          # ROBUST_CHALLENGER: não confirmada até o 14-CONF
+  qmin: 0.65
+  delta: 0.05
+  emin: 0.20
+adaptive:
+  enabled: true
+  mode: shadow                     # OFF | SHADOW | EVALUATION | ... (default obrigatório: SHADOW)
+  auto_promote: false              # nunca promove sozinho
+  calibration_max_error: 0.05
+  coverage_min: 0.90
+  worst_archetype_delta_min: -0.10
+  min_new_labels_for_cycle: 200
+telemetry:
+  enabled: true
+  local_only: true
+  root: telemetry                  # relativo à raiz do projeto
+  store_raw_prompts: false
+  store_raw_context: false
+  store_raw_responses: false
+  jsonl: true
+  sqlite: true
+  parquet: true
+  sample_gpu: true                 # nvidia-smi só quando há chamada ao LLM
+privacy:
+  redact_secrets: true
+  hash_session_ids: true
+  hash_project_ids: true
+pricing: null                      # sem tabela de preços configurada => custos ficam null (nunca estimados sem fonte)
+llm:
+  provider: ollama
+  endpoint: http://127.0.0.1:11434 # local; modelos :cloud proibidos
+  default_model: qwen2.5-coder:7b
+  timeout_s: 600
+  forbidden_model_suffixes: [":cloud", "-cloud"]

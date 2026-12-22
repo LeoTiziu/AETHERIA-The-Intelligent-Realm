@@ -1,0 +1,28 @@
+﻿{
+ "id": "d376d8db-fab8-466d-99d7-7f8d9d4b04d1",
+ "object": "aetheria.optimization",
+ "model": "aetheria-trim-1",
+ "policy": "P11",
+ "engine": "MORSM-AI-Static-1.1.0",
+ "action": "P01",
+ "kind": "log",
+ "ood": false,
+ "fallback": null,
+ "prompt_sha256": "f1aa7fe7ed8fd957602120e4cb344d3a392f3ebc171623f8ebed50b9fea26085",
+ "usage": {
+  "input_tokens_logical": 1694,
+  "baseline_input_tokens_logical_cf": 7035,
+  "tokens_saved_cf": 5341,
+  "saving_pct_cf": 75.92039800995025,
+  "counterfactual": true,
+  "provider_input_tokens": null,
+  "provider_output_tokens": null,
+  "logical_output_tokens": null
+ },
+ "timing_ms": {
+  "decision": 441.6065000114031,
+  "total": 466.32349997526035,
+  "telemetry": 33.65870000561699
+ },
+ "degraded": null
+}

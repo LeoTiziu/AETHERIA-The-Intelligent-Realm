@@ -1,0 +1,23 @@
+﻿{
+ "utc": "2026-12-21T20:40:00Z",
+ "master_status": "MASTER_PIPELINE_COMPLETE_WITH_CAVEATS",
+ "etapas": {
+  "08B1S": "08B1S_COMPLETE_P11_RETAINED",
+  "08B2": "08B2_CONF_PASS",
+  "09MIX": "09MIX_COMPLETE_REGION_FOUND",
+  "10ROBUST": "10ROBUST_PASS",
+  "11CROSSLLM": "11CROSSLLM_PASS",
+  "12STATIC": "12STATIC_FROZEN_EQUIVALENT",
+  "13ADAPTIVE": "13ADAPTIVE_CYCLE_COMPLETE_CHALLENGER_REJECTED"
+ },
+ "arquitetura_selecionada": "P11 global (ET acao-condicional + OOD Mahalanobis LW -> M1), regra min T s.a. LCB",
+ "mistura_selecionada": "nenhuma para uso (MX_b20_AX_N e MX_b40_E_RN reprovadas no 10-ROBUST)",
+ "otimo_robusto": "P11G pela regra (empate em qualidade com P11)",
+ "generalizacao": "P11/P11G UNIVERSAL em 2 modelos locais (decisao fixa)",
+ "static": {"versao": "MORSM-AI-Static-1.0.0", "config_sha256": "c16519e75ecdbc9afdc2f82f077cd5f83e8d31dddd5605161774324857bedefb"},
+ "adaptive": {"champion": "champion_v1", "challenger_v2": "REJECTED"},
+ "recursos": {"chamadas": 8626, "tokens_logicos": 41471074, "custo_financeiro": 0},
+ "producao": "NAO_AUTORIZADA",
+ "commit_push": "NAO_REALIZADO (exige autorizacao)",
+ "decisoes_pendentes_humanas": ["politica padrao do Static: P11G (regra) ou P11 (mais economica)", "aprovacao cientifica das etapas", "commit"]
+}

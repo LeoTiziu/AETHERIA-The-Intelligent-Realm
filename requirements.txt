@@ -1,0 +1,12 @@
+# o motor foi validado com estas versões (ver docs/upgrade); instale num venv Python 3.11
+transformers==4.57.1
+huggingface-hub==0.36.0
+safetensors==0.6.2
+torch
+scikit-learn
+pandas
+numpy
+scipy
+joblib
+pyyaml
+pyarrow

@@ -1,0 +1,8 @@
+{
+ "casos": 480,
+ "acao_P11_igual": 480,
+ "ood_igual": 480,
+ "P11G_igual": 480,
+ "prompts_e_T_in_iguais": 480,
+ "PASS": true
+}

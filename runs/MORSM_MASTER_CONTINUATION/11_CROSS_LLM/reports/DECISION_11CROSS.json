@@ -1,0 +1,16 @@
+﻿{
+ "step": "11-CROSS-LLM",
+ "utc": "2026-12-21T20:20:00Z",
+ "freeze_sha256": "51b01bfee00def2c121e09fd42c87caa0e000193219b3aa8d076e3ea1d30dc26",
+ "emenda": "PROTOCOL_11CROSS_AMENDMENT_1 (perfil misto GPU/CPU, num_ctx 16384; antes dos dados)",
+ "estado": "11CROSSLLM_PASS",
+ "gate": "PASS 12/12",
+ "chamadas": 600,
+ "chamadas_smoke_sonda": 2,
+ "tokens_logicos": 2835620,
+ "classes": {"P11": "UNIVERSAL", "P11G": "UNIVERSAL", "MX_b40_E_RN": "MODEL_SPECIFIC (sem interacao significativa)", "MX_b20_AX_N": "UNRESOLVED (LCB falha nos dois)", "M1": "FAILS_BOTH"},
+ "analise_estatistica": {"veredito": "SEM PROBLEMAS DETECTADOS", "exit": 0, "friedman_p": 0.855},
+ "veredito_revisao_adversarial": "CONFIRMED_WITH_CAVEAT",
+ "afirmacao_permitida": "nao inferioridade de uma decisao fixa (P11/P11G) em dois modelos locais de 7-8B, sobre casos reutilizados",
+ "proximo": "12-STATIC"
+}

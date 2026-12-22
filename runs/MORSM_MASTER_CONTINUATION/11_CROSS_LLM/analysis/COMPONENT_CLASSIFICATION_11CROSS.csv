@@ -1,0 +1,6 @@
+componente,arm,classe,pass_llama3.1:8b,pass_qwen2.5-coder:7b
+L0 lossless,M1,FAILS_BOTH,False,False
+política P11 (ET ação-condicional + OOD Mahalanobis),P11,UNIVERSAL,True,True
+P11 + fallback por tipo (pós-hoc),P11G,UNIVERSAL,True,True
+compositor de mistura (alta economia),MX_b20_AX_N,UNRESOLVED,False,False
+compositor de mistura R×N (alta qualidade),MX_b40_E_RN,MODEL_SPECIFIC,True,False

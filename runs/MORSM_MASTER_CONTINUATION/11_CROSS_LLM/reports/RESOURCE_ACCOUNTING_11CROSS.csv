@@ -1,0 +1,3 @@
+﻿etapa,fase,chamadas,tokens_logicos,horas,chamadas_acumuladas_master,tokens_acumulados_master,teto_global_chamadas,teto_global_tokens,custo_financeiro
+11CROSS,sonda_VRAM,2,30,,8026,38635454,10000,75000000,0
+11CROSS,CROSS,600,2835620,0.39,8626,41471074,10000,75000000,0

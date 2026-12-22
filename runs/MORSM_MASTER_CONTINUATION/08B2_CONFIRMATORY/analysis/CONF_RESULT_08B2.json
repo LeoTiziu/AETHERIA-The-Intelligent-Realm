@@ -1,0 +1,56 @@
+{
+ "estado": "08B2_CONF_PASS",
+ "testes_primarios": {
+  "C1": {
+   "media": 0.7923177083333333,
+   "t": 6.812919539602568,
+   "crit": 1.688545491816277,
+   "rejeita_H0": true
+  },
+  "C2": {
+   "media": -0.024739583333333332,
+   "t": 3.6861857595315497,
+   "crit": 1.9230071731179814,
+   "rejeita_H0": true
+  },
+  "C3": {
+   "media": 0.5280102709025445,
+   "t": 17.077875206720023,
+   "crit": 1.6981079890528683,
+   "rejeita_H0": true
+  }
+ },
+ "secundarias": {
+  "p1_lcb95_boot": 0.7571614583333334,
+  "d_lcb95_boot": -0.03645833333333333,
+  "s_lcb95_boot": 0.4955442536429055,
+  "economia_razao_medias": 0.5249044758483076,
+  "economia_razao_lcb95": 0.49208179696940024,
+  "p0_M0": 0.8170572916666666,
+  "pi_OOD": 0.011067708333333334,
+  "frac_P11_igual_M0": 0.20638020833333334,
+  "acoes": {
+   "P01": 662,
+   "P02": 394,
+   "M0": 317,
+   "M1": 102,
+   "P03": 27,
+   "P04": 20,
+   "P07": 4,
+   "P05": 4,
+   "P09": 4,
+   "P08": 2
+  },
+  "familias_d_zero": 201,
+  "casos_ganho": 22,
+  "casos_perda": 60
+ },
+ "por_arquetipo_harm": [
+  "git_diff",
+  "mixed"
+ ],
+ "G": 256,
+ "m": 6,
+ "gate_tecnico": "PASS",
+ "aviso": "escopo: famílias novas dos 8 arquétipos sintéticos; qwen2.5-coder:7b; não generaliza a outros contextos"
+}

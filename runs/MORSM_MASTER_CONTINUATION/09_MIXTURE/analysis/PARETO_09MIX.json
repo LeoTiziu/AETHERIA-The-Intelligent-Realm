@@ -1,0 +1,14 @@
+{
+ "pareto_4obj": [
+  "M0",
+  "MX_b20_AX_N",
+  "MX_b20_V_N",
+  "MX_b40_AX_R",
+  "MX_b40_E_AR",
+  "MX_b40_E_RN"
+ ],
+ "pareto_2obj_qT": [
+  "MX_b20_AX_N",
+  "MX_b20_V_N"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "phase": "CONF",
+  "utc": "2026-12-21T22:12:09Z",
+  "checks": {
+    "cobertura_completa": true,
+    "ids_unicos": true,
+    "sem_abandono_definitivo": true,
+    "metrologia_T_in": true,
+    "L0_verificado": true,
+    "recovery_contabilizado": true,
+    "ordem_executada_igual_plano": true,
+    "sem_familia_consecutiva": true,
+    "dois_bracos_por_caso": true,
+    "soma_tokens_consistente": true,
+    "sem_truncamento_inesperado": true
+  },
+  "status": "PASS",
+  "calls": 1536,
+  "tokens": 9043910,
+  "elapsed_h": 1.0254555555555593,
+  "nota": "PASS depende de execução e integridade, não de desempenho"
+}

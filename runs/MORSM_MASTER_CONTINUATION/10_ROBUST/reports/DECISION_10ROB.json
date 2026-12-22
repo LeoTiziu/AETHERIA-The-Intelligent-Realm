@@ -1,0 +1,26 @@
+{
+ "step": "10-ROBUST",
+ "utc": "2026-12-21T19:40:00Z",
+ "freeze_sha256": "43964246b13cd8374ad04e47e9897577fe1592855fc859b5571794e1d1d945a8",
+ "estado": "10ROBUST_PASS",
+ "gate_tecnico": {"PILOT": "PASS", "DEV": "PASS 11/11"},
+ "chamadas": {"PILOT": 160, "DEV": 2400, "total": 2560},
+ "tokens": {"PILOT": 749691, "DEV": 12875884, "total": 13625575},
+ "candidatos_que_passam_R1_R4": ["P11", "P11G"],
+ "campeao_pela_regra_pre_registrada": "P11G",
+ "regra": "menor CVaR10 da perda entre os que passam; empate a 0,01 -> maior economia",
+ "CVaR10": {"P11G": 0.8542, "P11": 0.8958, "M0": 0.8542},
+ "economia": {"P11": {"pontual": 0.534, "lcb99": 0.422}, "P11G": {"pontual": 0.375, "lcb99": 0.244}},
+ "ressalvas_revisao_adversarial": [
+  "campeao decidido por ~2 casos binarios de 480; n efetivo da cauda ~5 familias; sem IC para o CVaR",
+  "P11G e pos-hoc (08B.2 E4); o dano de git_diff que o motivou nao replicou no 10ROB (d=0) -> variante exploratoria, sem vantagem de qualidade demonstrada sobre P11",
+  "P11 e P11G empatados em qualidade (diferem so em 6 casos de git_diff, saldo 0); P11 economiza 0,16 a mais",
+  "ruido benigno: bloco de log de 25% nao altera o tipo detectado nem o OOD; robustez do roteamento nao testada",
+  "R1 e R4 pouco discriminantes; json_tool e logs abaixo de 0,65 ate no M0"
+ ],
+ "veredito_revisao_adversarial": "CONFIRMED_WITH_CAVEAT",
+ "analise_estatistica": {"comando": "grupos --valor q --grupo arm --bloco family_id", "veredito": "SEM PROBLEMAS DETECTADOS", "exit": 0, "friedman_p": 0.563},
+ "politica_congelada": "analysis/ROBUST_POLICY_10ROB.json (P11G, pela regra); P11 mantido como politica alternativa declarada no Static",
+ "promocao_producao": "NAO_AUTORIZADA (§1, AUTO_PRODUCTION_PROMOTION=FALSE)",
+ "proximo": "11-CROSS-LLM"
+}

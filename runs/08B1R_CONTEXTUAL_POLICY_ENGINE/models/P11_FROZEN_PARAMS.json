@@ -1,0 +1,130 @@
+{
+ "politica": "P11_ET_OOD_M1",
+ "leaf": 5,
+ "inner_log_loss": 0.2986115563360235,
+ "lambda": 0.0,
+ "lambda_tab": [
+  {
+   "lam": 0.0,
+   "delta": 0.005208333333333334,
+   "lb": -0.02821915165474615,
+   "economia": 0.5584996405642553
+  },
+  {
+   "lam": 0.5,
+   "delta": 0.010416666666666668,
+   "lb": -0.01680551680304782,
+   "economia": 0.4948939173520388
+  },
+  {
+   "lam": 1.0,
+   "delta": 8.673617379884035e-19,
+   "lb": -0.017270876613893857,
+   "economia": 0.33586880660785623
+  },
+  {
+   "lam": 1.5,
+   "delta": 0.0,
+   "lb": -0.012212353970720504,
+   "economia": 0.23636010093008086
+  },
+  {
+   "lam": 2.0,
+   "delta": 0.0,
+   "lb": -0.012212353970720504,
+   "economia": 0.16739688646151551
+  },
+  {
+   "lam": 3.0,
+   "delta": 0.005208333333333334,
+   "lb": -0.0033593749999999995,
+   "economia": 0.08689179085422627
+  }
+ ],
+ "q_star": 0.99,
+ "q_tab": [
+  {
+   "q": 0.9,
+   "sens": 0.96875,
+   "fpr": 0.2619047619047619,
+   "youden": 0.7068452380952381
+  },
+  {
+   "q": 0.95,
+   "sens": 0.9427083333333333,
+   "fpr": 0.16964285714285712,
+   "youden": 0.7730654761904762
+  },
+  {
+   "q": 0.975,
+   "sens": 0.8645833333333333,
+   "fpr": 0.08035714285714285,
+   "youden": 0.7842261904761905
+  },
+  {
+   "q": 0.99,
+   "sens": 0.8333333333333334,
+   "fpr": 0.047619047619047616,
+   "youden": 0.7857142857142858
+  }
+ ],
+ "mahalanobis_thr": 4.671507636165972,
+ "ood_cols": [
+  "T_context",
+  "n_lines",
+  "n_units",
+  "prop_code",
+  "prop_json",
+  "prop_text",
+  "dup_line_frac",
+  "ttr",
+  "compressibility",
+  "len_question_words",
+  "n_ids",
+  "id_density",
+  "bm25_top1",
+  "bm25_top10_mean",
+  "bm25_entropy_top20",
+  "n_candidates",
+  "bm25_gini"
+ ],
+ "features": [
+  "r",
+  "b",
+  "is_M0",
+  "is_M1",
+  "T_context",
+  "n_lines",
+  "n_units",
+  "prop_code",
+  "prop_json",
+  "prop_text",
+  "dup_line_frac",
+  "ttr",
+  "compressibility",
+  "len_question_words",
+  "kind_source_code",
+  "kind_log",
+  "kind_test_output",
+  "kind_json",
+  "kind_git_diff",
+  "kind_documentation",
+  "kind_conversation_history",
+  "kind_mixed",
+  "n_ids",
+  "id_density",
+  "ids_in_context_frac",
+  "bm25_top1",
+  "bm25_top10_mean",
+  "bm25_entropy_top20",
+  "n_candidates",
+  "bm25_gini"
+ ],
+ "t_out_hat": 9.030448717948717,
+ "n_estimators": 200,
+ "max_features": "sqrt",
+ "random_state": 0,
+ "regra_reajuste": "08B.1-R — congelamento do P11 nas 64 famílias DEV (resposta à revisão adversarial F1). Offline.\nRegra de reajuste (a mesma do procedimento avaliado, aplicada a todas as famílias):\n- folds internos = fold externo do CV_SPLITS mod 4 (4 grupos de famílias estratificados por arquétipo);\n- leaf ∈ {5, 20} pela menor perda logarítmica interna; λ = menor λ com limite inferior interno ≥ −0,05 (senão 3);\n- q* por LOAO interno (Youden; empate → maior q); colunas OOD com variância nas 64 famílias; seed 0.\nSaídas: models/P11_FROZEN.joblib, models/P11_FROZEN_PARAMS.json com SHA256.\n",
+ "joblib_sha256": "bc1f097c1e8dde6a8c5718248ef37337d08f39ae9e1fe4542ff0d85e1905b12c",
+ "nota": "joblib é dependente de versão (sklearn 1.9.1); a regra + seeds reproduzem o objeto"
+}

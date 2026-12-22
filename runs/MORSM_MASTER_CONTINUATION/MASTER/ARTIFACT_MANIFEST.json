@@ -1,0 +1,856 @@
+{
+ "utc": "2026-12-21T19:52:11Z",
+ "n": 170,
+ "files": [
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/ADVERSARIAL_REVIEW_08B1S.md",
+   "bytes": 2342,
+   "sha256": "651f18fa1090aa6174721caf78d2e3ec1fd6cf2b7cf774b922c64b835ed102be"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/CHAMPION_ARCHITECTURE_08B1S.json",
+   "bytes": 275,
+   "sha256": "96b4b2e89a0b69ddbef3589eff7004d0f37f90879e2eee00e60df9f1f8b39213"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/DECISION_08B1S.json",
+   "bytes": 341,
+   "sha256": "e20e5771fa59cb2d53d80805ce115e51d72e5907bd4bdd0945ca48961b857855"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/EXECUTIVE_SUMMARY_08B1S.md",
+   "bytes": 599,
+   "sha256": "fe75d71c5e377de28222f3b9bff2f9297b24356693560a3ac9b1492e6998e520"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/LIMITATIONS_08B1S.md",
+   "bytes": 721,
+   "sha256": "86a29a436374f2eab83b208195f7c01d006d82ab7abd03590109b09e79ffc509"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/PROTOCOL_08B1S.md",
+   "bytes": 3430,
+   "sha256": "fa0bd906945876ff6e84de70fc8d09f320665a947b1eeb88e2c5d41a0969d5b0"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/RELATORIO_FINAL_08B1S.md",
+   "bytes": 3371,
+   "sha256": "da9e047ff04b9b2d1315546adb7f20810a7feab0179ef8dddd908a2029fea574"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/REPORT_FOR_CHATGPT_08B1S.md",
+   "bytes": 595,
+   "sha256": "9f9d9846bd59c0cc287152efac63d19b45a8ad95f0c969874dbd49ddaa458efa"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/RESOURCE_ACCOUNTING_08B1S.csv",
+   "bytes": 47,
+   "sha256": "781a618d98363e9bc99927cc2ac86e23aca3e66f9b8124fe4b6db9eaca56b687"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/reports/SCIENTIFIC_REVIEW_08B1S.md",
+   "bytes": 459,
+   "sha256": "d920d0f2b3b85e986804498707d5e6544e7631d543e4db04f964579f5c06c6cd"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/scripts/run_08b1s.py",
+   "bytes": 15328,
+   "sha256": "f7b5702e185e1cd8daab00ef375d2d0f874d51adcf7bf67b148fbec17346f5e4"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B1S_SPECIALISTS/scripts/stats_08b1s.py",
+   "bytes": 8191,
+   "sha256": "07d0b30f696b14f6ce743117f6fc3cfef7a5c18b7e5e820140027da001f33e10"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/analysis/CONF_BY_ARCHETYPE_08B2.csv",
+   "bytes": 745,
+   "sha256": "2be5f70752d7a6d753f992ece3f0aa4d489a0f76c0c1e4984c76bca2ad57804c"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/analysis/CONF_BY_SIZE_08B2.csv",
+   "bytes": 136,
+   "sha256": "0e63c05a841318d5941eb40786a7a26f0db6df52a55550bbc3d651c4160113b8"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/analysis/CONF_CASE_LEVEL_08B2.csv",
+   "bytes": 194767,
+   "sha256": "46a59cde2845629992879c5da61632e74152b5e7c7d9567e05345502430a82a1"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/analysis/CONF_FAMILY_LEVEL_08B2.csv",
+   "bytes": 19599,
+   "sha256": "8e74231baa17eb4f3c0046719aae083dab60876d1aa31ccb24d1b425ff84efe8"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/analysis/CONF_P11_CALIBRATION_08B2.csv",
+   "bytes": 300,
+   "sha256": "d23be44a183db13e8a12dec57704df58514a7e5c54b55ef52e4157b86d0f7277"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/analysis/CONF_RESULT_08B2.json",
+   "bytes": 1282,
+   "sha256": "105e113f1549b9b184982473973071d20b2095e2f1ad48be1b47b22f89af9a57"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/analysis/STATS_GRUPOS_Q_08B2.csv",
+   "bytes": 10855,
+   "sha256": "3adf2db924e9e4f700e5077fe9623d0b5fe63a8af7cfb1f0b838c69590316834"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/analysis/STATS_GRUPOS_T_08B2.csv",
+   "bytes": 10962,
+   "sha256": "cb395c03ee18995af30b835d658b5b0f43ed7b85d16b741f5b08208a6652c757"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/analysis/STATS_INPUT_D_08B2.csv",
+   "bytes": 10193,
+   "sha256": "4c0fdf1751980f67c27adc571e21ef138fc9f2c4eae765146fb033158a8a83ca"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/audit/COLLECTION_CLOSED_CONF.json",
+   "bytes": 246,
+   "sha256": "654f698fad1ed1d8df4bf805f781dfa37159179b8b7a54d0b7229fedc045ff7a"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/audit/CONF_08B2_GATE.json",
+   "bytes": 637,
+   "sha256": "0c2847724d5ba92225e85f5e8654adcf7fe8d1afc1fe604166ea529821096393"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/reports/ADVERSARIAL_REVIEW_08B2.md",
+   "bytes": 16279,
+   "sha256": "3b8f04e0650afdda42a74910ea456e07c71776abf2ca4b5c0f9316ecdb249c47"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/reports/DECISION_08B2.json",
+   "bytes": 2182,
+   "sha256": "2ae282f381d8cd9ad7e1780160a45bd28b2923e17621cd39e54cc0ead2635377"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/reports/EXECUTIVE_SUMMARY_08B2.md",
+   "bytes": 1188,
+   "sha256": "503603b45fdcf86a57225830aca1bf5fb7b407014ad5eb3419bd6299d527e268"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/reports/LIMITATIONS_08B2.md",
+   "bytes": 1710,
+   "sha256": "c5c537ce30b8a0e0c4f1d149016acc7a9d7b867411c094f737e5d6c67e0cf22d"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/reports/RELATORIO_FINAL_08B2.md",
+   "bytes": 6890,
+   "sha256": "a7ce7af2d46603cf76f787a65f316a51d6c7ddce1612d7c1a93b586c047860e8"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/reports/REPORT_FOR_CHATGPT_08B2.md",
+   "bytes": 1624,
+   "sha256": "bf330903e5bead3305b22baff1a784ea911b17eccb34e1f6734c218fb91f06da"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/reports/RESOURCE_ACCOUNTING_08B2.csv",
+   "bytes": 299,
+   "sha256": "1b9f172b0eb84d1ca50ca347d2c657b3feb91778fd9a8f7176783af09a99f570"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/reports/SCIENTIFIC_REVIEW_08B2.md",
+   "bytes": 1576,
+   "sha256": "0e8c4cc29228930eef30074cd531f388ee020f144929ff0dc313a8dd6dc29a7d"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/scripts/analysis_08b2.py",
+   "bytes": 5029,
+   "sha256": "73f445eace25eedfd44148fb6ad5536f8fff5e988affb34f674aee770d5c3989"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/08B2_CONFIRMATORY/scripts/run_08b2.py",
+   "bytes": 24969,
+   "sha256": "149ea94ce3693f2bdd92e4258457e65c0f9cd200c8882bfca2936b5211d66ec7"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/analysis/ARM_BY_ARCHETYPE_09MIX.csv",
+   "bytes": 11961,
+   "sha256": "7f61afde8674e481125f36a55121b87876231fffe17133e0527ef2c22468b1ca"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/analysis/ARM_SUMMARY_09MIX.csv",
+   "bytes": 5826,
+   "sha256": "0a28469de34b111e8367eadbfdd2b1619c9bae6e5df3f83441c8134349e176be"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/analysis/MIX_RESULT_09MIX.json",
+   "bytes": 3831,
+   "sha256": "cc1011d4399715fcac6d06b8b84bf16188f5c75488c5d0888d4537890a249cd4"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/analysis/MIX_VS_ANCHORS_09MIX.csv",
+   "bytes": 5629,
+   "sha256": "9f5f5131a2179ccb79b12267bbb0f96b693f874d0ed8c49ee8159a9570e13265"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/analysis/MIXTURE_MODEL_CV_09MIX.csv",
+   "bytes": 440,
+   "sha256": "aa46eb3b2a0990fdeca56258a4885e6ac7925fd4c3086f4db45bb4fb9b52eb4d"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/analysis/PARETO_09MIX.csv",
+   "bytes": 3493,
+   "sha256": "24c8dd6c0e26e45ae1263c793e73034a5a877cc0b79b972f99f2f9e3a30f909a"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/analysis/PARETO_09MIX.json",
+   "bytes": 187,
+   "sha256": "181699123485f49159442b59fe003a156db1ad52dd04e0b0e1dc1bd49a48698f"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/analysis/STATS_INPUT_CELLS_09MIX.csv",
+   "bytes": 1937,
+   "sha256": "dffe562f623bb6218654fe2f1a0e1ba074931871795acd5c4d9d6b58c8178070"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/audit/COLLECTION_CLOSED_DEV.json",
+   "bytes": 246,
+   "sha256": "1b18d3dd1fc91402c301c1ea25d023e465d76cb6f4ceddb43c2409266528ceb3"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/audit/COLLECTION_CLOSED_PILOT.json",
+   "bytes": 244,
+   "sha256": "511888a2bb5d4e6d45f6d6f77e5149ac6ab2f98b387d3d26975375884968fa71"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/audit/DEV_09MIX_GATE.json",
+   "bytes": 636,
+   "sha256": "a640e7357f3bccc5e12f5d6d621a0f484f9dc1cc20ff988b3286565d11485571"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/audit/PILOT_09MIX_GATE.json",
+   "bytes": 760,
+   "sha256": "917b9e1f2827f00326c4faa2abb975703abe95e74e76df7c58293e2cda096b71"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/reports/ADVERSARIAL_REVIEW_09MIX.md",
+   "bytes": 13876,
+   "sha256": "9ed7db4ae4352e4ef9c4abb16bb8e8900534557d5d5610d9629569a3fa5e7dfb"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/reports/DECISION_09MIX.json",
+   "bytes": 1244,
+   "sha256": "d777045f62ab186546af04e2b77d935ea3754a468f05e6b395250d33e5f54aa5"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/reports/EXECUTIVE_SUMMARY_09MIX.md",
+   "bytes": 1069,
+   "sha256": "ef0a6c55c3955880c101687c66ad80e7bd5eb4a8e4eb910a7802cefde5622a02"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/reports/LIMITATIONS_09MIX.md",
+   "bytes": 1266,
+   "sha256": "cd949857211a57fc1744ce1a0472946d8c7d140b10e2948ddfa78a5bec743374"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/reports/RELATORIO_FINAL_09MIX.md",
+   "bytes": 8039,
+   "sha256": "f5b717168f5493c8bb25ae370ed63cf4fe2c1ffc1b65e09322d3fa45a9ce2ee3"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/reports/REPORT_FOR_CHATGPT_09MIX.md",
+   "bytes": 1049,
+   "sha256": "25c77f88a7f96bc26996076c73fb95aab9e9a0fb658fdb2bb134673b2277ab53"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/reports/RESOURCE_ACCOUNTING_09MIX.csv",
+   "bytes": 302,
+   "sha256": "9b2e2ceb7fd381adc24e35b5c73e7bdcd0dd09bac2a1dae46b0d506524f87447"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/reports/SCIENTIFIC_REVIEW_09MIX.md",
+   "bytes": 993,
+   "sha256": "c7c7b31d7a9db6d4096b7d40da47714f64a603155c0e65a4e6b7b8e700415259"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/scripts/analysis_09mix.py",
+   "bytes": 11652,
+   "sha256": "e9f80340eedbff8260e2af069dd400184029c2ebfd78c549ddf88e72d76bd4b5"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/scripts/analysis_09mix_pareto.py",
+   "bytes": 2356,
+   "sha256": "e1aaf5c5ec70385145ffac8517a488e9de0095e03031a4251750d98bebb74ecc"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/09_MIXTURE/scripts/run_09mix.py",
+   "bytes": 25199,
+   "sha256": "53eb774f0a817206d908eb8030f04a86af2ce321de24199eda0f03dc60e6f61d"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/analysis/NOISE_MODEL_10ROB.csv",
+   "bytes": 1145,
+   "sha256": "1a54217d167ff361723448dd232410e95427566a3dfa76af48af6e43a65cbdf9"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/analysis/ROBUST_BY_ARCHETYPE_10ROB.csv",
+   "bytes": 1924,
+   "sha256": "3bdec5ab6cde031b15d00c99c0c6d2005c4e42b957dc969227068d375846c0dc"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/analysis/ROBUST_POLICY_10ROB.json",
+   "bytes": 412,
+   "sha256": "9d5041bf7ea29aa65eece3dd432db8a7f51e62dd1bc71c0042ca0a44401e83a5"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/analysis/ROBUST_RESULT_10ROB.json",
+   "bytes": 6493,
+   "sha256": "3224b18ac7a574191db8da57aa638e2e0556dbd75bd581e31ca16a28542ed2ee"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/analysis/ROBUST_SUMMARY_10ROB.csv",
+   "bytes": 2622,
+   "sha256": "89f2b980ec403aa410ae9a83ac3a5ef9d91c2f3b717f86e962fe352bd15a2dc7"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/analysis/STATS_INPUT_Q_10ROB.csv",
+   "bytes": 5723,
+   "sha256": "2cab487674c134a5603f87016184c9aa19e5d21234883bb309c35f85fbf94248"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/audit/COLLECTION_CLOSED_DEV.json",
+   "bytes": 246,
+   "sha256": "a5bb0e0f7fe5523a2d13dd99e6e088b39204cf203195fa708e182e3e25d9f0f5"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/audit/COLLECTION_CLOSED_PILOT.json",
+   "bytes": 244,
+   "sha256": "b5bea6b7f3a7e8ba566407246861855611e46f6a03227faa64214fc42b5652e0"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/audit/DEV_10ROB_GATE.json",
+   "bytes": 637,
+   "sha256": "26bd4669edd34e0eee735d6943ae6fb8fd57ee6e927de7013d6c50a66c6acf17"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/audit/PILOT_10ROB_GATE.json",
+   "bytes": 761,
+   "sha256": "469de635b252fe6b25b6be42b50d7827f70cb18a6bedb333b0a8287d7de010cd"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/reports/ADVERSARIAL_REVIEW_10ROB.md",
+   "bytes": 2266,
+   "sha256": "d832998dfce1fce6ae851feb31644b09fa8bdebe1db24cbeaddb460af76e9c78"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/reports/DECISION_10ROB.json",
+   "bytes": 1767,
+   "sha256": "e9dd331adabe5b9c591ca9452439ba7088f82795977e7cabba1cda64b3d74e4f"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/reports/EXECUTIVE_SUMMARY_10ROB.md",
+   "bytes": 1103,
+   "sha256": "6683adff32295406551356cfff4268b417924f7680587770531183a980504244"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/reports/LIMITATIONS_10ROB.md",
+   "bytes": 1595,
+   "sha256": "c71709c6fec6e2f736d79d2cc447394b487b6d4dc4bb6dc0a6d5e23ab3be57ff"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/reports/RELATORIO_FINAL_10ROB.md",
+   "bytes": 6159,
+   "sha256": "1e89606aa2ea848e66019aa1bb5c1a901df0056b0efb85559614fe9fc9aa6278"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/reports/REPORT_FOR_CHATGPT_10ROB.md",
+   "bytes": 1656,
+   "sha256": "12be9f4898a45a04b7e2d06cd119fdee49128d1ffe73907e01750f9119dd7294"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/reports/RESOURCE_ACCOUNTING_10ROB.csv",
+   "bytes": 484,
+   "sha256": "5405f109bb7a04bad6ac75543f040fa9f705d27b29be3d85224de2d350684012"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/reports/SCIENTIFIC_REVIEW_10ROB.md",
+   "bytes": 1354,
+   "sha256": "8a5eba423aaea1213dd4e7a2bcbcc6f06f05ca89fe6a7997349f03b9cab7cf75"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/scripts/analysis_10rob.py",
+   "bytes": 7650,
+   "sha256": "62ceaeb8a3851b25632c46cc7d30653ad0d19343ed4ca8b1337e172bf14c1f23"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/scripts/run_10rob.py",
+   "bytes": 25639,
+   "sha256": "e0efaa10c061e78d709029698f09e33732455529d8faf95101cd9ecb70595f3e"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/analysis/COMPONENT_CLASSIFICATION_11CROSS.csv",
+   "bytes": 400,
+   "sha256": "98e1636e04f54ec3e7a10d1eb5bf8e6ee1dcf3b2d3c0f421f5fb35b2e87e0cc6"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/analysis/CROSS_BY_ARCHETYPE_11CROSS.csv",
+   "bytes": 4697,
+   "sha256": "c613a644483804943ee724485057e914049bfe9249e10cff6c45fa41c6a71f4c"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/analysis/CROSS_RESULT_11CROSS.json",
+   "bytes": 7337,
+   "sha256": "8aa68d8cec4119e55aee86c06dd29e4da3dc783778b58f05e1924406e1c72a38"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/analysis/CROSS_SUMMARY_11CROSS.csv",
+   "bytes": 2325,
+   "sha256": "900c5857488086579e1f3ceffcb6fa88497607f18f564f461a00836f2fbdfef9"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/analysis/MODEL_X_CONTROL_11CROSS.csv",
+   "bytes": 363,
+   "sha256": "ea10a57e46d737551f26b7ce57fa310052ba4ec6cab56d8f0c92d169a1ec239e"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/analysis/STATS_INPUT_Q_LLAMA_11CROSS.csv",
+   "bytes": 5492,
+   "sha256": "9ca167f561c92f62f10fd213923611f7307978e6771d37266789e0699387974d"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/audit/COLLECTION_CLOSED_CROSS.json",
+   "bytes": 244,
+   "sha256": "ab721acf844a8c7ad3ae6f9ae2b522c241017c5c395c1561291ebcdb601ad290"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/audit/CROSS_11CROSS_GATE.json",
+   "bytes": 690,
+   "sha256": "51d8654df6bcf6b85fc8b62ccfcbe0817c2460ee4f73a3dc1d76d35945594273"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/reports/ADVERSARIAL_REVIEW_11CROSS.md",
+   "bytes": 1439,
+   "sha256": "f609f687df8452f860b38c53236a76badef91e0a7b1f32fa4b38aff7ae6c8111"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/reports/DECISION_11CROSS.json",
+   "bytes": 877,
+   "sha256": "ba5f4197fe73e64d2a83ca3245240fc75bc6d3f4f61741499fe803335c1db429"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/reports/EXECUTIVE_SUMMARY_11CROSS.md",
+   "bytes": 699,
+   "sha256": "70c1b65431ef52cc24aeff0de3fa9e03d0f692c0c7d6ff5c4dae603f6b6b2d4a"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/reports/LIMITATIONS_11CROSS.md",
+   "bytes": 1008,
+   "sha256": "10082bb307567a7ceead9620a27dcf87870f567d5ad5b336368d9e872945c318"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/reports/RELATORIO_FINAL_11CROSS.md",
+   "bytes": 4013,
+   "sha256": "54ecc69823b7b522aa7ba97823d957154aa5255cb6189490dc818c7007b10d92"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/reports/REPORT_FOR_CHATGPT_11CROSS.md",
+   "bytes": 628,
+   "sha256": "7ae1fcbd489afc7e80427c9c93f4576e4c936f1e5bb13fe5717b047129174c27"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/reports/RESOURCE_ACCOUNTING_11CROSS.csv",
+   "bytes": 274,
+   "sha256": "42950abdc3a0cd4014ebe0a6b212c16bda6d1e0085c322e59f75f274cd254e3a"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/reports/SCIENTIFIC_REVIEW_11CROSS.md",
+   "bytes": 722,
+   "sha256": "65bdf40255284ab8e65346d33be26c50e5b0fde97c57197986437a42247bef44"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/scripts/analysis_11cross.py",
+   "bytes": 6356,
+   "sha256": "f3b2a802a3c5e966cdff665f8663cec8b396054786a1efcb86d9ff49520ea28d"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/11_CROSS_LLM/scripts/run_11cross.py",
+   "bytes": 26278,
+   "sha256": "22c5647b07efa02c2f9c4b5cb55d30b6314065c46e5db21a25bf2ec383c39081"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/audit/EQUIVALENCE_STATIC.csv",
+   "bytes": 29432,
+   "sha256": "0445e38e5b6e76e40b650a3565608d82178f2f7b7d316d42f3d0eaf8d9039ee2"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/audit/EQUIVALENCE_STATIC.json",
+   "bytes": 135,
+   "sha256": "b6b12487cf1c136acaafeeb46308edc53093691ce55ddc187c44bd5f50a35b6b"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/dashboard/STATIC_DASHBOARD.html",
+   "bytes": 1218,
+   "sha256": "15c609fcb25ca01e1758e9979cc9bab9b70c8470555296a600b46fe807a764ef"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/reports/ADVERSARIAL_REVIEW_12STATIC.md",
+   "bytes": 986,
+   "sha256": "8bc6628713577ea916cd9fe23bb5884a81f62fb8ecf8ebcd350670c51e053afa"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/reports/DECISION_12STATIC.json",
+   "bytes": 596,
+   "sha256": "a3cc6bc93b3d211a3359b9e337d85fc711cf29c4e2beec624e363f72176e060c"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/reports/EXECUTIVE_SUMMARY_12STATIC.md",
+   "bytes": 442,
+   "sha256": "8db0470c06d88b4c7eea2ce1e880d5df5d9323d7b0b8b81f712760c27546858c"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/reports/LIMITATIONS_12STATIC.md",
+   "bytes": 675,
+   "sha256": "aa5025fa32b866aa47c82b37c424a283eacc179a9213ee11f19e34ed0144460a"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/reports/RELATORIO_FINAL_12STATIC.md",
+   "bytes": 2920,
+   "sha256": "cc5fea18314629a795d8d0d32ce86bf3896631c1f090b2b6ecf64c7f2883031c"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/reports/REPORT_FOR_CHATGPT_12STATIC.md",
+   "bytes": 395,
+   "sha256": "84270e13ef9f2c4a12ac623c32a0af00b86811f4d12ab882a7f5afca90e52e96"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/reports/RESOURCE_ACCOUNTING_12STATIC.csv",
+   "bytes": 101,
+   "sha256": "45a5724f868727d6890d1afa70313bfbe4f4c5c5204468872222a9184c08f5fe"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/reports/SCIENTIFIC_REVIEW_12STATIC.md",
+   "bytes": 986,
+   "sha256": "8bc6628713577ea916cd9fe23bb5884a81f62fb8ecf8ebcd350670c51e053afa"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/scripts/equivalence_static.py",
+   "bytes": 2654,
+   "sha256": "d050ba8574f0672d14e3a79281fa23e6ac1771b9451dcfc451dae4e639b97ee2"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/12_STATIC/scripts/freeze_static.py",
+   "bytes": 3038,
+   "sha256": "71ac5b5f425eec10d8a9635fd3ccf9f720b5819fe24f3969c839bbfff08a4236"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/analysis/ADAPTIVE_CYCLE_RESULT.json",
+   "bytes": 5874,
+   "sha256": "17fe701ce6d38155282e717bba10167b20fdd384ecd818f25d1e7b97ab834078"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/analysis/OFFLINE_VALIDATION_REPLAY.csv",
+   "bytes": 40579,
+   "sha256": "5bc4d88aa6de55dcd351bffd7f50e97a58360be7ba69bc847134239f98397f0b"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/analysis/STATS_INPUT_Q_13ADAPT.csv",
+   "bytes": 1954,
+   "sha256": "7b49f90408690e2d1e911ae2bec1b1db99f04e19209a7c64beabee2ba7257f44"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/registry/CHAMPION",
+   "bytes": 11,
+   "sha256": "ee388dd0aaabc8c2a2e4d650765124d1751e2121fbf687ee0f740a1080feba3f"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/registry/versions.jsonl",
+   "bytes": 2260,
+   "sha256": "311390d286db1d13229dd65788f26d7961b7abbbc8331446d02729f9414c12ad"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/reports/ADVERSARIAL_REVIEW_13ADAPT.md",
+   "bytes": 1282,
+   "sha256": "6f61292a1fce14e36d0bbc2779f304ce34bca53f36966c46241197de10e3c541"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/reports/DECISION_13ADAPT.json",
+   "bytes": 617,
+   "sha256": "57f38d27ff91a33e4d0729c786b1fbc944520fa01685adab239ae78c7a8915d9"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/reports/EXECUTIVE_SUMMARY_13ADAPT.md",
+   "bytes": 583,
+   "sha256": "41310c15bbe670e48ca82a483d1b2db22d23f5b0964014e224f4f177576e023a"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/reports/LIMITATIONS_13ADAPT.md",
+   "bytes": 870,
+   "sha256": "90420aa803ef80c0020b2be1a3ebbc4abbe2cd9330325d77c73ac1a7862a9fce"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/reports/RELATORIO_FINAL_13ADAPT.md",
+   "bytes": 3220,
+   "sha256": "131cbc6625d1b0274217234289f6d587d0fda75be712445c2b70baa2dafd7c2f"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/reports/REPORT_FOR_CHATGPT_13ADAPT.md",
+   "bytes": 638,
+   "sha256": "62653a4b20b55499cfcac196e5add36f822364718c4a33e21a96da3ce76c0051"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/reports/RESOURCE_ACCOUNTING_13ADAPT.csv",
+   "bytes": 95,
+   "sha256": "8a569b869d38129a7c43fdbef014c7c87440230c29c4f5b45d16e1cc82ba6f8f"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/reports/SCIENTIFIC_REVIEW_13ADAPT.md",
+   "bytes": 1282,
+   "sha256": "6f61292a1fce14e36d0bbc2779f304ce34bca53f36966c46241197de10e3c541"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/13_ADAPTIVE/scripts/run_adaptive_cycle.py",
+   "bytes": 11742,
+   "sha256": "db150f0722141772710e50f6ffb2fcade61d876aaf6135687ae4263fe10b93e5"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/CHANGELOG_HANDOFF.md",
+   "bytes": 710,
+   "sha256": "f363356e098050848d71acb078d51e3db2a0a051811621b6251d51993228a274"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/figures/MORSM_AI_MASTER_FLOWCHART.pdf",
+   "bytes": 64435,
+   "sha256": "6cb611a4f1c0c396679ddfb5780ce6ed4ad5e7ee24fb0f433b3a35e953b95c9e"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/figures/MORSM_AI_MASTER_FLOWCHART.png",
+   "bytes": 865105,
+   "sha256": "59f07205f60eb9ea36788a4cd9d7dd7a053629d9d90aad731829ea5b7e7f321e"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/figures/previa.png",
+   "bytes": 135822,
+   "sha256": "c6e6c83c119dc24d3fccac84d43fee0db4038c66566942e3e9677c5b8895bfba"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/HANDOFF_AUDIT.md",
+   "bytes": 595,
+   "sha256": "645f1531dc17d87a793dafb0afc412fdf54f47b1c91336836e24e49c17e4f731"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/MORSM_AI_MASTER_ARCHITECTURE.md",
+   "bytes": 1759,
+   "sha256": "74c9b9724fe48c088c915d787ae23332e5dac86c2f6263af1e5f3b6c4cc9aa11"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/MORSM_AI_MASTER_DECISION.json",
+   "bytes": 1269,
+   "sha256": "2d8657b3b22879356a8d7e98e57ad39294018532867527f0bf428b188f930551"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/MORSM_AI_MASTER_FINAL_REPORT.md",
+   "bytes": 4706,
+   "sha256": "ed7ba2ce1c9b69707d5530ef7c5da27db98c1a7a5886c9e5bea4f69edbd34b18"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/MORSM_AI_MASTER_LIMITATIONS.md",
+   "bytes": 1415,
+   "sha256": "bb1fe7bc5edfa46df2ef2acfa34b657b252fdeeb2752786cf9fdf8fec0f16efb"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/MORSM_AI_MASTER_MATH_METHODS.md",
+   "bytes": 1803,
+   "sha256": "22e3fad98ce7aa4b2b5fbacfe674a3995f293f26df543b0c3a69b0615de4f45a"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/MORSM_AI_MASTER_REPRODUCE.md",
+   "bytes": 1734,
+   "sha256": "75e7b686a433c9d76dc7f0c4de21a4bb43b54e47bc9ae20d253e41ab31953d1b"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/MORSM_AI_MASTER_RESOURCE_ACCOUNTING.csv",
+   "bytes": 523,
+   "sha256": "556c4163f05265491305565899313f98c6effce1d3828728989d8dbd09901ae4"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/NEXT_ACTION.md",
+   "bytes": 647,
+   "sha256": "8f320b82b3de77de1457f63c83def9f3f5b1f33ec0382e32d499c768b7074236"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/PROJECT_STATE.md",
+   "bytes": 498,
+   "sha256": "1e2ac95055a5dc4b0823ae94311828f6579bad43df7e3117b4e873fe9ab2c41f"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/scripts/build_manifest.py",
+   "bytes": 1212,
+   "sha256": "5dc2a95b80e15d341902c9b27f881a6e2ea1f93ecacb72e491805a078d2b7979"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/scripts/fig_flowchart_master.py",
+   "bytes": 2213,
+   "sha256": "2665bba54e7666a69ee2a68f3adcde5c8b4fd0cd1c49ac917ddac4dc2de8009b"
+  },
+  {
+   "path": "runs/MORSM_MASTER_CONTINUATION/MASTER/TASK_LEDGER.md",
+   "bytes": 605,
+   "sha256": "be6dbaf76441c674354cc4bc999c6dd2b86529dd16e7f910467e375d8d9f3070"
+  },
+  {
+   "path": "morsm_ai/static/STATIC_CONFIG.json",
+   "bytes": 2603,
+   "sha256": "c16519e75ecdbc9afdc2f82f077cd5f83e8d31dddd5605161774324857bedefb"
+  },
+  {
+   "path": "planning/06ROUTE_v1/freeze/ARTIFACT_MANIFEST_ROUTE_PLAN.json",
+   "bytes": 14294,
+   "sha256": "4f4669a2c66a854d3a19bb1b0aad19692fe7ec61eef43d1f478c2699c8277f03"
+  },
+  {
+   "path": "planning/06ROUTE_v1/freeze/FREEZE_ROUTE_PLAN_v1.json",
+   "bytes": 12445,
+   "sha256": "d164916a708da04cbbb57bd38809a8208007f655a43c62d3194a3204f45e21ae"
+  },
+  {
+   "path": "planning/07ECO_v1/freeze/ARTIFACT_MANIFEST_ECO_PLAN.json",
+   "bytes": 17545,
+   "sha256": "ded25cfde9dd7798582ed2291174833a6dd5289413166fd1418d077fe279a8ba"
+  },
+  {
+   "path": "planning/07ECO_v1/freeze/FREEZE_ECO_PLAN_v1.json",
+   "bytes": 6960,
+   "sha256": "9a3f324a9a9065feb0e930887f785a875f6c6c607bf0d34aa5811ca76dcb9fc2"
+  },
+  {
+   "path": "planning/07ECO_v2/freeze/ARTIFACT_MANIFEST_ECO_PLAN_v2.json",
+   "bytes": 18776,
+   "sha256": "541269be26ce2b7bd4ea3a33016d5e61e55655aa987947fd70cd11fbe109b881"
+  },
+  {
+   "path": "planning/07ECO_v2/freeze/FREEZE_ECO_PLAN_v2.json",
+   "bytes": 10713,
+   "sha256": "df5f151f54b8f7cb61ded2f53d19da4e7df83263c65cd4bc0af9c340d83ee412"
+  },
+  {
+   "path": "planning/08A2_CONTEXT/freeze/ARTIFACT_MANIFEST_08A2_PLAN.json",
+   "bytes": 5458,
+   "sha256": "b733a651cd67a34286ebaa58490ece482c438b88d13a4dd02faacad2a74342b5"
+  },
+  {
+   "path": "planning/08A2_CONTEXT/freeze/FREEZE_08A2_CONTEXT.json",
+   "bytes": 1928,
+   "sha256": "76556267603b4c960c39b2f07e6a2f9638d0ee23749db9e56320d5852f54182c"
+  },
+  {
+   "path": "planning/08A_CONTEXT/freeze/ARTIFACT_MANIFEST_08A_PLAN.json",
+   "bytes": 9558,
+   "sha256": "d786116c343fa36b654edbd5fc2fe00da6a82c87071b82423c871b74336100f8"
+  },
+  {
+   "path": "planning/08A_CONTEXT/freeze/FREEZE_08A_CONTEXT.json",
+   "bytes": 5362,
+   "sha256": "aa8c830343a8fc38a1cdb7ab307e849d1fdbddfcd77e45441f1907bbf6f691b5"
+  },
+  {
+   "path": "planning/08B1_RSM_ML/freeze/ARTIFACT_MANIFEST_08B1.json",
+   "bytes": 13435,
+   "sha256": "b7fe9a14dcdd8bd10d7bf7d0322f94a542736afc019909b0f990e67f501a5006"
+  },
+  {
+   "path": "planning/08B1_RSM_ML/freeze/DECISION_RULES_08B1.json",
+   "bytes": 2801,
+   "sha256": "347fa06b995395cc8735d7b0ac3fd09a7851bd511a63a220189a492fc44fda81"
+  },
+  {
+   "path": "planning/08B1_RSM_ML/freeze/FEATURE_REGISTRY_08B1.json",
+   "bytes": 7727,
+   "sha256": "1d46dc24d5d838627f0925d743fa27c82e9feca22adc32ddb73d60c17b530268"
+  },
+  {
+   "path": "planning/08B1_RSM_ML/freeze/FREEZE_08B1.json",
+   "bytes": 4129,
+   "sha256": "c1072c6950ebc2bc08b489efbea749902bdf71020883ca24881293c214bbec2d"
+  },
+  {
+   "path": "planning/08B1_RSM_ML/freeze/HYPERPARAMETER_SPACE_08B1.json",
+   "bytes": 2464,
+   "sha256": "f1cbb67c2d53999b1a0c15af6383b0aada87d59b9f2314a3d16b748285da922b"
+  },
+  {
+   "path": "planning/08B1_RSM_ML/freeze/MODEL_REGISTRY_08B1.json",
+   "bytes": 7787,
+   "sha256": "81d393c8af08501b052b1b0eedb210645ed942e62df691e5c3bfde29928735b7"
+  },
+  {
+   "path": "planning/08B2_CONF/freeze/ARTIFACT_MANIFEST_08B2.json",
+   "bytes": 6461,
+   "sha256": "c92b92381f1b204a9c5b7a9c7e9ee745282cb2ba9adfa07beafe659098b42b70"
+  },
+  {
+   "path": "planning/08B2_CONF/freeze/FREEZE_08B2.json",
+   "bytes": 633,
+   "sha256": "ca89e1c9fdf2f3dbc6c13df17f494abf6f4f423828caf6c606a860a5e58ba25b"
+  },
+  {
+   "path": "planning/08B2_CONF/freeze/SAP_CRITICAL_VALUES_08B2.json",
+   "bytes": 1069,
+   "sha256": "70f8f842675774720c6c7f4e42afb97c610e80ceef199169204bc395fcfba9f4"
+  },
+  {
+   "path": "planning/08B2M_CONF/freeze/ARTIFACT_MANIFEST_08B2.json",
+   "bytes": 6740,
+   "sha256": "35addb983a28c48deb4ab0f07643eb966f255c19bf831bd2d88facbf431a0ac6"
+  },
+  {
+   "path": "planning/08B2M_CONF/freeze/ARTIFACT_MANIFEST_08B2_INVALIDATED_LOC_BUG.json",
+   "bytes": 6740,
+   "sha256": "12df5c8e3690fccc2d58af45f07b8d08a32968dfb2a44e4876a825eb7b3a45bd"
+  },
+  {
+   "path": "planning/08B2M_CONF/freeze/FREEZE_08B2.json",
+   "bytes": 633,
+   "sha256": "6d2ab9b808aeb43e9b30e255c928e14609f10e45724f94c3a0796a8c774f8fd9"
+  },
+  {
+   "path": "planning/08B2M_CONF/freeze/FREEZE_08B2_INVALIDATED_LOC_BUG.json",
+   "bytes": 633,
+   "sha256": "122b6968398e38a8260570d3f9ab71e0cfe4fc8d343a0015e1966a8b8a0fb2ce"
+  },
+  {
+   "path": "planning/08B2M_CONF/freeze/SAP_CRITICAL_VALUES_08B2.json",
+   "bytes": 1069,
+   "sha256": "70f8f842675774720c6c7f4e42afb97c610e80ceef199169204bc395fcfba9f4"
+  },
+  {
+   "path": "planning/09MIX/freeze/AMENDMENT_1_FREEZE.json",
+   "bytes": 604,
+   "sha256": "471c5687d1cf8bc7b4f9e3e8a9052fe73298f9ee60dc817af57fe2d00426a929"
+  },
+  {
+   "path": "planning/09MIX/freeze/ARTIFACT_MANIFEST_09MIX.json",
+   "bytes": 6152,
+   "sha256": "8b6e50530b6a868a7debe850cdf2a329c8ee9dd25c9fffb7ec0a8dc0404fdbc9"
+  },
+  {
+   "path": "planning/09MIX/freeze/FREEZE_09MIX.json",
+   "bytes": 743,
+   "sha256": "d8fc3a47dc91ba6e559391d7513b56141faf6a3eadb36aedaadd586c5fa5c860"
+  },
+  {
+   "path": "planning/10ROBUST/freeze/ARTIFACT_MANIFEST_10ROB.json",
+   "bytes": 6848,
+   "sha256": "1fba9a4bc80073f0b8463ef9220d3704d9cbd93c846c6888b6caded3974eeb74"
+  },
+  {
+   "path": "planning/10ROBUST/freeze/FREEZE_10ROB.json",
+   "bytes": 558,
+   "sha256": "43964246b13cd8374ad04e47e9897577fe1592855fc859b5571794e1d1d945a8"
+  },
+  {
+   "path": "planning/11CROSS/freeze/ARTIFACT_MANIFEST_11CROSS.json",
+   "bytes": 6017,
+   "sha256": "54ef96d65ca2889f1f518e66c7ebe04e3ee42fb879b125e63527e174c913dd79"
+  },
+  {
+   "path": "planning/11CROSS/freeze/FREEZE_11CROSS.json",
+   "bytes": 471,
+   "sha256": "51b01bfee00def2c121e09fd42c87caa0e000193219b3aa8d076e3ea1d30dc26"
+  }
+ ]
+}

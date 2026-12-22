@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aetheria"
+version = "0.1.0"
+description = "AETHERIA: redução de tokens de contexto para LLMs, local e auditável (motor MORSM-AI)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Uso local do autor (licença a definir)" }
+# dependências de execução já existem no ambiente do motor (morsm_ai): transformers, scikit-learn, pandas, numpy, joblib, pyyaml
+dependencies = []
+
+[project.scripts]
+aeth = "aetheria.cli:main"
+
+[tool.setuptools]
+packages = ["aetheria"]

@@ -1,0 +1,128 @@
+{
+ "estado": "14CONF_P11G_CONFIRMED",
+ "G": 128,
+ "m": 6,
+ "primario_P11G_vs_M0": {
+  "C1_quality": {
+   "est": 0.81640625,
+   "lcb95": 0.76953125,
+   "limite": 0.65,
+   "pass": true,
+   "t_nominal": 5.950410267066841,
+   "p_unilateral_nominal": 1.2179667829848029e-08
+  },
+  "C2_ni": {
+   "est": 0.0013020833333333317,
+   "lcb95": -0.0078125,
+   "limite": -0.05,
+   "pass": true,
+   "t_nominal": 9.520690596027546,
+   "p_unilateral_nominal": 1.1102230246251565e-16
+  },
+  "C3_economy": {
+   "est": 0.37309764691850866,
+   "lcb95": 0.3202019802744762,
+   "limite": 0.2,
+   "pass": true,
+   "t_nominal": 5.30612151274018,
+   "p_unilateral_nominal": 2.413357536035221e-07
+  },
+  "C4_harm": {
+   "pior_arquetipo": "code",
+   "est": -0.05208333333333333,
+   "limite": -0.1,
+   "pass": true
+  }
+ },
+ "secundario_P11_vs_M0": {
+  "C1_quality": {
+   "est": 0.8020833333333334,
+   "lcb95": 0.7565104166666666,
+   "limite": 0.65,
+   "pass": true,
+   "t_nominal": 5.463249978791082,
+   "p_unilateral_nominal": 1.1855058823506681e-07
+  },
+  "C2_ni": {
+   "est": -0.013020833333333334,
+   "lcb95": -0.026041666666666668,
+   "limite": -0.05,
+   "pass": true,
+   "t_nominal": 4.517189832635302,
+   "p_unilateral_nominal": 7.07362360363728e-06
+  },
+  "C3_economy": {
+   "est": 0.5213757087803241,
+   "lcb95": 0.47684595153742765,
+   "limite": 0.2,
+   "pass": true,
+   "t_nominal": 11.69243042131536,
+   "p_unilateral_nominal": 0.0
+  },
+  "C4_harm": {
+   "pior_arquetipo": "git_diff",
+   "est": -0.0625,
+   "limite": -0.1,
+   "pass": true
+  }
+ },
+ "P11G_vs_P11": {
+  "dq_P11G_menos_P11": {
+   "est": 0.014322916666666666,
+   "ic95": [
+    0.0026041666666666665,
+    0.027343749999999997
+   ],
+   "lcb95": 0.003906250000000001
+  },
+  "ds_P11_menos_P11G": {
+   "est": -0.14827806186181547,
+   "ic95": [
+    -0.1951358087718977,
+    -0.10342165169053226
+   ]
+  }
+ },
+ "P11G_passa": true,
+ "P11_passa": true,
+ "q_M0": 0.8151041666666667,
+ "determinismo_P11_igual_M0": 0.9939024390243902,
+ "n_casos_P11_igual_M0": 164,
+ "frac_P11G_igual_M0": 0.4479166666666667,
+ "calibracao_erro_medio_abs": {
+  "P11": 0.0048936953165468295,
+  "P11G": 0.02040775729293934
+ },
+ "tokens_por_sucesso": {
+  "M0": 9750.594249201278,
+  "P11": 4772.788961038961,
+  "P11G": 6160.805422647528
+ },
+ "ood": {
+  "taxa": 0.015625,
+  "q_P11G_ood": 0.8333333333333334,
+  "q_M0_ood": 0.8333333333333334
+ },
+ "acoes_P11": {
+  "P01": 318,
+  "P02": 199,
+  "M0": 164,
+  "M1": 55,
+  "P03": 17,
+  "P04": 12,
+  "P05": 1,
+  "P08": 1,
+  "P09": 1
+ },
+ "acoes_P11G": {
+  "M0": 344,
+  "P01": 226,
+  "P02": 149,
+  "M1": 44,
+  "P03": 5
+ },
+ "gate_tecnico": "PASS",
+ "B": 10000,
+ "seed": 20290104,
+ "aviso": "escopo: famílias novas dos 8 arquétipos sintéticos; qwen2.5-coder:7b Q4_K_M; prompt D1; mecanismo do 08A-2"
+}

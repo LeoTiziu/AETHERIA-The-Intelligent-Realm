@@ -1,0 +1,63 @@
+{
+ "version": "MORSM-AI-Static-1.0.0",
+ "utc": "2026-12-21T19:25:43Z",
+ "robust_control_policy": "P11G",
+ "alternative_policies": {
+  "P11": "empatado em qualidade com P11G no 10-ROBUST; +0,16 de economia; sem fallback por tipo",
+  "M0": "baseline sem compressão"
+ },
+ "origem": {
+  "10ROBUST": "ROBUST_POLICY_10ROB.json (campeão pela regra de CVaR10; revisão CONFIRMED_WITH_CAVEAT)",
+  "P11": "08B.1-R, confirmada no 08B.2 CONF"
+ },
+ "p11_path": "runs/08B1R_CONTEXTUAL_POLICY_ENGINE/models/P11_FROZEN.joblib",
+ "p11_sha256": "bc1f097c1e8dde6a8c5718248ef37337d08f39ae9e1fe4542ff0d85e1905b12c",
+ "mixtures": {
+  "MX_b20_AX_N": {
+   "beta": 0.2,
+   "X": [
+    0.16666666666666666,
+    0.16666666666666666,
+    0.6666666666666666
+   ]
+  },
+  "MX_b40_E_RN": {
+   "beta": 0.4,
+   "X": [
+    0.0,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "mixtures_status": "reprovadas no 10-ROBUST (R2/R4); disponíveis só para pesquisa",
+ "fallback_kinds_M0": [
+  "git_diff",
+  "mixed"
+ ],
+ "model_target": {
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "num_ctx": 24576,
+  "cap": 128
+ },
+ "tokenizer": "Qwen/Qwen2.5-Coder-1.5B-Instruct@2e1fd397ee46e1388853d2af2c993145b0f1098a (chat template, contagem lógica)",
+ "limits": {
+  "Q_MIN": 0.65,
+  "delta": 0.05,
+  "E_MIN": 0.2
+ },
+ "production": "NAO_PROMOVIDO (AUTO_PRODUCTION_PROMOTION=FALSE)",
+ "hashes": {
+  "morsm_ai/static/engine.py": "cd4bc78674714d62a38aba074ecb811d2c81256f2d58167366c30dee8012ea13",
+  "morsm_ai/static/p11_runtime.py": "05031b46810d3cc3a76620d8950bfa7432ba634ba4abca2ff9b2aa3741144b41",
+  "morsm_ai/static/__main__.py": "6cb85c0f02268c37a92b269efbd9a697caafd3cafca3422f385fd9ad7409e016",
+  "morsm_ai/context/policy2.py": "04ad3b1faffbd13324bbe836901df75e9023c5007ff0f65f4ad274e89f876920",
+  "morsm_ai/context/mixture.py": "6c95421a714abedd874e578784fd6a711e665217dd318cdcfd9e44549c129c60",
+  "morsm_ai/context/structural.py": "d98b3d461f0f8c09df486a23638421b81293958337a555c4a9c65ed312fe2aa8",
+  "morsm_ai/context/recovery.py": "c5a07859ebc9aabed65ad6dea0a4237b9943e8acdf35901be983a2847bb3eadb",
+  "runs/08B1R_CONTEXTUAL_POLICY_ENGINE/models/P11_FROZEN.joblib": "bc1f097c1e8dde6a8c5718248ef37337d08f39ae9e1fe4542ff0d85e1905b12c",
+  "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/analysis/ROBUST_POLICY_10ROB.json": "9d5041bf7ea29aa65eece3dd432db8a7f51e62dd1bc71c0042ca0a44401e83a5",
+  "runs/MORSM_MASTER_CONTINUATION/10_ROBUST/reports/DECISION_10ROB.json": "e9dd331adabe5b9c591ca9452439ba7088f82795977e7cabba1cda64b3d74e4f"
+ }
+}

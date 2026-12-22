@@ -1,0 +1,56 @@
+﻿{
+    "d_lcb95":  -0.0365,
+    "analise_estatistica":  {
+                                "qualidade":  "SEM PROBLEMAS DETECTADOS, exit 0",
+                                "tokens":  "COM RESSALVAS (Levene), exit 0"
+                            },
+    "estado":  "08B2_CONF_PASS",
+    "primarios":  {
+                      "C3":  {
+                                 "media":  0.528,
+                                 "t":  17.078,
+                                 "crit":  1.6981,
+                                 "rejeita":  true
+                             },
+                      "C2":  {
+                                 "media":  -0.0247,
+                                 "t":  3.686,
+                                 "crit":  1.923,
+                                 "rejeita":  true
+                             },
+                      "C1":  {
+                                 "media":  0.7923,
+                                 "t":  6.813,
+                                 "crit":  1.6885,
+                                 "rejeita":  true
+                             }
+                  },
+    "step":  "08B2_CONF",
+    "proximo":  "09_MIX",
+    "freeze_sha":  "6d2ab9b808aeb43e9b30e255c928e14609f10e45724f94c3a0796a8c774f8fd9",
+    "p0_M0":  0.8171,
+    "raw_sha":  "568a198c8a7d5445c7ec475e8a098974176d3c57e1e6ba578fcc2c2f01aa498c",
+    "recursos":  {
+                     "horas":  2.043,
+                     "tokens":  17996248,
+                     "api_paga":  0,
+                     "calls":  3072
+                 },
+    "utc":  "2026-12-21T16:36:26Z",
+    "economia_razao":  0.5249,
+    "formulacao":  "PASS agregado de nao inferioridade com dano localizado (git_diff, mixed)",
+    "errata":  [
+                   "E1",
+                   "E2",
+                   "E3",
+                   "E4"
+               ],
+    "champion":  "P11_condicional_no_escopo",
+    "promocao":  "NOT_AUTHORIZED",
+    "economia_lcb95":  0.4921,
+    "archetype_harm":  [
+                           "git_diff",
+                           "mixed"
+                       ],
+    "revisao_adversarial":  "CONFIRMED_WITH_CAVEAT"
+}

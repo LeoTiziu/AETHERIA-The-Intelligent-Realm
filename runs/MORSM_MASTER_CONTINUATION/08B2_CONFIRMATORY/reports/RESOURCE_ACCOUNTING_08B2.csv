@@ -1,0 +1,7 @@
+﻿etapa,recurso,valor,teto,fracao_teto
+08B2,chamadas_LLM,3072,4500,0.6827
+08B2,tokens_totais,17996248,30000000,0.5999
+08B2,horas_parede,2.043,8,0.2554
+08B2,chamadas_API_paga,0,0,
+GLOBAL_ACUMULADO_MASTER,chamadas_LLM,3072,10000,0.3072
+GLOBAL_ACUMULADO_MASTER,tokens_totais,17996248,75000000,0.2400

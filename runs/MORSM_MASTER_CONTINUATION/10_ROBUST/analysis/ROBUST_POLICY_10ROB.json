@@ -1,0 +1,17 @@
+{
+ "ROBUST_CONTROL_POLICY": "P11G",
+ "ROBUST_MIXTURE": null,
+ "ROBUST_R": "acao por caso (P01..P09) da P11",
+ "ROBUST_B": "idem",
+ "OOD_RULE": "Mahalanobis LW P11 (thr 4.6715) -> M1",
+ "FALLBACK_RULE": "P11 + kind in {git_diff, mixed} -> M0 (pos-hoc)",
+ "PARETO_FRONT": [
+  "M0",
+  "M1",
+  "P11",
+  "P11G",
+  "MX_b20_AX_N",
+  "MX_b40_E_RN"
+ ],
+ "NOISE_MODEL": "analysis/NOISE_MODEL_10ROB.csv"
+}

@@ -1,0 +1,7 @@
+{"step": "14-CONF-P11G", "estado": "14CONF_P11G_CONFIRMED", "veredito_revisao": "CONFIRMED_WITH_CAVEAT", "freeze_sha256": "136f44812da6977744befe67a3beed9bdecfdf4829f43c45379b4e6d95175781",
+ "gate": "PASS", "chamadas": 1536, "tokens": 9043910, "G": 128,
+ "P11G_vs_M0": {"q": 0.8164, "q_lcb95": 0.7695, "d": 0.0013, "d_lcb95": -0.0078, "s": 0.3731, "s_lcb95": 0.3202, "pior_arquetipo": "code -0.052"},
+ "P11_vs_M0": {"q": 0.8021, "d": -0.0130, "d_lcb95": -0.0260, "s": 0.5214, "s_lcb95": 0.4768, "pior_arquetipo": "git_diff -0.0625", "passa": true},
+ "P11G_menos_P11": {"dq": 0.0143, "ic95": [0.0026, 0.0273], "ds_P11_menos_P11G": 0.1483},
+ "analise_estatistica": {"veredito": "SEM PROBLEMAS DETECTADOS", "exit": 0, "friedman_p": 0.069},
+ "champion_static": "P11 (inalterado; troca exige decisao humana e Static 1.2.0)", "promocao_automatica": false}

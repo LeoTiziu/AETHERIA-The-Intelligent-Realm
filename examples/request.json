@@ -1,0 +1,1 @@
+﻿{"context": "2026-01-01 INFO boot ok\n2026-01-01 INFO cache warm\n2026-01-01 ERROR order ord-5521 rejected code=PAY-402\n2026-01-01 INFO retry scheduled\n", "question": "Which order was rejected with code PAY-402?"}

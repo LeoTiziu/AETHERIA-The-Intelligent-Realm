@@ -1,0 +1,227 @@
+{
+ "ciclo": "telemetria → rótulos → drift → dataset candidato → challenger → validação offline → gates → decisão",
+ "drift": {
+  "Z0_limpo": {
+   "feature_drift_n_alertas": 0,
+   "feature_drift_top": [
+    {
+     "feature": "bm25_top10_mean",
+     "PSI": 0.12531106010618162,
+     "KS_p": 0.98497756915162,
+     "energy_std": 0.055570400096427,
+     "alerta": false
+    },
+    {
+     "feature": "id_density",
+     "PSI": 0.11575725337824523,
+     "KS_p": 0.9942766616260806,
+     "energy_std": 0.07717111523566696,
+     "alerta": false
+    },
+    {
+     "feature": "bm25_entropy_top20",
+     "PSI": 0.05624504863581852,
+     "KS_p": 0.9904326973291032,
+     "energy_std": 0.05018657793283034,
+     "alerta": false
+    },
+    {
+     "feature": "ttr",
+     "PSI": 0.05114090528453759,
+     "KS_p": 0.9977105935365912,
+     "energy_std": 0.03373597339260785,
+     "alerta": false
+    },
+    {
+     "feature": "compressibility",
+     "PSI": 0.043814348718832524,
+     "KS_p": 0.9968234355127441,
+     "energy_std": 0.029562053470854593,
+     "alerta": false
+    }
+   ],
+   "ood_rate_ref": 0.010416666666666666,
+   "ood_rate_cur": 0.025,
+   "mahalanobis_mediana_ref": 3.4912590201490694,
+   "mahalanobis_mediana_cur": 3.4844397732187855,
+   "archetype_PSI": 0.0,
+   "calibracao_residuo_medio": 0.04744913483507229,
+   "calibracao_residuo_ic95": [
+    -0.0026823157272938825,
+    0.09758058539743847
+   ],
+   "qualidade_observada": 0.8666666666666667,
+   "flags": {
+    "feature": false,
+    "ood_rate": false,
+    "archetype": false,
+    "calibration": false,
+    "tokens": false,
+    "fallback": false
+   },
+   "DRIFT": false
+  },
+  "Z1_Z2_ruido": {
+   "feature_drift_n_alertas": 7,
+   "feature_drift_top": [
+    {
+     "feature": "T_context",
+     "PSI": 8.868925745551968,
+     "KS_p": 5.4263359299903206e-11,
+     "energy_std": 0.491418146027396,
+     "alerta": true
+    },
+    {
+     "feature": "prop_text",
+     "PSI": 3.9196975128917404,
+     "KS_p": 2.4133107734891762e-05,
+     "energy_std": 0.1328532203738303,
+     "alerta": true
+    },
+    {
+     "feature": "n_lines",
+     "PSI": 1.3358856982226843,
+     "KS_p": 0.0050862218075745725,
+     "energy_std": 0.12545926327010387,
+     "alerta": true
+    },
+    {
+     "feature": "dup_line_frac",
+     "PSI": 1.330438956599192,
+     "KS_p": 0.10155604560955685,
+     "energy_std": 0.07367425650209716,
+     "alerta": true
+    },
+    {
+     "feature": "prop_code",
+     "PSI": 1.3152360357853392,
+     "KS_p": 0.06565980578409454,
+     "energy_std": 0.08704597212381487,
+     "alerta": true
+    }
+   ],
+   "ood_rate_ref": 0.010416666666666666,
+   "ood_rate_cur": 0.016666666666666666,
+   "mahalanobis_mediana_ref": 3.4912590201490694,
+   "mahalanobis_mediana_cur": 3.5279696462445624,
+   "archetype_PSI": 0.0,
+   "calibracao_residuo_medio": 0.04241890042827534,
+   "calibracao_residuo_ic95": [
+    0.010850559628949506,
+    0.07398724122760117
+   ],
+   "qualidade_observada": 0.8541666666666666,
+   "flags": {
+    "feature": true,
+    "ood_rate": false,
+    "archetype": false,
+    "calibration": true,
+    "tokens": false,
+    "fallback": false
+   },
+   "DRIFT": true
+  },
+  "todos": {
+   "feature_drift_n_alertas": 1,
+   "feature_drift_top": [
+    {
+     "feature": "T_context",
+     "PSI": 0.5169448886945777,
+     "KS_p": 0.0008753736348041727,
+     "energy_std": 0.24426969215566058,
+     "alerta": true
+    },
+    {
+     "feature": "prop_text",
+     "PSI": 0.2073029171299528,
+     "KS_p": 0.012062109901465692,
+     "energy_std": 0.06984986019047082,
+     "alerta": false
+    },
+    {
+     "feature": "n_lines",
+     "PSI": 0.144412610123252,
+     "KS_p": 0.12915291222964317,
+     "energy_std": 0.0650211511676603,
+     "alerta": false
+    },
+    {
+     "feature": "ttr",
+     "PSI": 0.12596262286601745,
+     "KS_p": 0.557597980131588,
+     "energy_std": 0.08640999297582184,
+     "alerta": false
+    },
+    {
+     "feature": "id_density",
+     "PSI": 0.11575725337824523,
+     "KS_p": 0.9126909718439327,
+     "energy_std": 0.07717111523566696,
+     "alerta": false
+    }
+   ],
+   "ood_rate_ref": 0.010416666666666666,
+   "ood_rate_cur": 0.020833333333333332,
+   "mahalanobis_mediana_ref": 3.4912590201490694,
+   "mahalanobis_mediana_cur": 3.4874119694128063,
+   "archetype_PSI": 0.0,
+   "calibracao_residuo_medio": 0.038684017631673825,
+   "calibracao_residuo_ic95": [
+    0.015535272517888239,
+    0.061832762745459416
+   ],
+   "qualidade_observada": 0.8541666666666666,
+   "flags": {
+    "feature": true,
+    "ood_rate": false,
+    "archetype": false,
+    "calibration": true,
+    "tokens": false,
+    "fallback": false
+   },
+   "DRIFT": true
+  }
+ },
+ "lote_A_familias": 16,
+ "lote_B_familias": 24,
+ "challenger": {
+  "n_linhas_treino": 3030,
+  "n_linhas_novas": 534,
+  "thr": 5.568372470090616
+ },
+ "gates": {
+  "quality_gate": "PASS",
+  "noninferiority_gate": "PASS",
+  "economy_gate": "PASS",
+  "calibration_gate": "FAIL",
+  "OOD_gate": "PASS",
+  "worst_domain_gate": "PASS",
+  "robustness_gate": "PASS"
+ },
+ "metricas_validacao": {
+  "cobertura_avaliavel": 0.9513888888888888,
+  "lcb_q": 0.7708333333333334,
+  "lcb_d_vs_M0": -0.017361111111111105,
+  "lcb_d_vs_champion": 0.0,
+  "lcb_economia": 0.42045222017938444,
+  "erro_calibracao": 0.06382335931990966,
+  "pior_arquetipo": "code",
+  "d_pior_arquetipo": -0.05555555555555555,
+  "n_familias": 24
+ },
+ "decisao": "REJECT",
+ "champion_atual": "champion_v1",
+ "dominio_candidato_OOD": [
+  {
+   "status": "SUPORTE_INSUFICIENTE",
+   "n_ood": 10,
+   "min_support": 50
+  }
+ ],
+ "rollback_teste_ok": true,
+ "registro": {
+  "champion_v1": "CHAMPION",
+  "challenger_v2": "REJECTED"
+ },
+ "segundos": 649.708413362503
+}

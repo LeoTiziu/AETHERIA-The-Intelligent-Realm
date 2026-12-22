@@ -1,0 +1,11 @@
+{
+ "estado": "08B1S_COMPLETE_P11_RETAINED",
+ "champion": "P11_ET_OOD_M1",
+ "reproducao_P11_por_P13": {
+  "P13_igual_P11_CV": 1.0,
+  "P13_igual_P11_LOAO": 1.0
+ },
+ "PURE_SPECIALIST_PROMOTION": false,
+ "REAL_LLM_CALLS": 0,
+ "criterio": "reports/PROTOCOL_08B1S.md"
+}

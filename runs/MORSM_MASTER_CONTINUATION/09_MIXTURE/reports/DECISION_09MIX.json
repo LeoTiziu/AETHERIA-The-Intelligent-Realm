@@ -1,0 +1,32 @@
+﻿{
+    "composition_matters_regra":  true,
+    "modelo_cv":  "ET",
+    "holm_NI_significativo":  false,
+    "desafiantes_10ROBUST":  [
+                                 "MX_b20_AX_N",
+                                 "MX_b40_E_RN"
+                             ],
+    "leitura":  "regiao viavel por triagem; sem superioridade; sinergia RxN",
+    "viaveis":  [
+                    "MX_b20_AX_N",
+                    "MX_b40_E_RN",
+                    "MX_b40_AX_R",
+                    "MX_b40_AX_N"
+                ],
+    "promocao":  "NONE",
+    "recursos":  {
+                     "horas":  0.795,
+                     "tokens":  7013601,
+                     "calls":  2392
+                 },
+    "step":  "09MIX",
+    "revisao_adversarial":  "CONFIRMED_WITH_CAVEAT",
+    "analise_estatistica":  {
+                                "logT":  "APTO COM RESSALVAS triagem, exit 0, R2pred 0.928",
+                                "q":  "APTO COM RESSALVAS triagem, exit 0, R2pred 0.619"
+                            },
+    "freeze":  "d8fc3a47dc91ba6e559391d7513b56141faf6a3eadb36aedaadd586c5fa5c860",
+    "estado":  "09MIX_COMPLETE_REGION_FOUND",
+    "proximo":  "10_ROBUST",
+    "composition_matters_cv":  false
+}

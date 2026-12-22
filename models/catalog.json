@@ -1,0 +1,156 @@
+[
+ {
+  "id": "aetheria-trim-1",
+  "object": "model",
+  "owned_by": "aetheria-local",
+  "policy": "P11",
+  "status": "champion",
+  "realm": "MERLYN — The Intelligence",
+  "summary": "Escolhe, por requisição, a compressão estrutural com recovery mais barata que o preditor considera segura; OOD → compressão sem perdas; inviável → contexto completo.",
+  "scope": "famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real",
+  "evidence": [
+   {
+    "study": "08B.2-CONF",
+    "type": "confirmatory",
+    "families": 256,
+    "quality": 0.7923177083333333,
+    "delta_vs_passthrough": -0.024739583333333332,
+    "economy": 0.5280102709025445,
+    "verdict": "08B2_CONF_PASS"
+   },
+   {
+    "study": "14-CONF",
+    "type": "confirmatory",
+    "families": 128,
+    "quality": 0.8020833333333334,
+    "quality_lcb95": 0.7565104166666666,
+    "delta_vs_passthrough": -0.013020833333333334,
+    "delta_lcb95": -0.026041666666666668,
+    "economy": 0.5213757087803241,
+    "economy_lcb95": 0.47684595153742765,
+    "worst_archetype": "git_diff -0.062",
+    "verdict": "passa C1–C4 (secundário)"
+   },
+   {
+    "study": "10-ROBUST (ruído de contexto)",
+    "type": "dev",
+    "families": 40,
+    "quality": 0.8541666666666666,
+    "delta_vs_passthrough": 0.0020833333333333337,
+    "economy": 0.5342742287340357,
+    "economy_lcb99": 0.42234423461811804,
+    "verdict": "PASS R1–R4"
+   },
+   {
+    "study": "11-CROSS (llama3.1:8b)",
+    "type": "dev",
+    "families": 40,
+    "quality": 0.8,
+    "delta_vs_passthrough": 2.7755575615628915e-18,
+    "delta_lcb99": -0.041666666666666664,
+    "economy_physical": 0.5473619673657749
+   }
+  ],
+  "notes": [
+   "economia medida contra o contexto completo renderizado (contrafactual) em benchmark; economia em produção precisa de telemetria real",
+   "nenhuma promoção automática; troca de padrão exige nova versão do Static e decisão humana"
+  ]
+ },
+ {
+  "id": "aetheria-guard-1",
+  "object": "model",
+  "owned_by": "aetheria-local",
+  "policy": "P11G",
+  "status": "robust_challenger",
+  "realm": "AELYN — The Guardian",
+  "summary": "trim-1 com fallback ao contexto completo para diffs (git_diff) e contextos mistos; mais segura nesses tipos, menos econômica.",
+  "scope": "famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real",
+  "evidence": [
+   {
+    "study": "14-CONF",
+    "type": "confirmatory",
+    "families": 128,
+    "quality": 0.81640625,
+    "quality_lcb95": 0.76953125,
+    "delta_vs_passthrough": 0.0013020833333333317,
+    "delta_lcb95": -0.0078125,
+    "economy": 0.37309764691850866,
+    "economy_lcb95": 0.3202019802744762,
+    "worst_archetype": "code -0.052",
+    "verdict": "14CONF_P11G_CONFIRMED"
+   },
+   {
+    "study": "10-ROBUST (ruído de contexto)",
+    "type": "dev",
+    "families": 40,
+    "quality": 0.8541666666666666,
+    "delta_vs_passthrough": 0.0020833333333333337,
+    "economy": 0.3754552562548301,
+    "economy_lcb99": 0.24367647286855454,
+    "verdict": "PASS R1–R4"
+   },
+   {
+    "study": "11-CROSS (llama3.1:8b)",
+    "type": "dev",
+    "families": 40,
+    "quality": 0.8083333333333333,
+    "delta_vs_passthrough": 0.008333333333333335,
+    "delta_lcb99": -0.025,
+    "economy_physical": 0.39402329831041455
+   }
+  ],
+  "notes": [
+   "economia medida contra o contexto completo renderizado (contrafactual) em benchmark; economia em produção precisa de telemetria real",
+   "nenhuma promoção automática; troca de padrão exige nova versão do Static e decisão humana"
+  ]
+ },
+ {
+  "id": "aetheria-lossless-0",
+  "object": "model",
+  "owned_by": "aetheria-local",
+  "policy": "M1",
+  "status": "baseline",
+  "realm": "FORGE — The Engineer",
+  "summary": "Compressão sem perdas (L0) apenas; economia pequena.",
+  "scope": "famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real",
+  "evidence": [
+   {
+    "study": "10-ROBUST (ruído de contexto)",
+    "type": "dev",
+    "families": 40,
+    "quality": 0.8458333333333334,
+    "delta_vs_passthrough": -0.0062499999999999995,
+    "economy": 0.04745390239669804,
+    "economy_lcb99": 0.032371701009811515,
+    "verdict": "falha R1–R4"
+   }
+  ],
+  "notes": [
+   "economia medida contra o contexto completo renderizado (contrafactual) em benchmark; economia em produção precisa de telemetria real",
+   "nenhuma promoção automática; troca de padrão exige nova versão do Static e decisão humana"
+  ]
+ },
+ {
+  "id": "aetheria-passthrough",
+  "object": "model",
+  "owned_by": "aetheria-local",
+  "policy": "M0",
+  "status": "baseline",
+  "realm": "The Archives (referência)",
+  "summary": "Contexto completo, sem compressão (referência).",
+  "scope": "famílias sintéticas de 8 arquétipos; qwen2.5-coder:7b Q4_K_M local (llama3.1:8b em DEV); prompt D1; sem validação em tráfego real",
+  "evidence": [
+   {
+    "study": "14-CONF",
+    "type": "confirmatory",
+    "families": 128,
+    "quality": 0.8151041666666667,
+    "economy": 0.0
+   }
+  ],
+  "notes": [
+   "economia medida contra o contexto completo renderizado (contrafactual) em benchmark; economia em produção precisa de telemetria real",
+   "nenhuma promoção automática; troca de padrão exige nova versão do Static e decisão humana"
+  ]
+ }
+]
