@@ -153,4 +153,4 @@ Pilares: **CLI** · **PROMPT** ([docs/PROMPT.md](docs/PROMPT.md)) · **API** · 
 Regiões, ecossistema e paleta: [docs/REALM.md](docs/REALM.md). O motor de pesquisa por trás é o **MORSM-AI** (Aetheria Labs).
 </details>
 
-<p align="center"><img src="assets/concept_art.png" alt="Arte conceitual" width="600"><br><sub>Aetheria · The Intelligent Realm · powered by MORSM-AI</sub></p>
+<p align="center"><img src="realm/brand/banner.png" alt="AETHERIA — The Intelligent Realm — Where every token has a purpose." width="720"><br><sub>Aetheria · The Intelligent Realm · powered by MORSM-AI</sub></p>
