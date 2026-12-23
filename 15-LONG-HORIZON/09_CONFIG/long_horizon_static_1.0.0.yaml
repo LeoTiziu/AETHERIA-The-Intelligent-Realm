@@ -1,0 +1,55 @@
+# MORSM-AI Long Horizon — STATIC 1.0.0 (write-once). Modo balanced = ponto confirmado da RSM simulada (03_LONG_CONTEXT_OPTIMIZER/rsm).
+# Escolha empírica (disponibilidade 0,970 nos 3 blocos de confirmação, ~4,9k tokens/chamada). Não editar: mudança = nova versão.
+# Lida por morsm_ai/long_horizon/config.py, que valida campos e calcula o SHA-256 usado nos freezes.
+enabled: true
+seed: 1501
+
+provider:
+  name: ollama                 # adapters disponíveis: ollama (executa), claude_transcript (só leitura)
+  endpoint: http://127.0.0.1:11434
+  model: qwen2.5-coder:7b
+  digest: dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364   # mesmo digest do Static 1.1.0
+  num_ctx: 24576               # limite de hardware (8 GB de VRAM, preflight 08A); NÃO é limite do método
+  output_cap: 32               # resposta curta (identificador ou valor)
+  safety_margin_tokens: 512    # folga entre o prompt lógico e num_ctx
+  timeout_s: 600
+
+session:
+  target_tokens: 30000         # GATE_30K usa session_tokens_cumulative
+  hard_cap_tokens: null        # sem teto por sessão; os tetos de campanha ficam no protocolo
+
+context:
+  mode: balanced               # economy | balanced | quality | conservative
+  checkpoint_interval: 6       # passos entre checkpoints em disco
+  retrieval_budget: 1500       # tokens recuperados do COLD por chamada (o efetivo vem de modes.<modo>)
+  retrieval_chunks: 3
+  warm_budget: 750             # tokens de resumos (WARM) por chamada (o efetivo vem de modes.<modo>)
+  qa_keep: 2                   # turnos de pergunta/resposta recentes mantidos no HOT
+  dedup: true
+  compress_lossless: true
+
+modes:                         # orçamento do HOT (tokens) por modo; o Static usa o modo de `context.mode`
+  economy:      {hot_budget: 2000,  retrieval_budget: 1000, warm_budget: 500}
+  balanced:     {hot_budget: 4000,  retrieval_budget: 1500, warm_budget: 750}
+  quality:      {hot_budget: 8000,  retrieval_budget: 2500, warm_budget: 1200}
+  conservative: {hot_budget: 16000, retrieval_budget: 3000, warm_budget: 1500}
+
+scales:                        # consumo ACUMULADO da sessão (tokens)
+  S0: [4000, 8000]
+  S1: [8000, 16000]
+  S2: [16000, 32000]
+  S3: [32000, 64000]
+  S4: [64000, 128000]
+  S5: [128000, 256000]
+  S6: [256000, null]
+
+safety:
+  preserve_critical_facts: true
+  conservative_on_ood: true
+  ood_quantile: 0.99           # limiar empírico: quantil das distâncias fora da amostra no PILOT
+
+telemetry:
+  enabled: true
+  store_raw_content: false     # conteúdo bruto só no COLD da corrida, redigido
+
+pricing: null                  # sem tabela de preço verificada: custo monetário = NA

@@ -1,20 +1,28 @@
-<p align="center"><img src="assets/screens/hero.png" alt="Aetheria Realm — painel em pixel art" width="860"></p>
+<p align="center"><img src="assets/aetheria_key_visual.jpg" alt="Welcome to Aetheria: MERLYN, FORGE e AELYN diante do reino" width="860"></p>
 
-<h1 align="center">✨ AETHERIA — The Intelligent Realm</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="realm/brand/aetheria-horizontal-dark.svg">
+    <img src="realm/brand/aetheria-horizontal-light.svg" alt="AETHERIA — The Intelligent Realm" width="520">
+  </picture>
+</p>
+
+<h1 align="center">AETHERIA — The Intelligent Realm</h1>
 
 <p align="center"><b>Metade dos tokens. A mesma resposta.</b><br><i>Where every token has a purpose.</i></p>
+<p align="center">🧙 <b>MERLYN</b> decide · ⚙️ <b>FORGE</b> otimiza · 🛡️ <b>AELYN</b> protege</p>
 
 <p align="center">
-  <img alt="economia" src="https://img.shields.io/badge/economia_de_tokens-52%25-3fbf86?style=for-the-badge">
-  <img alt="qualidade" src="https://img.shields.io/badge/qualidade_mantida-98%25-a46be0?style=for-the-badge">
-  <img alt="confirmatório" src="https://img.shields.io/badge/teste_confirmat%C3%B3rio-PASS-c9a227?style=for-the-badge">
-  <img alt="custo" src="https://img.shields.io/badge/custo_dos_experimentos-R%24_0-6ea2ff?style=for-the-badge">
+  <img alt="economia" src="https://img.shields.io/badge/economia_de_tokens-52%25-55C878?style=for-the-badge&labelColor=0D1230">
+  <img alt="qualidade" src="https://img.shields.io/badge/qualidade_mantida-98%25-6A3DF0?style=for-the-badge&labelColor=0D1230">
+  <img alt="confirmatório" src="https://img.shields.io/badge/teste_confirmat%C3%B3rio-PASS-F7C24D?style=for-the-badge&labelColor=0D1230">
+  <img alt="custo" src="https://img.shields.io/badge/custo_dos_experimentos-R%24_0-2E7BFF?style=for-the-badge&labelColor=0D1230">
 </p>
 <p align="center">
-  <img alt="local" src="https://img.shields.io/badge/100%25-local-1b1340">
-  <img alt="LLMs" src="https://img.shields.io/badge/testado_em-qwen2.5--coder%3A7b_%C2%B7_llama3.1%3A8b-1b1340">
-  <img alt="agentes" src="https://img.shields.io/badge/funciona_em-Claude_Code_%C2%B7_Codex_%C2%B7_Antigravity-1b1340">
-  <img alt="evals" src="https://img.shields.io/badge/evals-131%2F131-3fbf86">
+  <img alt="local" src="https://img.shields.io/badge/100%25-local-32175F?labelColor=0D1230">
+  <img alt="LLMs" src="https://img.shields.io/badge/testado_em-qwen2.5--coder%3A7b_%C2%B7_llama3.1%3A8b-32175F?labelColor=0D1230">
+  <img alt="agentes" src="https://img.shields.io/badge/funciona_em-Claude_Code_%C2%B7_Codex_%C2%B7_Antigravity-32175F?labelColor=0D1230">
+  <img alt="evals" src="https://img.shields.io/badge/evals-131%2F131-1F7A4E?labelColor=0D1230">
 </p>
 
 ---
@@ -29,10 +37,10 @@ flowchart LR
     F --> L["🤖 LLM<br/>~metade dos tokens"]
     G --> L
     L --> R["✅ mesma resposta"]
-    style M fill:#2a1a4a,stroke:#a46be0,color:#fff
-    style F fill:#3a2010,stroke:#e86a22,color:#fff
-    style G fill:#0f3326,stroke:#3fbf86,color:#fff
-    style R fill:#1b1340,stroke:#c9a227,color:#fff
+    style M fill:#32175F,stroke:#6A3DF0,color:#F9FBFF
+    style F fill:#3A1F0E,stroke:#B86832,color:#F9FBFF
+    style G fill:#123F2A,stroke:#55C878,color:#F9FBFF
+    style R fill:#0D1230,stroke:#F7C24D,color:#F9FBFF
 ```
 
 ## 🏆 Resultados
@@ -80,9 +88,26 @@ Relatórios: [docs/RESULTS_ANALYSIS.md](docs/RESULTS_ANALYSIS.md) · [relatório
 
 </details>
 
+## 🔭 Contextos grandes: HORIZON (0.2.0)
+
+Os modelos acima decidem por mensagem (contextos de até ≈ 16k tokens). O HORIZON acompanha **sessões inteiras**, que chegam a centenas de milhares de tokens:
+
+| Modelo | Para quê | Resultado (exploratório) |
+|---|---|---|
+| 🛡️ **`aelyn-hybrid-1`** | sessões longas do **Claude Code**: mostra o contexto ativo e a zona (🟢🟡🟠🔴) e gera um *handoff* para continuar numa sessão nova | **≈ 44 % menos tokens** do provedor nos pares em que trocou de sessão, com qualidade igual; custo de tabela sem diferença demonstrada |
+| 🧙 **`merlyn-lh-1`** | sessões longas com **LLM local**: memória recente + resumos + recuperação + fatos críticos, sempre dentro do teto do modelo | **≈ 61–71 % menos tokens** que históricos integrais; qualidade 0,03 abaixo do melhor baseline (não inferioridade não demonstrada) |
+
+```powershell
+aeth context                                 # quanto contexto a sessão atual do Claude Code está carregando
+aeth handoff --tests "python -m pytest -q"   # texto para continuar numa sessão nova (/clear e colar)
+```
+Detalhes, fórmulas e limites: [docs/LONG_CONTEXT.md](docs/LONG_CONTEXT.md) · cartões: [models/aelyn-hybrid-1.md](models/aelyn-hybrid-1.md), [models/merlyn-lh-1.md](models/merlyn-lh-1.md).
+
 ## 🏰 O painel: Aetheria Realm
 
 `aeth realm` abre o reino em `http://127.0.0.1:8520`: pixel art animada, guardiões clicáveis, grimórios com gráficos e o **recibo de cada mensagem**, ao vivo.
+
+<p align="center"><img src="assets/screens/hero.png" alt="Aetheria Realm: herói do painel" width="860"></p>
 
 <p align="center"><img src="assets/screens/guardians.png" alt="Os três guardiões" width="820"></p>
 
@@ -125,6 +150,18 @@ aeth realm                                       :: o painel do reino
 Pilares: **CLI** · **PROMPT** ([docs/PROMPT.md](docs/PROMPT.md)) · **API** · **MODEL** ([docs/MODEL.md](docs/MODEL.md), [models/](models/)).
 </details>
 
+## 🎨 Identidade visual
+
+Um produto tecnológico premium dentro de um universo fantástico: **Intelligence + Efficiency + Trust**. Fantasia nos títulos (Cinzel), tecnologia na interface (Inter e JetBrains Mono), pixel art só em sprites, badges e CLI.
+
+| | Arquétipo | Pilar | Cores | Símbolo |
+|---|---|---|---|---|
+| 🧙 **MERLYN** | Mago · Sábio | Inteligência | Arcane Purple `#6A3DF0` + Magic Gold `#F7C24D` | estrela / cristal |
+| ⚙️ **FORGE** | Engenheiro · Artesão | Eficiência | Forge Bronze `#B86832` + Gold + Crystal Cyan `#35CFEA` | engrenagem |
+| 🛡️ **AELYN** | Guardião · Protetor | Confiança | Deep Green `#1F7A4E` + Emerald Light `#55C878` + prata | escudo + runa |
+
+Guia: [docs/BRAND.md](docs/BRAND.md) · arquivos: [realm/brand/](realm/brand/) (logos, favicon, app icon, banner) e [realm/icons.svg](realm/icons.svg) (18 ícones em line-art e pixel-art).
+
 ## 🛡️ Garantias do reino
 
 | | |
@@ -150,7 +187,7 @@ Pilares: **CLI** · **PROMPT** ([docs/PROMPT.md](docs/PROMPT.md)) · **API** · 
          Efficiency                Trust
 ```
 
-Regiões, ecossistema e paleta: [docs/REALM.md](docs/REALM.md). O motor de pesquisa por trás é o **MORSM-AI** (Aetheria Labs).
+Regiões e ecossistema: [docs/REALM.md](docs/REALM.md) · identidade visual: [docs/BRAND.md](docs/BRAND.md). O motor de pesquisa por trás é o **MORSM-AI** (Aetheria Labs).
 </details>
 
 <p align="center"><img src="realm/brand/banner.png" alt="AETHERIA — The Intelligent Realm — Where every token has a purpose." width="720"><br><sub>Aetheria · The Intelligent Realm · powered by MORSM-AI</sub></p>

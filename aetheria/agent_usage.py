@@ -27,8 +27,11 @@ STATE = TEL / "registry" / "claude_hook_state.json"
 CODEX_STATE = TEL / "registry" / "codex_collect_state.json"
 SALT = TEL / "registry" / "local_salt.key"
 BIG_CONTEXT = 8000   # chamadas com contexto acima disso são as candidatas naturais ao AETHERIA (descritivo)
+CLAUDE_DIR = Path.home() / ".claude" / "projects"
 CODEX_DIR = Path.home() / ".codex" / "sessions"
 AG_DIR = Path.home() / ".gemini" / "antigravity" / "conversations"
+AG_BRAINS = [Path.home() / ".gemini" / d / "brain" for d in ("antigravity", "antigravity-cli", "antigravity-ide")]
+AG_STATE = TEL / "registry" / "antigravity_tokens_state.json"
 AGENT_LABEL = {"claude-code": "Claude Code", "codex": "Codex", "ollama": "Ollama", "antigravity": "Antigravity"}
 
 
@@ -63,7 +66,14 @@ def _jsave(p: Path, s: dict) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(".tmp")
     tmp.write_text(json.dumps(s, indent=1), encoding="utf-8")
-    tmp.replace(p)
+    for i in range(20):   # no Windows o replace falha enquanto outro processo (painel, linha de status, OneDrive) lê o destino
+        try:
+            tmp.replace(p)
+            return
+        except PermissionError:
+            if i == 19:
+                raise
+            time.sleep(0.1)
 
 
 def _state() -> dict:
@@ -142,8 +152,11 @@ def ingest(path: str | Path, backfill: bool = False) -> dict:
     """Ingestão incremental de um transcript do Claude Code. Na primeira vez, o hook começa 'de agora'; `backfill=True` lê o histórico."""
     p = Path(path)
     st = _state()
-    key = str(p)
+    key = os.path.normcase(str(p))   # o Claude Code grava o mesmo projeto como "C--" e "c--": uma chave só por arquivo
     cur = st.get(key)
+    olds = [k for k in st if k != key and os.path.normcase(k) == key]
+    if olds:   # migra chaves antigas com outra grafia, mantendo o maior offset
+        cur = max([st.pop(k) for k in olds] + ([cur] if cur else []), key=lambda c: c.get("offset", 0))
     size = p.stat().st_size
     if cur is None and not backfill:
         st[key] = {"offset": size, "prompt_id": None, "started_utc": now()}
@@ -294,8 +307,74 @@ def collect_antigravity(root: Path | None = None) -> dict:
     return {"conversas": len(list(base.glob("*.db"))), "novos": append(new)}
 
 
+def collect_antigravity_tokens(roots: list[Path] | None = None) -> dict:
+    """Tokens reais do Antigravity (IDE e CLI): brain/<conversa>/.system_generated/logs/transcript.jsonl, um registro por passo do
+    modelo com `input_tokens`, `cache_read_tokens` e `output_tokens`. Verificado nos dados locais: em 913 de 921 passos com cache a
+    entrada é menor que o cache lido, logo `input_tokens` já exclui o cache (mesma semântica do Claude). Raciocínio e criação de
+    cache não são informados: ficam null. Incremental por arquivo (offset)."""
+    state = _jload(AG_STATE)
+    new = files = 0
+    for base in (roots or AG_BRAINS):
+        if not base.exists():
+            continue
+        client = "cli" if base.parent.name == "antigravity-cli" else "ide"
+        for f in base.glob("*/.system_generated/logs/transcript.jsonl"):
+            conv, key = f.parents[2].name, os.path.normcase(str(f))
+            try:
+                size = f.stat().st_size
+            except OSError:
+                continue
+            off = state.get(key, 0)
+            if off > size:   # transcript recriado
+                off = 0
+            if off == size:
+                continue
+            with open(f, "rb") as fh:
+                fh.seek(off)
+                data = fh.read()
+            end = off + (data.rfind(b"\n") + 1 if b"\n" in data else 0)
+            recs = []
+            for raw in data[: end - off].splitlines():
+                try:
+                    o = json.loads(raw)
+                except Exception:  # noqa: BLE001
+                    continue
+                if not isinstance(o, dict) or ("input_tokens" not in o and "output_tokens" not in o):
+                    continue
+                recs.append({"ts_utc": o.get("created_at"), "agent": "antigravity", "client": client, "session": pseudo(conv), "project": None, "model": o.get("model"),
+                             "is_cloud": False, "prompt": None, "msg": pseudo(f"{conv}:{o.get('step_index')}"), "sidechain": False,
+                             "provider_input_tokens": int(o.get("input_tokens") or 0), "provider_cache_creation_tokens": None,
+                             "provider_cache_read_tokens": int(o.get("cache_read_tokens") or 0), "provider_output_tokens": int(o.get("output_tokens") or 0),
+                             "thinking_tokens": None, "tool_calls": len(o.get("tool_calls") or []), "stop_reason": None, "source": "transcript"})
+            new += append(recs)
+            state[key] = end
+            files += 1
+    _jsave(AG_STATE, state)
+    return {"arquivos": files, "novos": new}
+
+
+def collect_claude(root: Path | None = None, max_age_h: float = 24) -> dict:
+    """Coleta incremental dos transcripts do Claude Code alterados nas últimas `max_age_h` horas, sem depender do hook
+    (que só dispara no fim da resposta e não dispara em sessões abertas antes da instalação). Sobreposição com o hook é
+    eliminada na leitura (deduplicação por sessão e mensagem)."""
+    base = Path(root or CLAUDE_DIR)
+    if not base.exists():
+        return {"arquivos": 0, "novos": 0}
+    cut = time.time() - max_age_h * 3600
+    new = files = 0
+    for f in base.glob("*/*.jsonl"):
+        try:
+            if f.stat().st_mtime < cut:
+                continue
+        except OSError:
+            continue
+        new += ingest(f, backfill=True)["novo"]
+        files += 1
+    return {"arquivos": files, "novos": new}
+
+
 def collect_all(min_interval: float = 0) -> dict:
-    """Coleta Codex e Antigravity. `min_interval` (s) evita varrer de novo em chamadas muito próximas (status line)."""
+    """Coleta Claude Code, Codex e Antigravity. `min_interval` (s) evita varrer de novo em chamadas muito próximas (status line)."""
     stamp = TEL / "registry" / "collect_stamp"
     try:
         if min_interval and time.time() - stamp.stat().st_mtime < min_interval:
@@ -308,7 +387,7 @@ def collect_all(min_interval: float = 0) -> dict:
     except OSError:
         pass
     out = {}
-    for name, fn in (("codex", collect_codex), ("antigravity", collect_antigravity)):
+    for name, fn in (("claude-code", collect_claude), ("codex", collect_codex), ("antigravity", collect_antigravity), ("antigravity-tokens", collect_antigravity_tokens)):
         try:
             out[name] = fn()
         except Exception as e:  # noqa: BLE001
@@ -333,7 +412,8 @@ def load(days: int | None = None) -> list[dict]:
             if k in out and (out[k].get("provider_output_tokens") or 0) >= (r.get("provider_output_tokens") or 0):
                 continue
             out[k] = r
-    return list(out.values())
+    with_tokens = {r.get("session") for r in out.values() if r.get("agent") == "antigravity" and r.get("source") == "transcript"}
+    return [r for r in out.values() if not (r.get("source") == "activity" and r.get("session") in with_tokens)]   # atividade só onde não há tokens
 
 
 def _v(r: dict, k: str) -> int:
@@ -398,7 +478,7 @@ def line() -> str:
         if a["agent"] == "claude-code":
             parts.append(f"Claude hoje {t['calls']} chamadas · novos {fmt_k(t['fresh_input_tokens'])} · cache {t['cache_hit_pct']:.0f}% · saída {fmt_k(t['output_tokens'])}" if t["cache_hit_pct"] is not None
                          else f"Claude hoje {t['calls']} chamadas")
-        elif a["agent"] == "antigravity":
+        elif a["agent"] == "antigravity" and not t["calls_with_tokens"]:
             parts.append(f"{a['label']} {t['calls']} conversas ativas")
         else:
             cl = f" ({t['cloud_calls']} cloud)" if t["cloud_calls"] else ""

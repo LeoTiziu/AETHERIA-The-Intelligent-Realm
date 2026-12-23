@@ -1,6 +1,6 @@
 ---
 name: aetheria
-description: Reduz os tokens de contexto antes de perguntar algo a um LLM local sobre um contexto longo (logs, código, JSON, diffs, documentos). Use quando houver um contexto grande e uma pergunta objetiva sobre ele, e o usuário quiser economizar tokens com o motor AETHERIA local.
+description: Reduz os tokens de contexto antes de perguntar algo a um LLM local sobre um contexto longo (logs, código, JSON, diffs, documentos), e acompanha sessões longas do Claude Code (contexto ativo, zona e handoff para uma sessão nova). Use quando houver um contexto grande e uma pergunta objetiva sobre ele, quando uma sessão do Claude Code estiver muito longa, ou quando o usuário quiser economizar tokens com o motor AETHERIA local.
 ---
 
 # AETHERIA — skill de redução de contexto
@@ -41,6 +41,18 @@ O AETHERIA decide, por requisição, a compressão mais barata que o preditor co
 | `aelyn-1` | a guardiã: mais segura em diffs e contextos mistos, menos econômica |
 | `forge-1` | o engenheiro: só compressão sem perdas |
 | `passthrough` | sem compressão |
+| `aelyn-hybrid-1` | sessão longa do Claude Code: zona do contexto e handoff para sessão nova (ferramentas `aetheria_context_status` e `aetheria_handoff`) |
+| `merlyn-lh-1` | sessão longa com LLM local: memória HOT/WARM/COLD (ferramenta `aetheria_session`) |
+
+## Contextos grandes (HORIZON, desde a 0.2.0)
+
+Para sessões longas, em que o contexto passa de dezenas de milhares de tokens:
+
+- **Claude Code (`aelyn-hybrid-1`).** `aetheria_context_status` (ou `aeth context`) mostra o contexto ativo da sessão e a zona: 🟢 FULL < 30k de conversa, 🟡 PREPARE < 60k, 🟠 SELECTIVE < 100k e 🔴 PRESSURE ≥ 100k. A statusline também mostra. Em SELECTIVE ou PRESSURE, ofereça ao usuário `aetheria_handoff` (ou `aeth handoff`): ele monta um texto com todos os pedidos do usuário verbatim, o estado do git, os testes (se você passar o comando), a última resposta e os arquivos relevantes. O usuário abre uma sessão nova (`/clear`) e cola o texto. Nunca troque de sessão por conta própria.
+- **LLM local (`merlyn-lh-1`).** `aetheria_session` com `start`, depois `add` (conteúdo lido, mensagens do usuário com decisões) e `ask` (devolve as messages com o prompt montado dentro do teto do modelo: memória recente + resumos + trechos recuperados + fatos críticos).
+- **Evidência (exploratória, diga isso ao usuário):**
+  - no piloto com Claude Code real, a troca de sessão reduziu os tokens do provedor em ≈ 44 % nos 3 pares em que ocorreu, sem diferença de qualidade observada; mas o custo a preço de tabela ficou dentro do ruído (economia de custo **não** demonstrada);
+  - no LLM local, a memória de sessão usou ≈ 60–71 % menos tokens que históricos integrais, com qualidade 0,03 abaixo do melhor baseline (não inferioridade não demonstrada).
 
 ## Regras
 - A economia informada é contrafactual: é a comparação com o contexto completo, sem fazer a segunda chamada.

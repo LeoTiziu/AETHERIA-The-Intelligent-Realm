@@ -59,13 +59,20 @@ No coração do reino existe uma força chamada **Aether**: a informação. Quan
 
 ## Paleta
 
+A paleta oficial (dez cores), a tipografia, os ícones e as regras de uso estão em [BRAND.md](BRAND.md).
+
 | Cor | Hex | Uso |
 |---|---|---|
-| Roxo arcano | `#5B2C83` | MERLYN, destaques |
-| Azul celestial | `#2F5DA8` | interface, links |
-| Dourado | `#C9A227` | marca e ênfases |
-| Verde profundo | `#1F6B4A` | AELYN, estado aprovado |
-| Branco luminoso | `#F7F4EA` | fundo e texto sobre escuro |
+| Arcane Purple | `#6A3DF0` | magia, MERLYN, marca |
+| Deep Arcana | `#32175F` | fundos escuros |
+| Celestial Blue | `#2E7BFF` | tecnologia e inteligência |
+| Magic Gold | `#F7C24D` | valor, destaque, sucesso |
+| Deep Green | `#1F7A4E` | AELYN, segurança |
+| Emerald Light | `#55C878` | PASS, estados seguros |
+| Forge Bronze | `#B86832` | FORGE, engenharia |
+| Crystal Cyan | `#35CFEA` | dados e telemetria |
+| Luminous White | `#F9FBFF` | contraste e leitura |
+| Night Realm | `#0D1230` | dashboard, fundos premium |
 
 ## Personalidade
 

@@ -1,0 +1,95 @@
+{
+ "version": "MORSM-AI-LH-Static-1.0.1",
+ "lh_package": "morsm_ai.long_horizon-1.0.0",
+ "utc": "2026-12-22T23:38:37Z",
+ "config_path": "15-LONG-HORIZON/09_CONFIG/long_horizon_static_1.0.0.yaml",
+ "config_sha256": "b87cc6038e7544e578c5d0f5acf36366e4fd52e7e106de53172524e07d399b96",
+ "ood_path": "15-LONG-HORIZON/05_MODELS/ood_lh_1.0.1.json",
+ "ood_sha256": "ef219574b97e125d88f045429968858a967775daafda606962c9e73db0a1b2c0",
+ "shadow_path": "15-LONG-HORIZON/05_MODELS/shadow_et_lh_1.0.1.joblib",
+ "shadow_sha256": "a90c439be4fd5d3ce383f24f7192c56157fc7ca3f23c1b65468f28b8f6c005ed",
+ "code": {
+  "morsm_ai/long_horizon/__init__.py": "c847c874d92f6dfe01e6e3d92744ef596f1675dff55c23d79002785f34d0fd7c",
+  "morsm_ai/long_horizon/__main__.py": "912981968717a0953a1d1a5fd22b3ae29d35a429c808eaf52eb009d26e785b84",
+  "morsm_ai/long_horizon/adapters.py": "56639b448f2b69f3cdb49baba6cb4a59d1557a558f8e27c535bf55c76e8c09a9",
+  "morsm_ai/long_horizon/adaptive.py": "e0007489d586de74892ba19a05a421988a428007769f5ff0d55e21e83e9127b3",
+  "morsm_ai/long_horizon/campaign.py": "b081ef8e74e282cf6a70b2cab663af10d8426b8378699ab2d6a2ec4c0ad86a20",
+  "morsm_ai/long_horizon/claude_transcripts.py": "46e6d9cebcd32beaa59ddff2a1957bb8cec90616c6ee06dbbd57449eb25fe96f",
+  "morsm_ai/long_horizon/config.py": "8a5bcb2bfa4fb97a9416bd5e2990ff67e8d41621e636012fe813ac7081b13433",
+  "morsm_ai/long_horizon/controller.py": "dcd71412ebb28d90011df2462695e49ce6abc248179102afa2e2a913672913ed",
+  "morsm_ai/long_horizon/facts.py": "dc3d2d4e95a55ad2f8f96304a7a28b9476c4ff776afd0afd450ae2d13dc3aa2b",
+  "morsm_ai/long_horizon/harness.py": "a721c36278e31845e6e49ff733b6c78d26ce6250369952acf3f1d0b131866172",
+  "morsm_ai/long_horizon/memory.py": "518d2d17f7426a533dded3ea14c819f73f1736e3e4c5d1b2255b50342bfdac02",
+  "morsm_ai/long_horizon/ood.py": "519f4df230b808518ed79f6356bd7e23bc323db4140e063ba12b4e48c1da2d56",
+  "morsm_ai/long_horizon/telemetry.py": "18eb738aa4305aceed031c792e592cbd76be6e807ca5aac1aec5c2228aa7dc73",
+  "morsm_ai/long_horizon/tokens.py": "a3fa5293fc3c8e7693e0dbca250362bc671fa8c8df2476453997f5ca2279eb56"
+ },
+ "feature_schema": [
+  "step",
+  "context_tokens_current",
+  "session_tokens_cumulative",
+  "n_events",
+  "n_files_live",
+  "files_read",
+  "dedup_ratio",
+  "compression_ratio",
+  "critical_fact_count",
+  "context_churn",
+  "checkpoint_age",
+  "retrieval_tokens_prev",
+  "q_recent"
+ ],
+ "ood": {
+  "threshold": 16.156541052735395,
+  "calibration": {
+   "method": "leave-one-group-out",
+   "quantile": 0.99,
+   "n": 96,
+   "n_groups": 4,
+   "threshold": 16.156541052735395,
+   "oos_median": 2.8144993233081417,
+   "in_sample_median": 2.4524424782835843
+  },
+  "kept": [
+   "step",
+   "context_tokens_current",
+   "n_files_live",
+   "dedup_ratio",
+   "compression_ratio",
+   "critical_fact_count",
+   "context_churn",
+   "checkpoint_age",
+   "retrieval_tokens_prev",
+   "q_recent"
+  ],
+  "dropped": {
+   "session_tokens_cumulative": "colinear (|r|>0.95)",
+   "n_events": "colinear (|r|>0.95)",
+   "files_read": "colinear (|r|>0.95)"
+  },
+  "shrinkage": 0.12702019137411824
+ },
+ "shadow": {
+  "n_train": 96,
+  "fail_rate": 0.22916666666666666,
+  "seed": 1501,
+  "model": "ExtraTreesClassifier(300, leaf=5)"
+ },
+ "training_data": {
+  "path": "15-LONG-HORIZON/08_DATA/PILOT/session_events.jsonl",
+  "sha256": "907e16c77f084f630300f887a3fd47124d09079c2f5917f580949c082d0e2f20",
+  "rows_B_STATIC": 96,
+  "sessions": [
+   "PIL01",
+   "PIL02",
+   "PIL03",
+   "PIL04"
+  ]
+ },
+ "pilot_metrics": {
+  "accuracy_B_STATIC": 0.7708333333333334,
+  "fail_rate": 0.22916666666666666
+ },
+ "supersedes": "05_MODELS/superseded/STATIC_LH_FROZEN.json (1.0.0, defeito D-LH1: context_churn pós-decisão; nunca usado no DEV)",
+ "rules": "NO_UPDATE_DURING_BENCHMARK; Adaptive só em shadow; mudança de qualquer hash = nova versão"
+}

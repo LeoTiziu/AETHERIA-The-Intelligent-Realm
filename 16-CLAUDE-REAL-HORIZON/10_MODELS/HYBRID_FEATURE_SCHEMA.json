@@ -1,0 +1,28 @@
+{
+ "version": "hybrid-features-1.0.0",
+ "state_features": [
+  {
+   "name": "active_context_tokens_call",
+   "formula": "input_tokens + cache_read_input_tokens + cache_creation_input_tokens",
+   "source": "usage da última chamada do transcript",
+   "status": "DERIVED (F1); validada por reuso de prefixo 100% nos 20 pares de braço do PILOT"
+  },
+  {
+   "name": "floor0",
+   "definition": "active_context_tokens_call da 1a chamada do braço (system + ferramentas + memória)",
+   "status": "DERIVED"
+  },
+  {
+   "name": "conv_tokens",
+   "definition": "active_context_tokens_call(última) - floor0",
+   "status": "DERIVED; eixo das zonas"
+  }
+ ],
+ "not_used": [
+  "growth_rate",
+  "critical_fact_count",
+  "tool_output_pressure",
+  "retrieval_need (previstos no prompt; não implementados no 1.0.0)"
+ ],
+ "ledger": "todos os pedidos do usuário, verbatim, com turno de origem; sem regex"
+}

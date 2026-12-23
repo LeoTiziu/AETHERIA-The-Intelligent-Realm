@@ -1,0 +1,53 @@
+# MORSM-AI-CLAUDE-HYBRID-1.0.0 — CONFIGURAÇÃO CONGELADA (write-once). Limiares = os candidatos de PILOT, SEM ajuste (o PILOT não deu evidência para ajustá-los).
+# Qualquer mudança = nova versão e novo freeze. (lida por morsm_ai/claude_horizon/__main__.py). Valores do braço híbrido são CANDIDATOS de PILOT.
+runtime:
+  provider: claude_code
+  real_execution: true
+  local_llm: false
+  claude_code_version: "2.1.356"
+  model: sonnet                       # resolve para claude-sonnet-5-6 (registrado por chamada)
+  permission_mode: acceptEdits
+  max_agent_turns: 80                 # por turno do usuário, igual nos dois braços
+  turn_timeout_s: 3600
+  allowed_tools: [Read, Edit, Write, Glob, Grep, "Bash(python *)", "Bash(python3 *)", "Bash(git status*)", "Bash(git diff*)", "Bash(git log*)", "Bash(ls*)", "Bash(dir*)", "Bash(echo *)", "Bash(tail *)", "Bash(head *)", "Bash(cat *)", "Bash(grep *)", "Bash(wc *)", "Bash(find *)", "Bash(cd *)"]
+  disallowed_tools: [WebFetch, WebSearch, Task, Agent, Skill, PowerShell]   # PowerShell bloqueado (SMOKE R1: uso aleatório entre braços)
+  visible_tests: [python, -m, unittest, discover, -s, tests, -t, .]
+
+experiment:
+  paired: true
+  pilot_target_pairs: 8
+  pilot_max_pairs: 12
+  max_parallel_sessions: 1
+  arms: [A_CLAUDE_NATIVE, B_HYBRID]
+  order: counterbalanced              # pares ímpares A→B, pares pares B→A
+
+hybrid:                               # zonas sobre o CONTEXTO DE CONVERSA = ativo − piso da 1.ª chamada (piso medido ≈ 44,4k)
+  thresholds_are_pilot_candidates: false   # congelados como estão; não foram otimizados
+  full_below: 30000
+  prepare_until: 60000
+  selective_until: 100000
+  max_summary_chars: 3000
+
+adaptive:
+  enabled: false
+  shadow_only: true
+
+ood:
+  mode: descriptive_only
+
+telemetry:
+  enabled: true
+  preserve_raw_provider_usage: true
+
+ceilings:                             # definidos depois do SMOKE a partir da projeção (RESOURCE_PROJECTION_CLAUDE_REAL.md)
+  max_cost_usd_list: 150              # só deste estágio; PILOT (8 pares) gastou US$ 15,83; soma < 250 do protocolo
+  max_session_tokens: 150000000
+
+safety:
+  no_new_external_billing: true
+  stop_on_telemetry_failure: true
+  stop_on_unexpected_cost: true
+  preserve_frozen_15LH: true
+
+paths:
+  work: %LOCALAPPDATA%/morsm_ai/work/16CRH

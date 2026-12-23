@@ -118,7 +118,32 @@ def main(argv=None) -> int:
     ins.add_argument("target", nargs="?", default="all", choices=["all", "claude", "codex", "antigravity", "status"])
     oa = sub.add_parser("openapi")
     oa.add_argument("--out")
+    cx = sub.add_parser("context", help="contextos grandes: contexto ativo e zona do B_HYBRID da sessão do Claude Code (aelyn-hybrid-1)")
+    ho = sub.add_parser("handoff", help="contextos grandes: texto para continuar a sessão do Claude Code numa sessão nova (aelyn-hybrid-1)")
+    for x in (cx, ho):
+        x.add_argument("--session", help="session id do Claude Code (padrão: a sessão mais recente da pasta --cwd)")
+        x.add_argument("--transcript", help="caminho do transcript .jsonl")
+        x.add_argument("--cwd", default=".", help="pasta do projeto (padrão: a atual)")
+    ho.add_argument("--tests", help="comando de testes a rodar e resumir no handoff (ex.: \"python -m pytest -q\")")
+    ho.add_argument("--next", help="próximo pedido, já incluído no fim do handoff")
+    ho.add_argument("--out", help="grava o texto também neste arquivo")
     a = ap.parse_args(argv)
+
+    if a.cmd == "context":
+        from . import horizon as HZ
+        _p(HZ.status(a.session, a.cwd, a.transcript))
+        return 0
+    if a.cmd == "handoff":
+        import shlex
+        from . import horizon as HZ
+        r = HZ.handoff(a.session, a.cwd, a.transcript, a.cwd, shlex.split(a.tests, posix=False) if a.tests else None, a.next)
+        if a.out:
+            Path(a.out).write_text(r["handoff"], encoding="utf-8")
+            r["written"] = a.out
+        print(r.pop("handoff"))
+        print("\n---", file=sys.stderr)
+        _p({k: v for k, v in r.items() if k != "status"} | {"zone": r["status"].get("zone"), "active_context_tokens": r["status"].get("active_context_tokens")})
+        return 0
 
     if a.cmd == "setup":
         r = setup()
@@ -131,7 +156,7 @@ def main(argv=None) -> int:
                 raise SystemExit(f"modelo desconhecido: {a.id}")
             _p(MD.card(mid))
         else:
-            _p([{"id": c["id"], "policy": c["policy"], "status": c["status"], "summary": c["summary"],
+            _p([{"id": c["id"], "kind": c["kind"], "policy": c["policy"], "status": c["status"], "summary": c["summary"],
                  "confirmatory": [{k: e.get(k) for k in ("study", "quality", "delta_vs_passthrough", "economy", "verdict")} for e in c["evidence"] if e["type"] == "confirmatory"]}
                 for c in MD.list_models()])
         return 0

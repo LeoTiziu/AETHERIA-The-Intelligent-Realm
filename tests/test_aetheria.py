@@ -5,6 +5,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -88,7 +89,8 @@ def test_api_health_version_models_openapi(server):
     assert s == 200 and b["engine"].startswith("MORSM-AI-Static") and "x-aeth-request-id" in {k.lower() for k in h}
     assert call(url + "/v1/system/version")[1]["api"] == "v1"
     ms = call(url + "/v1/models")[1]["data"]
-    assert {m["id"] for m in ms} == {"merlyn-1", "aelyn-1", "forge-1", "passthrough"}
+    assert {m["id"] for m in ms if m.get("kind", "request") == "request"} == {"merlyn-1", "aelyn-1", "forge-1", "passthrough"}
+    assert {m["id"] for m in ms if m.get("kind") == "session"} == {"merlyn-lh-1", "aelyn-hybrid-1"}      # contextos grandes (HORIZON)
     assert call(url + "/v1/models/guard")[1]["policy"] == "P11G"
     assert call(url + "/openapi.json")[1]["openapi"] == "3.1.0"
 
@@ -140,7 +142,7 @@ def test_cli(cfgfile, tmp_path):
     run = lambda *a: subprocess.run([sys.executable, "-m", "aetheria", *a], capture_output=True, text=True, env=env, cwd=AETH, timeout=900)  # noqa: E731
     r = run("models", "list")
     assert r.returncode == 0 and "merlyn-1" in r.stdout
-    assert run("--version").stdout.strip().startswith("AETHERIA 0.1.0")
+    assert run("--version").stdout.strip().startswith("AETHERIA 0.2.0")
     assert run("prompt", "show", "agents").returncode == 0
     assert run("openapi", "--out", str(tmp_path / "o.json")).returncode == 0 and json.loads((tmp_path / "o.json").read_text(encoding="utf-8"))["openapi"] == "3.1.0"
     req = tmp_path / "r.json"
@@ -162,7 +164,7 @@ def test_mcp_stdio_protocol(cfgfile):
     r = subprocess.run([sys.executable, "-m", "aetheria.mcp_server"], input="\n".join(json.dumps(m) for m in msgs) + "\n", capture_output=True, text=True, env=env, cwd=AETH, timeout=300)
     out = {j["id"]: j for j in map(json.loads, r.stdout.strip().splitlines())}
     assert set(out) == {1, 2, 3, 4, 5} and out[1]["result"]["serverInfo"]["name"] == "aetheria"
-    assert {t["name"] for t in out[2]["result"]["tools"]} == {"aetheria_optimize", "aetheria_chat", "aetheria_models", "aetheria_usage", "aetheria_feedback", "aetheria_report"}
+    assert {t["name"] for t in out[2]["result"]["tools"]} == {"aetheria_optimize", "aetheria_chat", "aetheria_models", "aetheria_usage", "aetheria_feedback", "aetheria_report", "aetheria_context_status", "aetheria_handoff", "aetheria_session"}
     assert json.loads(out[3]["result"]["content"][0]["text"])["policy"] == "P11"
     assert out[4]["result"]["isError"] is True and out[5]["error"]["code"] == -32601
 
@@ -191,7 +193,8 @@ def test_install_paths_are_ours():
 
 def test_model_aliases_keep_old_names_working():
     from aetheria import models as MD
-    assert set(MD.CATALOG) == {"merlyn-1", "aelyn-1", "forge-1", "passthrough"}
+    assert {k for k, v in MD.CATALOG.items() if v.get("kind") != "session"} == {"merlyn-1", "aelyn-1", "forge-1", "passthrough"}
+    assert {k for k, v in MD.CATALOG.items() if v.get("kind") == "session"} == {"merlyn-lh-1", "aelyn-hybrid-1"}
     for old, new in (("aetheria-trim-1", "merlyn-1"), ("aetheria-guard-1", "aelyn-1"), ("aetheria-lossless-0", "forge-1"), ("aetheria-passthrough", "passthrough"),
                      ("trim", "merlyn-1"), ("guard", "aelyn-1"), ("lossless", "forge-1"), ("merlyn", "merlyn-1"), ("aelyn", "aelyn-1"), ("forge", "forge-1")):
         assert MD.resolve(old, "P11")[0] == new, old
@@ -318,7 +321,7 @@ def test_agent_usage_parse_dedupe_incremental_and_privacy(tmp_path, monkeypatch)
     assert AU.ingest(tp)["novo"] == 0                                                            # idempotente
     AU.ingest(tp, backfill=False)
     st = json.loads((tmp_path / "state.json").read_text(encoding="utf-8"))
-    st[str(tp)] = {"offset": 0, "prompt_id": None}
+    st[os.path.normcase(str(tp))] = {"offset": 0, "prompt_id": None}
     (tmp_path / "state.json").write_text(json.dumps(st), encoding="utf-8")
     AU.ingest(tp)                                                                                # reprocessa do zero: duplicatas somem na leitura
     rs = {r["provider_output_tokens"]: r for r in AU.load()}
@@ -330,11 +333,67 @@ def test_agent_usage_parse_dedupe_incremental_and_privacy(tmp_path, monkeypatch)
     assert "SEGREDO" not in raw and "pedido" not in raw and "sk-abc" not in raw                  # nenhum texto vaza
 
 
+def test_collect_claude_without_hook_and_case_insensitive_state(tmp_path, monkeypatch):
+    from aetheria import agent_usage as AU
+    monkeypatch.setattr(AU, "RAW", tmp_path / "raw")
+    monkeypatch.setattr(AU, "STATE", tmp_path / "state.json")
+    monkeypatch.setattr(AU, "SALT", tmp_path / "salt.key")
+    proj = tmp_path / "projects" / "C--proj"
+    proj.mkdir(parents=True)
+    tp = proj / "s.jsonl"
+    _tx(tp, [{"type": "user", "uuid": "U1", "sessionId": "S1", "message": {"content": "pedido"}}, _msg("A", 5)])
+    old = proj / "velho.jsonl"
+    _tx(old, [_msg("V", 11)])
+    os.utime(old, (time.time() - 3 * 86400,) * 2)                                               # fora da janela: não é lido
+    assert AU.collect_claude(tmp_path / "projects")["novos"] == 1                                 # sessão sem hook: lida do início
+    with open(tp, "a", encoding="utf-8") as f:
+        f.write(json.dumps(_msg("B", 7)) + "\n")
+    assert AU.collect_claude(tmp_path / "projects")["novos"] == 1                                 # só o trecho novo
+    if os.name == "nt":   # a outra grafia do mesmo arquivo continua do mesmo ponto, sem reler
+        assert AU.ingest(str(tp).replace("C--proj", "c--proj"))["novo"] == 0
+    assert sorted(r["provider_output_tokens"] for r in AU.load()) == [5, 7]
+    assert len(json.loads((tmp_path / "state.json").read_text(encoding="utf-8"))) == 1
+
+
+def test_vsix_package_has_manifest_sprites_and_safe_csp(tmp_path):
+    import shutil
+    import xml.etree.ElementTree as ET
+    import zipfile
+    sys.path.insert(0, str(AETH / "scripts"))
+    import build_vsix
+    p = build_vsix.build(tmp_path)
+    with zipfile.ZipFile(p) as z:
+        names = set(z.namelist())
+        ns = {"v": "http://schemas.microsoft.com/developer/vsx-schema/2011"}
+        ident = ET.fromstring(z.read("extension.vsixmanifest")).find("v:Metadata/v:Identity", ns)
+        pkg = json.loads(z.read("extension/package.json"))
+        ext = z.read("extension/extension.js").decode("utf-8")
+    assert {"[Content_Types].xml", "extension/package.json", "extension/extension.js", "extension/media/view.js", "extension/media/view.css", "extension/media/icon.svg"} <= names
+    assert {f"extension/media/sprites/{w}_{k}.png" for w in ("merlyn", "forge", "aelyn") for k in ("idle", "act")} <= names
+    assert ident.get("Id") == pkg["name"] and ident.get("Version") == pkg["version"] and ident.get("Publisher") == pkg["publisher"]
+    assert "default-src 'none'" in ext and "script-src 'nonce-" in ext                            # webview sem script de fora
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node ausente: sem checagem do JavaScript")
+    for f in ("extension.js", "media/view.js"):
+        assert subprocess.run([node, "--check", str(AETH / "vscode" / f)], capture_output=True).returncode == 0
+    js = ("const M=require('module');const o=M._load;M._load=(r,...a)=>r==='vscode'?{workspace:{getConfiguration:()=>({get:()=>'http://exemplo.com:1'})}}:o(r,...a);"
+          "const e=require(process.argv[1]);"
+          "const s=e.toSnapshot({today:{total:{requests:7,tokens_saved_cf:12003,saving_pct_cf:61.4},by_agent:{cli:{requests:1,tokens_saved_cf:6661,saving_pct_cf:80}}}},"
+          "{by_agent:[{agent:'claude-code',label:'Claude Code',today:{calls:3,fresh_input_tokens:10,output_tokens:5,cache_hit_pct:null}}]});"
+          "console.log(JSON.stringify({s,k:e.K(12003),p:e.PCT(61.4),off:e.toSnapshot(null,null).isOnline}))")
+    r = subprocess.run([node, "-e", js, str(AETH / "vscode" / "extension.js")], capture_output=True, text=True, timeout=60)
+    out = json.loads(r.stdout)
+    assert out["k"] == "12,0k" and out["p"] == "61,4%" and out["off"] is False
+    assert out["s"]["saved"] == 12003 and out["s"]["savings"][0]["name"] == "cli" and out["s"]["agents"][0]["cache"] is None
+
+
 def test_hook_never_fails(tmp_path):
-    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "AETHERIA_ENGINE_ROOT": str(tmp_path)}   # erros provocados não vão para a telemetria real
     for stdin in ("", "lixo{", json.dumps({"transcript_path": str(tmp_path / "nao_existe.jsonl")}), json.dumps({"transcript_path": 123})):
         r = subprocess.run([sys.executable, str(AETH / "aetheria" / "hook.py")], input=stdin, capture_output=True, text=True, env=env, timeout=60)
         assert r.returncode == 0 and r.stdout == ""
+    assert len((tmp_path / "telemetry" / "raw" / "hook_errors.jsonl").read_text(encoding="utf-8").splitlines()) == 2
 
 
 def test_claude_hook_install_is_idempotent_and_preserves_others(tmp_path, monkeypatch):
@@ -360,6 +419,8 @@ def _iso(monkeypatch, tmp_path):
     monkeypatch.setattr(AU, "RAW", tmp_path / "raw")
     monkeypatch.setattr(AU, "STATE", tmp_path / "state.json")
     monkeypatch.setattr(AU, "CODEX_STATE", tmp_path / "codex_state.json")
+    monkeypatch.setattr(AU, "AG_STATE", tmp_path / "ag_tokens_state.json")
+    monkeypatch.setattr(AU, "AG_BRAINS", [])
     monkeypatch.setattr(AU, "SALT", tmp_path / "salt.key")
     return AU
 
@@ -532,3 +593,34 @@ def test_antigravity_records_activity_with_null_tokens(tmp_path, monkeypatch):
     assert r["agent"] == "antigravity" and r["provider_input_tokens"] is None and r["provider_output_tokens"] is None and r["generation_records"] == 2
     s = AU.report("antigravity")["all_time"]
     assert s["calls"] == 1 and s["calls_with_tokens"] == 0 and s["input_tokens"] == 0 and s["mean_context_per_call"] is None
+
+
+def test_antigravity_tokens_from_transcripts_replace_activity(tmp_path, monkeypatch):
+    import sqlite3
+    AU = _iso(monkeypatch, tmp_path)
+    d = tmp_path / "conv"
+    d.mkdir()
+    c = sqlite3.connect(d / "convQZ.db")
+    c.execute("create table gen_metadata (idx integer, data blob)")
+    c.commit()
+    c.close()
+    AU.collect_antigravity(d)                                                                     # linha de atividade (tokens null) da conversa convQZ
+    logs = tmp_path / ".gemini" / "antigravity-cli" / "brain" / "convQZ" / ".system_generated" / "logs"
+    logs.mkdir(parents=True)
+    tp = logs / "transcript.jsonl"
+    rows = [{"step_index": 0, "type": "USER", "created_at": "2026-12-20T10:00:00Z", "content": "pedido SEGREDO"},
+            {"step_index": 1, "created_at": "2026-12-20T10:00:05Z", "model": "gemini-x", "input_tokens": 100, "cache_read_tokens": 900, "output_tokens": 40,
+             "content": "resposta SEGREDO", "thinking": "SEGREDO", "tool_calls": [{"name": "a"}, {"name": "b"}]}]
+    tp.write_text("".join(json.dumps(r) + "\n" for r in rows) + '{"parcial": ', encoding="utf-8")
+    roots = [tmp_path / ".gemini" / "antigravity-cli" / "brain"]
+    assert AU.collect_antigravity_tokens(roots)["novos"] == 1 and AU.collect_antigravity_tokens(roots)["novos"] == 0
+    with open(tp, "a", encoding="utf-8") as f:   # completa a linha parcial (passo sem tokens) e acrescenta um passo
+        f.write('1}\n' + json.dumps({"step_index": 3, "created_at": "2026-12-20T10:01:00Z", "model": "gemini-x", "input_tokens": 5, "cache_read_tokens": 1000, "output_tokens": 7}) + "\n")
+    assert AU.collect_antigravity_tokens(roots)["novos"] == 1
+    s = AU.report("antigravity")["all_time"]
+    assert s["calls"] == 2 and s["calls_with_tokens"] == 2                                         # a atividade da mesma conversa some
+    assert s["input_tokens"] == 105 and s["cache_read_tokens"] == 1900 and s["output_tokens"] == 47 and s["tool_calls"] == 2
+    r = [x for x in AU.load() if x["agent"] == "antigravity"][0]
+    assert r["client"] == "cli" and r["thinking_tokens"] is None and r["provider_cache_creation_tokens"] is None
+    raw = "".join(p.read_text(encoding="utf-8") for p in (tmp_path / "raw").glob("*.jsonl"))
+    assert "SEGREDO" not in raw and "convQZ" not in raw                                               # nem texto nem id cru

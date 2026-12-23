@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AETHERIA — The Intelligent Realm</title>
+<meta name="description" content="AETHERIA · The Intelligent Realm · Where every token has a purpose.">
+<meta name="theme-color" content="#0D1230">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/app-icon-180.png">
+<link rel="preload" href="fonts/CinzelDecorative-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Inter-Variable.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="pixel.css">
 </head>
@@ -11,7 +18,7 @@
 <canvas id="sky"></canvas>
 
 <nav>
-  <div class="crest"><span class="gem"></span>AETHERIA</div>
+  <a class="crest" href="#" aria-label="AETHERIA, início"><img class="gem" src="brand/aetheria-symbol.svg" alt="">AETHERIA</a>
   <div class="links">
     <a href="#guardioes">Guardiões</a><a href="#reino">Reino</a><a href="#ao-vivo">Ao vivo</a><a href="#claude">Consumo</a><a href="#modelos">Modelos</a><a href="#labs">Labs</a>
   </div>
@@ -22,10 +29,11 @@
   <header class="hero">
     <canvas id="scene"></canvas>
     <div>
-      <div class="tag">The Intelligent Realm</div>
-      <h1 id="title" class="sr" style="position:absolute;left:-9999px">Welcome to Aetheria</h1>
-      <canvas id="titlePx" aria-hidden="true"></canvas>
-      <p class="sub">Um reino onde inteligência, eficiência e confiança existem em equilíbrio. <b>Onde cada token tem um propósito.</b></p>
+      <div class="welcome">Welcome to</div>
+      <h1 id="title" class="logo">AETHERIA</h1>
+      <div class="realm-sub">The Intelligent Realm</div>
+      <div class="tagline"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-aetheria"/></svg>Where every token has a purpose.<svg class="ico" aria-hidden="true"><use href="icons.svg#i-aetheria"/></svg></div>
+      <p class="sub">Um reino onde inteligência, eficiência e confiança existem em equilíbrio: <b>MERLYN decide, FORGE otimiza, AELYN protege.</b></p>
       <div class="counters" id="counters"></div>
       <div class="cta"><button class="btn" data-open="merlyn">Conhecer os guardiões</button><a class="btn ghost" href="#ao-vivo">Ver ao vivo</a></div>
     </div>
@@ -33,14 +41,14 @@
   </header>
 
   <section id="guardioes">
-    <div class="eyebrow reveal">Os três guardiões</div>
+    <div class="eyebrow reveal"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-aetheria"/></svg>Os três guardiões</div>
     <h2 class="reveal">MERLYN decide. FORGE otimiza. AELYN protege.</h2>
     <p class="lead reveal">Passe o mouse para vê-los em ação; clique para abrir o grimório. Dentro dele, troque de guardião sem fechar (botões no topo, setas ← →).</p>
     <div class="guardians" id="guardians"></div>
   </section>
 
   <section id="reino">
-    <div class="eyebrow reveal">O mapa do reino</div>
+    <div class="eyebrow reveal"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-tower"/></svg>O mapa do reino</div>
     <h2 class="reveal">As regiões de Aetheria</h2>
     <p class="lead reveal">O Aether (a informação) flui da Torre Arcana à Forja e às fronteiras de Emerald Watch. Clique numa região.</p>
     <div class="map-wrap">
@@ -50,7 +58,7 @@
   </section>
 
   <section id="ao-vivo">
-    <div class="eyebrow reveal">Aether Observatory</div>
+    <div class="eyebrow reveal"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-observatory"/></svg>Aether Observatory</div>
     <h2 class="reveal">O reino, ao vivo</h2>
     <p class="lead reveal">Cada uso do AETHERIA no Claude Code, no Codex, no Antigravity, na CLI ou na API aparece aqui. Atualiza a cada 5 segundos.</p>
     <div class="live-grid">
@@ -61,13 +69,13 @@
       <div class="agents" id="agents"></div>
     </div>
     <h3 class="reveal" style="margin-top:34px">Recibo de cada mensagem</h3>
-    <p class="muted reveal">Cada mensagem otimizada mostra o que foi economizado e a qualidade garantida. Verde = tokens poupados · 🛡️ = AELYN protegeu (sem perda de informação).</p>
+    <p class="muted reveal">Cada mensagem otimizada mostra o que foi economizado e a qualidade garantida. Verde = tokens poupados · escudo = AELYN protegeu (sem perda de informação).</p>
     <div class="wins" id="wins"></div>
     <div class="receipts" id="receipts"></div>
   </section>
 
   <section id="claude">
-    <div class="eyebrow reveal">Aether Observatory · consumo dos agentes e modelos</div>
+    <div class="eyebrow reveal"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-telemetry"/></svg>Aether Observatory · consumo dos agentes e modelos</div>
     <h2 class="reveal">O que cada agente e cada modelo gasta</h2>
     <p class="lead reveal">Claude Code, Codex e Ollama (local e <span class="pill gold">cloud</span>), com tokens contados pelo provedor a cada resposta. Sem texto gravado; “—” = o provedor não informa. É o consumo dos agentes, separado da economia do AETHERIA.</p>
     <div class="counters" id="cc-counters"></div>
@@ -83,7 +91,7 @@
   </section>
 
   <section id="modelos">
-    <div class="eyebrow reveal">Os modelos</div>
+    <div class="eyebrow reveal"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-archives"/></svg>Os modelos</div>
     <h2 class="reveal">Políticas congeladas, com evidência</h2>
     <p class="lead reveal">Cada modelo leva o nome de um guardião. Os números vêm dos experimentos, lidos dos relatórios.</p>
     <div class="toggle reveal" id="studyToggle"><button data-s="14CONF" class="on">14-CONF</button><button data-s="08B2">08B.2</button><button data-s="10ROB">10-ROBUST</button><button data-s="11CROSS">11-CROSS (llama)</button></div>
@@ -92,7 +100,7 @@
   </section>
 
   <section id="labs">
-    <div class="eyebrow reveal">MORSM Labs</div>
+    <div class="eyebrow reveal"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-labs"/></svg>MORSM Labs</div>
     <h2 class="reveal">A jornada até o reino</h2>
     <div class="timeline" id="timeline"></div>
   </section>
@@ -100,6 +108,7 @@
 
 <footer>
   <div class="sig">AETHERIA</div>
+  <div class="motto">Where every token has a purpose.</div>
   <div>The Intelligent Realm · Powered by MORSM-AI · tudo local (127.0.0.1)</div>
   <div class="muted" id="foot"></div>
 </footer>

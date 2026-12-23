@@ -1,0 +1,35 @@
+{
+ "version": "MORSM-AI-CLAUDE-HYBRID-1.0.0",
+ "utc": "2026-12-23T02:36:43Z",
+ "zones": {
+  "axis": "conv_tokens = active_last_call - floor0",
+  "FULL": "<30000",
+  "PREPARE": "30000-60000 (checkpoint, sem trocar sessão)",
+  "SELECTIVE": "60000-100000 (nova sessão, handoff completo)",
+  "PRESSURE": ">=100000 (nova sessão, handoff mínimo)"
+ },
+ "thresholds_tuned": false,
+ "basis": "PILOT 12 pares (8 curtos + 4 longos), exploratório; ver 08_REPORTS/HYBRID_TRANSITION.md",
+ "ood": "DESCRIPTIVE_ONLY",
+ "adaptive": "SHADOW_NOT_TRAINED",
+ "static_dependency": "nenhuma (não usa a P11 nem o Static LH 1.0.1)",
+ "derived_from": "15-LONG-HORIZON (conceito); D-LH2 corrigido em morsm_ai/claude_horizon/usage.py (SessionLedger2)",
+ "hashes": {
+  "16-CLAUDE-REAL-HORIZON/10_MODELS/HYBRID_CONFIG_FROZEN.yaml": "25369849b13127c4afad9dc0bd0abca7cead46de2976f2c24ed76b9596084d37",
+  "16-CLAUDE-REAL-HORIZON/10_MODELS/HYBRID_FEATURE_SCHEMA.json": "f5754eb80dc931859170c74c72998c9bb7ab0536a05b53f9994be521e908b0a4",
+  "morsm_ai/claude_horizon/__init__.py": "842a584780e4b7213400a8a233249989f0048f4dcea2313e3a33f09d780f88b7",
+  "morsm_ai/claude_horizon/__main__.py": "1f8157a938e6688905aa42b525f38dc6f2db1cdce7e2fda75e346068bee77fde",
+  "morsm_ai/claude_horizon/hybrid.py": "61113207024f3e942ed781bf0f7583f0d04af22ee2f49f158b46988860595f0b",
+  "morsm_ai/claude_horizon/runner.py": "283f22814d0d010e2b509884dd9d741415c9686dd3d2b6c57d358da7c3710567",
+  "morsm_ai/claude_horizon/transcript.py": "0044fcf3e14506de3962f0c63188c7acfefd1924829fa7452e89547fde2abcff",
+  "morsm_ai/claude_horizon/usage.py": "41a34764035e7b1eefdfb513ab200692a378ff8821ac3a66fc398bccbeb2db7a",
+  "16-CLAUDE-REAL-HORIZON/07_ANALYSIS/hidden_checker.py": "566875f49d7e064eaed2347350019c348a821e01a59c8d20d2fc70faeb0cda4b",
+  "16-CLAUDE-REAL-HORIZON/07_ANALYSIS/constraint_checker.py": "eac4dfcd07d2cfa941bd7d00010a334c19f7307e360575c6dcc0fe8ebff64173"
+ },
+ "rules": "NO_THRESHOLD_CHANGE_DURING_CONFIRMATION",
+ "publish_note": {
+  "sanitized_file": "16-CLAUDE-REAL-HORIZON/10_MODELS/HYBRID_CONFIG_FROZEN.yaml",
+  "change": "paths.work: caminho local → %LOCALAPPDATA% (não afeta o AETHERIA)",
+  "research_sha256": "ac52df09fa7efa435710f0369ba94e50e78549269004bf482b0d2eac12b1056e"
+ }
+}

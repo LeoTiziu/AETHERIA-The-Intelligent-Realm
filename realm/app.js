@@ -6,7 +6,10 @@ const NF = (v, d = 0) => (v == null || isNaN(v)) ? "—" : Number(v).toLocaleStr
 const PCT = (v, d = 1) => v == null ? "—" : NF(v, d) + " %";
 const K = v => v == null ? "—" : Math.abs(v) >= 1e6 ? NF(v / 1e6, 1) + " M" : Math.abs(v) >= 1e3 ? NF(v / 1e3, 1) + " k" : NF(v);
 const api = async (n, q = "") => { try { const r = await fetch(`/api/${n}${q}`); return r.ok ? r.json() : null; } catch { return null; } };
-const COLORS = { "merlyn-1": "#a46be0", "aelyn-1": "#3fbf86", "forge-1": "#e86a22", "passthrough": "#8f86b8" };
+/* paleta oficial (docs/BRAND.md): MERLYN = Arcane Purple, FORGE = Forge Bronze, AELYN = Emerald Light; dados = Crystal Cyan / Celestial Blue */
+const BRAND = { arcane: "#6A3DF0", gold: "#F7C24D", celestial: "#2E7BFF", cyan: "#35CFEA", emerald: "#55C878", green: "#1F7A4E", bronze: "#B86832", silver: "#8F98B8" };
+const COLORS = { "merlyn-1": BRAND.arcane, "aelyn-1": BRAND.emerald, "forge-1": BRAND.bronze, "passthrough": BRAND.silver };
+const ICON = (k, cls = "ico") => `<svg class="${cls}" aria-hidden="true"><use href="icons.svg#i-${k}"/></svg>`;
 const AGENT_ICON = { "claude-code": "✴️", codex: "⌘", antigravity: "🪐", cli: "⌨️", api: "🔌", outro: "✨", replay: "📚", benchmark: "🧪" };
 const S = {};
 
@@ -15,7 +18,7 @@ const S = {};
   const c = $("#sky"), x = c.getContext("2d"); let W, H, stars = [], motes = [], mx = 0, my = 0;
   const size = () => { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
     stars = Array.from({ length: 220 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .2, p: Math.random() * 6.28 }));
-    motes = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, v: Math.random() * .35 + .1, h: Math.random() < .5 ? "201,162,39" : "164,107,224" })); };
+    motes = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, v: Math.random() * .35 + .1, h: Math.random() < .5 ? "247,194,77" : "106,61,240" })); };
   addEventListener("resize", size); addEventListener("mousemove", e => { mx = (e.clientX / innerWidth - .5); my = (e.clientY / innerHeight - .5); }); size();
   (function frame(t) {
     x.clearRect(0, 0, W, H);
@@ -28,13 +31,10 @@ const S = {};
 })();
 
 /* ---------------- herói ---------------- */
-function hero() {
-  window.pixelTitle($("#titlePx"), [{ t: "WELCOME TO", s: 3, c: "#f0d27a" }, { t: "AETHERIA", s: 9 }]);
-  stage();
-}
+function hero() { stage(); }
 const SP = (k, cls = "", extra = "") => `<div class="sprite ${k} ${cls}" ${extra} role="img" aria-label="${HEROES[k].name}"></div>`;
 function stage() {
-  const keys = Object.keys(HEROES), vars = { merlyn: "#a46be0", forge: "#e86a22", aelyn: "#3fbf86" };
+  const keys = Object.keys(HEROES), vars = { merlyn: BRAND.arcane, forge: BRAND.bronze, aelyn: BRAND.emerald };
   $("#stage").innerHTML = keys.map((k, i) => `<div class="actor" data-open="${k}" tabindex="0" style="--c:${vars[k]}" data-k="${k}">${SP(k, "s5", `style="animation-delay:${i * .2}s"`)}<div class="shadow"></div><div class="plate">${HEROES[k].name}</div></div>`).join("");
   $$(".actor").forEach(a => {
     const sp = $(".sprite", a), on = () => sp.classList.add("act"), off = () => sp.classList.remove("act");
@@ -58,13 +58,13 @@ function counters() {
 
 /* ---------------- guardiões ---------------- */
 const HEROES = {
-  merlyn: { name: "MERLYN", role: "The Intelligence", img: "img/merlyn.png", color: "#a46be0", quote: "A cada pedido, eu escolho quanto do Aether enviar — e só comprimo quando é seguro.",
+  merlyn: { name: "MERLYN", role: "The Intelligence", icon: "merlyn", img: "img/merlyn.png", color: BRAND.arcane, quote: "A cada pedido, eu escolho quanto do Aether enviar — e só comprimo quando é seguro.",
     say: "Sou MERLYN. Leio o contexto, prevejo a chance de acerto de cada uma das 11 ações e escolho a mais barata que mantém a qualidade. Quando algo é desconhecido, entrego a AELYN.",
     tabs: ["Decisões", "Qualidade × economia", "Adaptive"] },
-  forge: { name: "FORGE", role: "The Engineer", img: "img/forge.png", color: "#e86a22", quote: "Na minha forja nenhum token é desperdiçado. Conto cada um, exatamente.",
+  forge: { name: "FORGE", role: "The Engineer", icon: "forge", img: "img/forge.png", color: BRAND.bronze, quote: "Na minha forja nenhum token é desperdiçado. Conto cada um, exatamente.",
     say: "Sou FORGE. Conto os tokens com o tokenizador exato, comprimo a estrutura e recupero os trechos que a pergunta precisa. O que sai daqui é o mesmo Aether, mais leve.",
     tabs: ["Economia", "Por agente (ao vivo)", "A forja"] },
-  aelyn: { name: "AELYN", role: "The Guardian", img: "img/aelyn.png", color: "#3fbf86", quote: "Nada atravessa as fronteiras de Aetheria sem ser compreendido.",
+  aelyn: { name: "AELYN", role: "The Guardian", icon: "aelyn", img: "img/aelyn.png", color: BRAND.emerald, quote: "Nada atravessa as fronteiras de Aetheria sem ser compreendido.",
     say: "Sou AELYN. Vigio as fronteiras: o que é fora do domínio vai para a compressão sem perdas, diffs e contextos mistos recebem o texto completo, e nenhum segredo sai do reino.",
     tabs: ["Fronteiras (OOD)", "Arquétipos", "Gates", "Segurança"] },
 };
@@ -82,7 +82,7 @@ function guardians() {
     <div class="hero-card reveal" data-hero="${k}" tabindex="0" style="--d:${i * .12}s">
       <div class="bubble">${h.quote}</div>
       <div class="photo card-photo" style="--c:${h.color}"><img src="${h.img}" alt="${h.name}" loading="lazy"><i class="glint"></i></div>
-      <h3>${h.name}</h3><div class="role">${h.role}</div>
+      <h3>${h.name}</h3><div class="role">${ICON(h.icon)}${h.role}</div>
       <p>${h.quote}</p><div class="stat-row">${pills[k].join("")}</div><div class="hint">clique para abrir o grimório →</div>
     </div>`).join("");
   $$(".hero-card").forEach(card => {
@@ -128,7 +128,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-open
 const tip = $("#tip");
 function bindTip(el, html) { el.addEventListener("mousemove", e => { tip.innerHTML = html; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 14 + "px"; tip.style.opacity = 1; });
   el.addEventListener("mouseleave", () => tip.style.opacity = 0); }
-function hbars(rows, { w = 640, label = r => r.label, value = r => r.value, fmt = v => NF(v), color = () => "#c9a227", max } = {}) {
+function hbars(rows, { w = 640, label = r => r.label, value = r => r.value, fmt = v => NF(v), color = () => BRAND.gold, max } = {}) {
   const h = rows.length * 34 + 10, mx = max ?? Math.max(1e-9, ...rows.map(value)), L = 170, W = w - L - 70;
   const s = rows.map((r, i) => { const v = value(r), bw = Math.max(2, W * v / mx), y = 8 + i * 34;
     return `<g data-i="${i}"><text x="${L - 10}" y="${y + 17}" text-anchor="end">${label(r)}</text>
@@ -148,7 +148,7 @@ function scatter(rows) {
 function heat(rows) {
   const models = [...new Set(rows.map(r => r.model_id))].filter(m => COLORS[m] && m !== "passthrough"), arch = [...new Set(rows.map(r => r.archetype))];
   const cw = 64, chh = 38, L = 110, w = L + arch.length * cw + 10, h = 40 + models.length * chh;
-  const col = d => { const t = Math.max(-1, Math.min(1, d / .15)); return t < 0 ? `rgba(232,106,34,${.15 + .85 * -t})` : `rgba(63,191,134,${.12 + .8 * t})`; };
+  const col = d => { const t = Math.max(-1, Math.min(1, d / .15)); return t < 0 ? `rgba(184,104,50,${.15 + .85 * -t})` : `rgba(85,200,120,${.12 + .8 * t})`; };
   let s = arch.map((a, j) => `<text x="${L + j * cw + cw / 2}" y="18" text-anchor="middle" style="font-size:10px">${a}</text>`).join("");
   models.forEach((m, i) => { s += `<text x="${L - 8}" y="${36 + i * chh + 20}" text-anchor="end">${m}</text>`;
     arch.forEach((a, j) => { const r = rows.find(x => x.model_id === m && x.archetype === a); if (!r) return;
@@ -162,7 +162,7 @@ const PANES = {
   merlyn: [
     p => { const A = (S.actions || []).filter(r => r.origin === "benchmark" && r.policy === "P11"), tot = A.reduce((a, r) => a + r.n, 0);
       const rows = A.sort((a, b) => b.n - a.n).map(r => ({ label: r.action, value: 100 * r.n / tot }));
-      p.innerHTML = `<div class="card"><h4>Como MERLYN decide (14-CONF, ${NF(tot)} decisões)</h4>${hbars(rows, { fmt: v => PCT(v), color: r => r.label === "M0" ? "#8f86b8" : r.label === "M1" ? "#3fbf86" : "#a46be0" })}
+      p.innerHTML = `<div class="card"><h4>Como MERLYN decide (14-CONF, ${NF(tot)} decisões)</h4>${hbars(rows, { fmt: v => PCT(v), color: r => r.label === "M0" ? BRAND.silver : r.label === "M1" ? BRAND.emerald : BRAND.arcane })}
         <div class="muted">P01–P09 = compressão estrutural com recuperação (retenção × orçamento); M1 = sem perdas (OOD); M0 = contexto completo (inviável). Só comprime quando p ≥ 0,65 e Δ ≥ −0,05.</div></div>`; },
     p => { const R = (S.results || []).filter(r => r.llm === "qwen2.5-coder:7b" && COLORS[r.model_id] && ["08B2", "10ROB", "14CONF"].includes(r.study_id));
       p.innerHTML = `<div class="card"><h4>Qualidade × economia por estudo</h4>${scatter(R)}<div class="stat-row">${Object.entries(COLORS).map(([m, c]) => `<span class="pill"><i style="width:10px;height:10px;border-radius:50%;background:${c};display:inline-block"></i>${m}</span>`).join("")}</div></div>`;
@@ -174,28 +174,28 @@ const PANES = {
   ],
   forge: [
     p => { const T = (S.overview?.telemetry || []).filter(r => r.t0);
-      p.innerHTML = `<div class="card"><h4>Tokens: contexto completo × enviados</h4>${hbars(T.map(r => ({ label: `${r.origin} · ${r.model}`, value: r.saving_pct || 0, r })), { fmt: v => PCT(v), color: x => COLORS[x.r.model] || "#c9a227", max: 100 })}
+      p.innerHTML = `<div class="card"><h4>Tokens: contexto completo × enviados</h4>${hbars(T.map(r => ({ label: `${r.origin} · ${r.model}`, value: r.saving_pct || 0, r })), { fmt: v => PCT(v), color: x => COLORS[x.r.model] || BRAND.gold, max: 100 })}
         <table class="t"><tr><th>origem</th><th>modelo</th><th>req</th><th>completo (cf)</th><th>enviado</th><th>poupado</th></tr>${T.map(r => `<tr><td>${r.origin}</td><td>${r.model}</td><td>${NF(r.n)}</td><td>${K(r.t0)}</td><td>${K(r.t1)}</td><td>${K(r.t0 - r.t1)}</td></tr>`).join("")}</table>
         <div class="muted">cf = contrafactual: o contexto completo é renderizado e contado, sem segunda chamada ao LLM.</div></div>`; },
     p => { const L = S.live?.all_time?.by_agent || {}, rows = Object.entries(L).map(([a, v]) => ({ label: `${AGENT_ICON[a] || "✨"} ${a}`, value: v.tokens_saved_cf, v }));
-      p.innerHTML = `<div class="card"><h4>Tokens poupados por agente (uso real)</h4>${rows.length ? hbars(rows, { fmt: K, color: () => "#e86a22" }) : `<div class="muted">Ainda sem uso real. Use aetheria_optimize no Claude Code, Codex ou Antigravity.</div>`}</div>`; },
+      p.innerHTML = `<div class="card"><h4>Tokens poupados por agente (uso real)</h4>${rows.length ? hbars(rows, { fmt: K, color: () => BRAND.bronze }) : `<div class="muted">Ainda sem uso real. Use aetheria_optimize no Claude Code, Codex ou Antigravity.</div>`}</div>`; },
     p => { const tel = S.overview?.telemetry || [], ms = tel.length ? tel.reduce((a, r) => a + (r.ms || 0) * r.n, 0) / tel.reduce((a, r) => a + r.n, 0) : null;
       p.innerHTML = `<div class="grid2">${[["Contagem exata", "tokenizador Qwen2.5-Coder (template de chat), igual ao prompt_eval_count do runtime"], ["Compressão estrutural", "L0 sem perdas e L1 por estrutura, nove níveis de retenção × orçamento"],
         ["Recuperação", "BM25 + bônus de identificador: devolve as linhas que a pergunta precisa"], ["Velocidade", `decisão média de ${NF(ms)} ms, sem chamar o LLM`]].map((c, i) => `<div class="card" style="animation:pop .5s var(--ease-spring) ${i * .08}s both"><h4>${c[0]}</h4><div>${c[1]}</div></div>`).join("")}</div>`; },
   ],
   aelyn: [
     p => { const T = (S.overview?.telemetry || []).filter(r => r.ood != null);
-      p.innerHTML = `<div class="grid2"><div class="card"><h4>Taxa fora do domínio</h4>${hbars(T.map(r => ({ label: `${r.origin} · ${r.model}`, value: 100 * r.ood })), { fmt: v => PCT(v), color: () => "#3fbf86" })}</div>
-        <div class="card"><h4>Fallbacks acionados</h4>${hbars(T.map(r => ({ label: `${r.origin} · ${r.model}`, value: 100 * (r.fb || 0) })), { fmt: v => PCT(v), color: () => "#2F5DA8" })}
+      p.innerHTML = `<div class="grid2"><div class="card"><h4>Taxa fora do domínio</h4>${hbars(T.map(r => ({ label: `${r.origin} · ${r.model}`, value: 100 * r.ood })), { fmt: v => PCT(v), color: () => BRAND.emerald })}</div>
+        <div class="card"><h4>Fallbacks acionados</h4>${hbars(T.map(r => ({ label: `${r.origin} · ${r.model}`, value: 100 * (r.fb || 0) })), { fmt: v => PCT(v), color: () => BRAND.celestial })}
         <div class="muted">Limiar de Mahalanobis (Ledoit–Wolf): 4,6715. Acima dele, só compressão sem perdas.</div></div></div>`; },
     p => { const draw = st => api("archetypes", `?study=${st}`).then(R => { $("#hm").innerHTML = heat((R || []).filter(r => r.llm === "qwen2.5-coder:7b" || st === "11CROSS")); });
       p.innerHTML = `<div class="card"><h4>Δ de qualidade por arquétipo (vs contexto completo)</h4><div class="toggle" id="hmT"><button class="on" data-s="14CONF">14-CONF</button><button data-s="08B2">08B.2</button><button data-s="10ROB">10-ROBUST</button></div><div id="hm"></div>
-        <div class="muted">Verde = melhor que o contexto completo; laranja = pior. Limite de dano: −0,10. A AELYN usa o texto completo em git_diff e mixed.</div></div>`;
+        <div class="muted">Verde = melhor que o contexto completo; bronze = pior. Limite de dano: −0,10. A AELYN usa o texto completo em git_diff e mixed.</div></div>`;
       $$("#hmT button").forEach(b => b.onclick = () => { $$("#hmT button").forEach(x => x.classList.toggle("on", x === b)); draw(b.dataset.s); }); draw("14CONF"); },
     p => { p.innerHTML = `<div class="card"><h4>Gates G1–G12 (Adaptive)</h4>${gates(S.adaptive?.cycles?.at(-1)?.gates)}<div class="muted">Nenhum challenger é promovido sem passar em todos e sem decisão humana.</div></div>`; },
     p => { const sec = S.security || {}, ch = sec.checks || {};
       p.innerHTML = `<div class="grid2"><div class="card"><h4>Auditoria</h4><div class="big">${sec.PASS ? "PASS" : sec.PASS === false ? "FALHA" : "—"}</div>${Object.entries(ch).map(([k, v]) => `<div><span class="pill ${v === true || v === 0 ? "green" : "red"}">${v === true ? "✓" : v === 0 ? "0" : v}</span> ${k.replaceAll("_", " ")}</div>`).join("")}</div>
-        <div class="card"><h4>Garantias</h4>${(sec.guarantees || []).map((g, i) => `<div style="animation:lineIn .4s ${i * .07}s both">🛡️ ${g}</div>`).join("")}</div></div>`; },
+        <div class="card"><h4>Garantias</h4>${(sec.guarantees || []).map((g, i) => `<div style="animation:lineIn .4s ${i * .07}s both">${ICON("safe")} ${g}</div>`).join("")}</div></div>`; },
   ],
 };
 function gates(g) { if (!g) return `<div class="muted">sem ciclos</div>`;
@@ -203,12 +203,12 @@ function gates(g) { if (!g) return `<div class="muted">sem ciclos</div>`;
 
 /* ---------------- mapa do reino ---------------- */
 const REGIONS = [
-  { k: "tower", n: "Arcane Tower", x: 160, y: 120, c: "#a46be0", hero: "merlyn", t: "Onde MERLYN decide e aprende: o preditor de qualidade, a política P11 e o Adaptive em SHADOW." },
-  { k: "forge", n: "The Forge", x: 330, y: 250, c: "#e86a22", hero: "forge", t: "Onde FORGE conta e comprime: tokenização exata, compressão estrutural, recuperação e misturas." },
-  { k: "watch", n: "Emerald Watch", x: 500, y: 120, c: "#3fbf86", hero: "aelyn", t: "Onde AELYN vigia: detecção fora do domínio, fallbacks, gates e segurança." },
-  { k: "obs", n: "Aether Observatory", x: 520, y: 330, c: "#6ea2ff", t: "Telemetria local e este painel: o que acontece no reino, ao vivo." },
-  { k: "arch", n: "The Archives", x: 130, y: 320, c: "#C9A227", t: "Registros imutáveis: trilha JSONL, histórico de resultados e versões do Static." },
-  { k: "labs", n: "MORSM Labs", x: 330, y: 70, c: "#f0d27a", t: "Onde a evidência nasce: DOE, RSM, misturas, robustez e as duas confirmações independentes." },
+  { k: "tower", n: "Arcane Tower", x: 160, y: 120, c: BRAND.arcane, hero: "merlyn", t: "Onde MERLYN decide e aprende: o preditor de qualidade, a política P11 e o Adaptive em SHADOW." },
+  { k: "forge", icon: "the-forge", n: "The Forge", x: 330, y: 250, c: BRAND.bronze, hero: "forge", t: "Onde FORGE conta e comprime: tokenização exata, compressão estrutural, recuperação e misturas." },
+  { k: "watch", n: "Emerald Watch", x: 500, y: 120, c: BRAND.emerald, hero: "aelyn", t: "Onde AELYN vigia: detecção fora do domínio, fallbacks, gates e segurança." },
+  { k: "obs", icon: "observatory", n: "Aether Observatory", x: 520, y: 330, c: BRAND.celestial, t: "Telemetria local e este painel: o que acontece no reino, ao vivo." },
+  { k: "arch", icon: "archives", n: "The Archives", x: 130, y: 320, c: BRAND.gold, t: "Registros imutáveis: trilha JSONL, histórico de resultados e versões do Static." },
+  { k: "labs", n: "MORSM Labs", x: 330, y: 70, c: BRAND.cyan, t: "Onde a evidência nasce: DOE, RSM, misturas, robustez e as duas confirmações independentes." },
 ];
 function regionMetric(k) {
   const tel = S.overview?.telemetry || [], req = tel.reduce((a, r) => a + r.n, 0), sv = tel.reduce((a, r) => a + ((r.t0 || 0) - (r.t1 || 0)), 0);
@@ -219,12 +219,12 @@ function map() {
   const svg = $("#map"), links = [["labs", "tower"], ["tower", "forge"], ["forge", "watch"], ["watch", "labs"], ["forge", "obs"], ["forge", "arch"], ["arch", "tower"], ["obs", "watch"]];
   const R = Object.fromEntries(REGIONS.map(r => [r.k, r]));
   svg.innerHTML = `<defs><radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>` +
-    links.map(([a, b]) => `<path class="flow" d="M${R[a].x},${R[a].y} Q${(R[a].x + R[b].x) / 2},${(R[a].y + R[b].y) / 2 - 40} ${R[b].x},${R[b].y}" stroke="rgba(240,210,122,.55)" stroke-width="2" fill="none"/>`).join("") +
+    links.map(([a, b]) => `<path class="flow" d="M${R[a].x},${R[a].y} Q${(R[a].x + R[b].x) / 2},${(R[a].y + R[b].y) / 2 - 40} ${R[b].x},${R[b].y}" stroke="rgba(53,207,234,.5)" stroke-width="2" fill="none"/>`).join("") +
     REGIONS.map((r, i) => `<g class="region" data-k="${r.k}" style="opacity:0;animation:pop .6s var(--ease-spring) ${.2 + i * .1}s forwards;transform-origin:${r.x}px ${r.y}px">
-      <circle class="halo" cx="${r.x}" cy="${r.y}" r="30" fill="${r.c}"/><circle cx="${r.x}" cy="${r.y}" r="15" fill="${r.c}" stroke="#fff" stroke-width="2"/>
-      <circle cx="${r.x}" cy="${r.y}" r="5" fill="url(#g)"/><text x="${r.x}" y="${r.y + 38}" text-anchor="middle">${r.n}</text></g>`).join("");
+      <circle class="halo" cx="${r.x}" cy="${r.y}" r="30" fill="${r.c}"/><circle cx="${r.x}" cy="${r.y}" r="19" fill="#0D1230" stroke="${r.c}" stroke-width="2.5"/>
+      <use href="icons.svg#p-${r.icon || r.k}" x="${r.x - 12}" y="${r.y - 12}" width="24" height="24"/><text x="${r.x}" y="${r.y + 40}" text-anchor="middle">${r.n}</text></g>`).join("");
   const pick = k => { const r = R[k]; $$(".region", svg).forEach(g => g.classList.toggle("on", g.dataset.k === k));
-    $("#regionInfo").innerHTML = `<div class="eyebrow" style="color:${r.c}">região</div><h3>${r.n}</h3><p class="lead">${r.t}</p><div class="pill gold" style="margin:6px 0 14px">${regionMetric(k) || ""}</div>
+    $("#regionInfo").innerHTML = `<div class="eyebrow" style="color:color-mix(in srgb,${r.c} 60%,#fff)">região</div><h3>${r.n}</h3><p class="lead">${r.t}</p><div class="pill gold" style="margin:6px 0 14px">${regionMetric(k) || ""}</div>
       ${r.hero ? `<div><button class="btn" data-open="${r.hero}">Abrir o grimório de ${HEROES[r.hero].name}</button></div>` : ""}`; };
   $$(".region", svg).forEach(g => g.onclick = () => pick(g.dataset.k)); pick("tower");
 }
@@ -254,8 +254,8 @@ async function liveTick(first = false) {
 const MODEL_OF = { P11: "merlyn-1", P11G: "aelyn-1", M1: "forge-1", M0: "passthrough" };
 function receiptQuality(r) {
   if (r.quality_value != null) return { cls: "good", txt: r.quality_value >= 1 ? "✓ resposta correta (medida)" : "qualidade medida", big: r.quality_value >= 1 ? "100 %" : PCT(100 * r.quality_value, 0) };
-  if (r.selected_action === "M1") return { cls: "shield", txt: "🛡️ sem perda de informação", big: "100 %" };
-  if (r.selected_action === "M0") return { cls: "shield", txt: "🛡️ contexto completo preservado", big: "100 %" };
+  if (r.selected_action === "M1") return { cls: "shield", txt: `${ICON("safe")} sem perda de informação`, big: "100 %" };
+  if (r.selected_action === "M0") return { cls: "shield", txt: `${ICON("safe")} contexto completo preservado`, big: "100 %" };
   if (r.p_selected != null) return { cls: "good", txt: "chance prevista de resposta correta (garantia mínima 65 %)", big: PCT(100 * r.p_selected, 0) };
   return { cls: "good", txt: "dentro da margem garantida", big: "✓" };
 }
@@ -269,9 +269,9 @@ function receipts(F) {
   $("#wins").innerHTML = W.map((w, i) => `<div class="win-chip" style="--i:${i}"><b>${w[0]}</b><small>${w[1]}</small></div>`).join("");
   const show = rows.filter(r => (r.saved || 0) > 0 || prot.includes(r)).slice(0, 12);
   $("#receipts").innerHTML = show.length ? show.map((r, i) => { const q = receiptQuality(r), m = MODEL_OF[r.policy] || r.model, won = (r.saved || 0) > 0;
-    return `<div class="receipt ${won ? "won" : "safe"}" style="--d:${i * .05}s;--c:${COLORS[m] || "#a46be0"}">
+    return `<div class="receipt ${won ? "won" : "safe"}" style="--d:${i * .05}s;--c:${COLORS[m] || BRAND.arcane}">
       <div class="rc-top"><span>${AGENT_ICON[r.agent] || "✨"} ${AGENT_NAME[r.agent] || r.agent}</span><span class="rc-model">${m}</span><span class="muted">${(r.ts_utc || "").slice(11, 16)}</span></div>
-      <div class="rc-save">${won ? `−${K(r.saved)} <small>tokens</small>` : `🛡️ <small>protegida</small>`}</div>
+      <div class="rc-save">${won ? `−${K(r.saved)} <small>tokens</small>` : `${ICON("safe")} <small>protegida</small>`}</div>
       <div class="rc-pct">${won ? `${NF(r.saving_pct, 0)} % menos contexto` : "nenhuma informação perdida"}</div>
       <div class="rc-q ${q.cls}"><b>${q.big}</b> ${q.txt}</div>
       <div class="muted rc-foot">${K(r.t0)} → ${K(r.t1)} tokens${r.llm ? ` · ${r.llm}` : ""}${r.decision_time_ms != null ? ` · decidido em ${NF(r.decision_time_ms, 0)} ms` : ""}</div></div>`; }).join("")
@@ -290,7 +290,7 @@ async function claudeUsage() {
   const ms = (r.by_model || []).slice(0, 10);
   $("#cc-models").innerHTML = ms.length ? `<table class="t"><tr><th>modelo</th><th>agente</th><th>chamadas</th><th>entrada</th><th>saída</th></tr>${ms.map(m => `<tr><td>${m.model}${m.cloud ? ' <span class="pill gold">cloud</span>' : ""}</td><td>${AGENT_NAME[m.agent] || m.agent}</td><td>${NF(m.calls)}</td><td>${m.calls_with_tokens ? K(m.context_tokens_total) : "—"}</td><td>${m.calls_with_tokens ? K(m.output_tokens) : "—"}</td></tr>`).join("")}</table>` : "";
   const rows = (r.by_day || []).slice(-14).map(d => ({ label: d.day.slice(5), value: d.fresh_input_tokens + d.output_tokens, d }));
-  $("#cc-days").innerHTML = rows.length ? hbars(rows, { fmt: K, color: () => "#6ea2ff" }) : `<div class="muted">Sem dados ainda. Claude Code: hook Stop · Codex: coletor automático · Ollama: <code>aeth proxy ollama</code>.</div>`;
+  $("#cc-days").innerHTML = rows.length ? hbars(rows, { fmt: K, color: () => BRAND.cyan }) : `<div class="muted">Sem dados ainda. Claude Code: hook Stop · Codex: coletor automático · Ollama: <code>aeth proxy ollama</code>.</div>`;
   const tops = (r.top_prompts || []).slice(0, 6);
   $("#cc-top").innerHTML = tops.length ? `<table class="t"><tr><th>#</th><th>chamadas</th><th>ferramentas</th><th>contexto</th><th>saída</th></tr>${tops.map((p, i) => `<tr><td>${i + 1}</td><td>${NF(p.calls)}</td><td>${NF(p.tool_calls)}</td><td>${K(p.context_tokens_total)}</td><td>${K(p.output_tokens)}</td></tr>`).join("")}</table>` : "";
   $("#cc-note").textContent = A.calls ? `Total: ${NF(A.calls)} chamadas · ${K(A.context_tokens_total)} tokens de contexto, ${K(A.fresh_input_tokens)} novos · ${K(A.output_tokens)} de saída. Antigravity: só atividade (os contadores de token não são decodificáveis com segurança). Modelos cloud: tokens contados, custo em dinheiro não informado. O AETHERIA mede a economia só do que passa por ele.` : "";
@@ -303,14 +303,14 @@ function models(study = S.study || "14CONF") {
   const pick = (id, st) => all.find(x => x.study_id === st && x.model_id === id && (st !== "11CROSS" || x.llm === "llama3.1:8b"));
   $("#models").innerHTML = cat.map((m, i) => {
     let st = study, r = pick(m.id, st);
-    if (!r && m.id !== "passthrough") for (const s2 of ["14CONF", "11CROSS", "10ROB", "08B2"]) if ((r = pick(m.id, s2))) { st = s2; break; }
+    if (!r && m.id !== "passthrough") for (const s2 of ["14CONF", "11CROSS", "10ROB", "08B2", "16CRH", "15LH"]) if ((r = pick(m.id, s2))) { st = s2; break; }
     const ref = r && pick("passthrough", st), kept = r && ref && ref.quality ? 100 * r.quality / ref.quality : null;
     const other = st !== study ? `<div class="muted" style="font-size:11px">evidência do estudo ${st}</div>` : "";
     let body;
     if (m.id === "passthrough") body = `<div class="big">100 %</div><div class="muted">do contexto: a base de comparação</div>`;
     else if (!r) body = `<div class="muted">sem evidência registrada</div>`;
-    else body = `<div class="big" style="color:#9ff0c8">${PCT(r.economy * 100, 0)}</div><div class="muted">menos tokens</div>
-      <div class="stat-row" style="margin-top:10px">${kept != null ? `<span class="pill green">mantém ${NF(Math.min(kept, 100), 0)} % da qualidade</span>` : ""}${r.passes === 1 ? `<span class="pill green">✓ aprovado no teste de qualidade</span>` : m.id === "forge-1" ? `<span class="pill green">✓ sem perda de informação</span>` : ""}</div>
+    else body = `<div class="big" style="color:#A8E6BD">${PCT(r.economy * 100, 0)}</div><div class="muted">menos tokens</div>
+      <div class="stat-row" style="margin-top:10px">${m.kind === "session" ? `<span class="pill gold">sessões longas · exploratório: menos tokens; custo e qualidade sem diferença demonstrada</span>` : ""}${kept != null ? `<span class="pill green">mantém ${NF(Math.min(kept, 100), 0)} % da qualidade</span>` : ""}${r.passes === 1 ? `<span class="pill green">✓ aprovado no teste de qualidade</span>` : m.id === "forge-1" ? `<span class="pill green">✓ sem perda de informação</span>` : ""}</div>
       ${full ? `<div class="stat-row" style="margin-top:8px"><span class="pill">qualidade ${NF(r.quality, 3)}</span><span class="pill">Δ ${NF(r.delta, 3)}</span>${r.delta_lcb != null ? `<span class="pill">LCB Δ ${NF(r.delta_lcb, 3)}</span>` : ""}${r.passes === 1 ? `<span class="pill green">passa</span>` : r.passes === 0 ? `<span class="pill red">não passa</span>` : ""}</div>` : ""}`;
     return `<div class="model" style="animation:pop .5s var(--ease-spring) ${i * .08}s both;border-top:3px solid ${COLORS[m.id]}"><div class="id">${m.id}</div><div class="realm">${m.realm || ""}</div>${other}${body}<p class="muted" style="margin-top:10px">${m.summary}</p></div>`; }).join("");
 }

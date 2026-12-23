@@ -7,6 +7,9 @@ from __future__ import annotations
 
 import json
 import mimetypes
+
+for _ext, _type in ((".woff", "font/woff"), (".woff2", "font/woff2"), (".svg", "image/svg+xml")):   # fontes e ícones da marca (o registro do Windows nem sempre os conhece)
+    mimetypes.add_type(_type, _ext)
 import sqlite3
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -123,7 +126,7 @@ def usage() -> dict:
 
 
 def _collector(every: int = 20) -> None:
-    """Coleta Codex e Antigravity em segundo plano enquanto o painel está aberto (idempotente; falha nunca derruba o painel)."""
+    """Coleta Claude Code, Codex e Antigravity em segundo plano enquanto o painel está aberto (idempotente; falha nunca derruba o painel)."""
     import time
     from . import agent_usage as AU
     while True:

@@ -22,7 +22,7 @@ DB = AETH / "bi" / "results_warehouse.sqlite"
 REG = AETH / "registry"
 HIST = REG / "results_history.jsonl"
 MANUAL = REG / "manual_results.jsonl"
-POLICY_MODEL = {"P11": "merlyn-1", "P11G": "aelyn-1", "M1": "forge-1", "M0": "passthrough"}
+POLICY_MODEL = {"P11": "merlyn-1", "P11G": "aelyn-1", "M1": "forge-1", "M0": "passthrough", "LH-STATIC-1.0.1": "merlyn-lh-1", "CLAUDE-HYBRID-1.0.0": "aelyn-hybrid-1"}
 STATE_KEYS = ("estado", "estado_regra_pre_registrada", "status", "verdict_A1_REL", "rotulo", "decisao")
 
 
@@ -133,7 +133,31 @@ def collect() -> tuple[dict, list[str]]:
             seen.add(sid)
             study(sid, sid, "historical", state=next((str(d[k]) for k in STATE_KEYS if k in d), None), source=str(Path(p).relative_to(ENGINE_ROOT)))
 
-    for fn, lab in ((s08b2, "08B2"), (s09, "09MIX"), (s10, "10ROB"), (s11, "11CROSS"), (s14, "14CONF"), (s_eng, "engenharia"), (s_earlier, "anteriores")):
+    def s15lh():   # contextos grandes, LLM local (sessões) — exploratório
+        R = jread(ENGINE_ROOT / "15-LONG-HORIZON/07_REPORTS/data/RESULTS_15LH.json")["DEV"]
+        X = jread(ENGINE_ROOT / "15-LONG-HORIZON/07_REPORTS/data/RESULTS_15LH_EXTRA.json")
+        study("15LH", "15-LONG-HORIZON (sessões longas)", "dev", sessions=9, calls=864 + 240, state="PARTIAL — NI não demonstrada", llm="qwen2.5-coder:7b",
+              review="reviewer2 incorporado")
+        ref = X["A_SAFE"]["per_call_accuracy"]
+        tok = {a: R["arms"][a]["session_tokens_cumulative_total"] for a in ("A_FULL", "A_WINDOW", "B_STATIC")}
+        tok["A_SAFE"] = X["A_SAFE"]["tokens_physical_total"]
+        q = {**X["per_call_accuracy"], "A_SAFE": ref}
+        for arm, pol in (("B_STATIC", "LH-STATIC-1.0.1"), ("A_SAFE", "LH-BASE-SAFE"), ("A_FULL", "LH-BASE-FULL"), ("A_WINDOW", "LH-BASE-WINDOW")):
+            model("15LH", pol, "qwen2.5-coder:7b", quality=q[arm], delta=q[arm] - ref, economy=1 - tok[arm] / tok["A_SAFE"],
+                  passes=0 if arm == "B_STATIC" else None, note="delta = diferença das médias POR CHAMADA vs A_SAFE (pareado por sessão no relatório 15LH: −0,030, IC95 −0,108 a +0,056); economia de tokens vs A_SAFE")
+
+    def s16crh():  # contextos grandes, Claude Code real — piloto exploratório (custo já corrigido, D-CRH1)
+        P = jread(ENGINE_ROOT / "16-CLAUDE-REAL-HORIZON/05_PILOT/POOLED_RESULTS.json")
+        tr = P["summary"]["TREATED"]
+        study("16CRH", "16-CLAUDE-REAL-HORIZON (Claude Code real)", "pilot", families=P["pairs"], calls=494, state="PARTIAL — custo e NI não demonstrados",
+              llm="claude-sonnet-5-6", review="reviewer2 incorporado")
+        model("16CRH", "CLAUDE-HYBRID-1.0.0", "claude-sonnet-5-6", quality=tr["quality"]["B_mean"], delta=tr["quality"]["B_mean"] - tr["quality"]["A_mean"],
+              economy=1 - tr["provider_tokens"]["ratio_of_totals"], economy_cost_list=1 - tr["cost_usd_list"]["ratio_of_totals"], passes=0,
+              note=f"{tr['n_pairs']} pares com troca de sessão; economia = tokens do provedor")
+        model("16CRH", "CLAUDE-NATIVE", "claude-sonnet-5-6", quality=tr["quality"]["A_mean"], delta=0.0, economy=0.0)
+
+    for fn, lab in ((s08b2, "08B2"), (s09, "09MIX"), (s10, "10ROB"), (s11, "11CROSS"), (s14, "14CONF"), (s_eng, "engenharia"), (s15lh, "15LH"), (s16crh, "16CRH"),
+                    (s_earlier, "anteriores")):
         safe(fn, lab)
     # ---- Adaptive (13 + ciclos do upgrade)
     AD = []

@@ -1,0 +1,44 @@
+{
+  "name": "aetheria-guardioes",
+  "displayName": "AETHERIA · guardiões",
+  "description": "MERLYN, FORGE e AELYN animados em pixel art na barra lateral, com a economia do AETHERIA e o consumo por agente ao vivo (API local do painel do reino).",
+  "version": "0.1.0",
+  "publisher": "morsm-ai",
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Visualization", "Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "aetheria", "title": "AETHERIA", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "aetheria": [
+        { "type": "webview", "id": "aetheria.guardioes", "name": "Guardiões" }
+      ]
+    },
+    "commands": [
+      { "command": "aetheria.abrirReino", "title": "AETHERIA: abrir o painel do reino no navegador" },
+      { "command": "aetheria.atualizar", "title": "AETHERIA: atualizar agora" }
+    ],
+    "configuration": {
+      "title": "AETHERIA",
+      "properties": {
+        "aetheria.apiUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8520",
+          "description": "Endereço local do painel do reino (aeth realm). Só endereços de loopback são aceitos."
+        },
+        "aetheria.intervaloSegundos": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "description": "Intervalo entre consultas à API local."
+        }
+      }
+    }
+  }
+}

@@ -3,6 +3,7 @@
   "id": "merlyn-1",
   "object": "model",
   "owned_by": "aetheria-local",
+  "kind": "request",
   "policy": "P11",
   "status": "champion",
   "realm": "MERLYN — The Intelligence",
@@ -60,6 +61,7 @@
   "id": "aelyn-1",
   "object": "model",
   "owned_by": "aetheria-local",
+  "kind": "request",
   "policy": "P11G",
   "status": "robust_challenger",
   "realm": "AELYN — The Guardian",
@@ -108,6 +110,7 @@
   "id": "forge-1",
   "object": "model",
   "owned_by": "aetheria-local",
+  "kind": "request",
   "policy": "M1",
   "status": "baseline",
   "realm": "FORGE — The Engineer",
@@ -134,6 +137,7 @@
   "id": "passthrough",
   "object": "model",
   "owned_by": "aetheria-local",
+  "kind": "request",
   "policy": "M0",
   "status": "baseline",
   "realm": "The Archives (referência)",
@@ -146,6 +150,82 @@
     "families": 128,
     "quality": 0.8151041666666667,
     "economy": 0.0
+   }
+  ],
+  "notes": [
+   "economia medida contra o contexto completo renderizado (contrafactual) em benchmark; economia em produção precisa de telemetria real",
+   "nenhuma promoção automática; troca de padrão exige nova versão do Static e decisão humana"
+  ]
+ },
+ {
+  "id": "merlyn-lh-1",
+  "object": "model",
+  "owned_by": "aetheria-local",
+  "kind": "session",
+  "policy": "LH-STATIC-1.0.1",
+  "status": "experimental_dev",
+  "realm": "MERLYN — Long Horizon (memória de sessão)",
+  "summary": "Memória de sessão para LLM local: HOT (recente) + WARM (resumos estruturais) + COLD (recuperação BM25) + ledger de fatos críticos e checkpoints; o prompt nunca passa do teto do modelo. Para sessões que acumulam dezenas a centenas de milhares de tokens.",
+  "scope": "15-LONG-HORIZON: sessões roteirizadas de compreensão de repositório (16–48 passos), qwen2.5-coder:7b local (num_ctx 24576); 9 sessões DEV + emenda A_SAFE; sem validação em tráfego real nem no Claude",
+  "use": "ferramenta aetheria_session (start / add / ask)",
+  "evidence": [
+   {
+    "study": "15LH-DEV (sessões longas, qwen2.5-coder:7b)",
+    "type": "dev",
+    "sessions": 9,
+    "quality": 0.8125,
+    "quality_full_history": 0.8049,
+    "quality_safe_window": 0.8680555555555556,
+    "delta_vs_safe": -0.03009259259259259,
+    "delta_vs_safe_ci95": [
+     -0.10763888888888888,
+     0.05555555555555555
+    ],
+    "economy_tokens_vs_full_physical": 0.6064434802574403,
+    "economy_tokens_vs_safe": 0.7057475105467717,
+    "fact_accuracy": 1.0,
+    "max_session_tokens": 265295,
+    "max_context_per_call": 6800,
+    "verdict": "não inferioridade NÃO demonstrada (n = 9 sessões); economia de tokens clara"
+   }
+  ],
+  "notes": [
+   "economia medida contra o contexto completo renderizado (contrafactual) em benchmark; economia em produção precisa de telemetria real",
+   "nenhuma promoção automática; troca de padrão exige nova versão do Static e decisão humana"
+  ]
+ },
+ {
+  "id": "aelyn-hybrid-1",
+  "object": "model",
+  "owned_by": "aetheria-local",
+  "kind": "session",
+  "policy": "CLAUDE-HYBRID-1.0.0",
+  "status": "pilot",
+  "realm": "AELYN — Session Guardian (troca de sessão com handoff)",
+  "summary": "Para o Claude Code: acompanha o contexto ativo da sessão (zonas FULL/PREPARE/SELECTIVE/PRESSURE) e, quando o contexto de conversa passa de 60k/100k, gera um handoff determinístico (pedidos do usuário verbatim, estado do git, testes, última resposta) para continuar numa sessão nova.",
+  "scope": "16-CLAUDE-REAL-HORIZON: Claude Code 2.1.356, claude-sonnet-5-6, ambiente limpo; 12 tarefas reais pareadas (PILOT exploratório), só 3 com troca de sessão; tarefas com desenho favorável ao reset",
+  "use": "ferramentas aetheria_context_status e aetheria_handoff; CLI aeth context / aeth handoff; statusline",
+  "evidence": [
+   {
+    "study": "16CRH-PILOT (Claude Code real)",
+    "type": "pilot",
+    "pairs_total": 12,
+    "pairs_with_handoff": 3,
+    "quality_A": 0.9629629629629629,
+    "quality_B": 0.9629629629629629,
+    "pairs_with_quality_difference": 0,
+    "provider_tokens_ratio": 0.5594869745400485,
+    "provider_tokens_ratio_range": [
+     0.4235502188752718,
+     0.744702575848787
+    ],
+    "cache_read_ratio": 0.5344817832959088,
+    "list_cost_ratio": 0.8979973298973112,
+    "noise_cost_ratio_mean_sd": [
+     0.9283107576141241,
+     0.10457675785407115
+    ],
+    "verdict": "tokens do provedor menores nos pares com troca; custo de tabela não distinguível do ruído; qualidade sem diferença (saturada); não inferioridade não demonstrada"
    }
   ],
   "notes": [
