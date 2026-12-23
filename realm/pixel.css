@@ -101,3 +101,9 @@ h2,.hero-card h3,.region-info h3,.counter b,.big{text-shadow:0 2px 0 rgba(5,8,26
 .card-photo{aspect-ratio:1/1.0}
 .hero-card[data-hero=merlyn] .card-photo img{object-position:62% 10%}
 .win-side .photo{aspect-ratio:1/1.05} .win-side .photo img{object-position:62% 10%}
+
+/* tabelas largas (pedidos e conversas) rolam dentro do cartão */
+.scroll-x { overflow: auto; max-height: 460px; color-scheme: dark; }
+.scroll-x table { font-size: 13px; }
+.scroll-x td { white-space: nowrap; }
+#prompts td:nth-child(2) { white-space: normal; min-width: 280px; }

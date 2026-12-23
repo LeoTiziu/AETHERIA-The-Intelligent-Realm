@@ -4,13 +4,25 @@ Qualidade só de rótulos observados (aetheria_feedback / aeth feedback)."""
 from __future__ import annotations
 
 import sqlite3
-import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .paths import ENGINE_ROOT
 
 DB = ENGINE_ROOT / "telemetry" / "db" / "morsm_telemetry.sqlite"
 CLIENTS = (("claude", "claude-code"), ("codex", "codex"), ("antigravity", "antigravity"), ("gemini", "antigravity"), ("cursor", "cursor"))
+
+
+def local_day(ts: str | None = None) -> str:
+    """Dia no fuso DESTE computador (a telemetria grava em UTC). Sem argumento: hoje. Em UTC o "hoje" viraria às 21 h de Brasília."""
+    d = datetime.now(timezone.utc) if ts is None else datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    return d.astimezone().strftime("%Y-%m-%d")
+
+
+def day_start_utc() -> str:
+    """Meia-noite local de hoje em UTC, no formato da telemetria (comparável como texto)."""
+    d = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
+    return d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
 
 
 def client_name(raw: str | None) -> str:
@@ -71,9 +83,8 @@ def _total(s: dict) -> dict:
 
 
 def report(db: Path = DB) -> dict:
-    today = time.strftime("%Y-%m-%d", time.gmtime())
-    s_all, s_today = summary(db), summary(db, today)
-    return {"today_utc": today, "today": {"total": _total(s_today), "by_agent": s_today}, "all_time": {"total": _total(s_all), "by_agent": s_all},
+    s_all, s_today = summary(db), summary(db, day_start_utc())
+    return {"today_local": local_day(), "today": {"total": _total(s_today), "by_agent": s_today}, "all_time": {"total": _total(s_all), "by_agent": s_all},
             "note": "economia contrafactual (contexto completo renderizado vs enviado), origem real_world; qualidade só de rótulos observados"}
 
 

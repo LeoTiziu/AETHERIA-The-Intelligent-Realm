@@ -35,3 +35,18 @@ aeth handoff --tests "python -m pytest -q"   # imprime o texto e o grava em regi
 ## O que NÃO mudou
 - `aetheria_optimize`/`aetheria_chat` e os modelos por requisição são os mesmos (P11/P11G congelados). Os modelos de sessão não podem ser passados a `optimize`: o AETHERIA recusa e indica a ferramenta certa.
 - Nada aqui é confirmatório. A economia informada é de **tokens**; custo e qualidade não têm diferença demonstrada.
+
+## Automático no Claude Code (hooks)
+Instalado por `aeth claude install-hook` (remove com `uninstall-hook`). Vale para toda conversa, nova ou continuada, sem precisar pedir:
+
+| Momento | O que acontece |
+|---|---|
+| depois de cada ferramenta | a saída é compactada **sem perda** (JSON minificado, cores e repetições removidas, conferido por reconstrução); o mesmo comando com a mesma saída vira um aviso curto. `Read` e `Edit` ficam intactos |
+| fim de cada resposta | recibo do pedido: chamadas, tokens, contexto, economia automática e retrabalho |
+| `/clear` numa conversa grande | o handoff é gravado e a conversa nova sabe onde ele está |
+| depois de compactar | os pedidos do usuário voltam na íntegra (até 9 mil caracteres; os mais antigos ficam apontados no transcript) |
+
+**Teto de contexto.** `aeth claude autocompact --tokens 300000` grava a configuração oficial `autoCompactWindow`: o Claude Code resume a conversa sozinho perto desse tamanho. Sem `--tokens`, volta ao padrão. É aqui que está o ganho: em 47 conversas reais (7.030 chamadas, média de 353 mil tokens relidos por chamada), uma **simulação** indica cerca de 50 % menos contexto relido com teto de 300 mil e 61 % com 200 mil. As saídas de ferramenta sem perda somam só cerca de 0,2 %. A compactação é um resumo feito pelo Claude: pode perder detalhes, e o efeito na qualidade não foi medido.
+
+A compressão com perdas da MERLYN (P11) **não** é usada no automático: em saídas reais ela descartou a linha perguntada na maioria dos casos.
+Codex, Antigravity e Copilot: só coleta de consumo (Codex e Antigravity) e uso sob pedido.

@@ -443,23 +443,25 @@ def report(agent: str | None = None) -> dict:
     """agent=None: todos; ou 'claude-code' | 'codex' | 'ollama' | 'antigravity'."""
     allr = load()
     rs = [r for r in allr if agent is None or r.get("agent", "claude-code") == agent]
-    today = time.strftime("%Y-%m-%d", time.gmtime())
+    from .live import local_day
+    day_of = lambda r: local_day(r["ts_utc"]) if r.get("ts_utc") else ""  # noqa: E731
+    today = local_day()
     days: dict[str, list] = {}
     models: dict[tuple, list] = {}
     prompts: dict[str, list] = {}
     agents: dict[str, list] = {}
     for r in rs:
-        days.setdefault((r.get("ts_utc") or "")[:10], []).append(r)
+        days.setdefault(day_of(r), []).append(r)
         models.setdefault((r.get("agent", "claude-code"), r.get("model") or "?", bool(r.get("is_cloud"))), []).append(r)
         if r.get("prompt"):
             prompts.setdefault(r["prompt"], []).append(r)
     for r in allr:
         agents.setdefault(r.get("agent", "claude-code"), []).append(r)
     top = sorted(({"prompt": k, **_sum(v)} for k, v in prompts.items()), key=lambda x: -x["context_tokens_total"])[:10]
-    return {"agent": agent, "today_utc": today, "today": _sum(days.get(today, [])), "all_time": _sum(rs),
+    return {"agent": agent, "today_local": today, "today": _sum(days.get(today, [])), "all_time": _sum(rs),
             "by_day": [{"day": d, **_sum(v)} for d, v in sorted(days.items()) if d],
             "by_model": sorted(({"agent": a, "model": m, "cloud": c, **_sum(v)} for (a, m, c), v in models.items()), key=lambda x: -x["context_tokens_total"]),
-            "by_agent": [{"agent": a, "label": AGENT_LABEL.get(a, a), "today": _sum([x for x in v if (x.get("ts_utc") or "")[:10] == today]), "all_time": _sum(v)} for a, v in sorted(agents.items())],
+            "by_agent": [{"agent": a, "label": AGENT_LABEL.get(a, a), "today": _sum([x for x in v if day_of(x) == today]), "all_time": _sum(v)} for a, v in sorted(agents.items())],
             "top_prompts": top,
             "note": "tokens contados pelo provedor; sem texto; null = indisponível (nunca zero falso); a economia do AETHERIA é medida à parte; cloud = modelo :cloud do Ollama (custo não informado)"}
 

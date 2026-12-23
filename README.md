@@ -101,6 +101,8 @@ Os modelos acima decidem por mensagem (contextos de até ≈ 16k tokens). O HORI
 aeth context                                 # quanto contexto a sessão atual do Claude Code está carregando
 aeth handoff --tests "python -m pytest -q"   # texto para continuar numa sessão nova (/clear e colar)
 ```
+**Automático no Claude Code:** `aeth claude install-hook` compacta sem perda toda saída de ferramenta e mostra um recibo a cada pedido; `aeth claude autocompact --tokens 300000` limita o tamanho da conversa (numa simulação sobre 47 conversas reais, cerca de 50 % menos contexto relido; efeito na qualidade não medido).
+
 Detalhes, fórmulas e limites: [docs/LONG_CONTEXT.md](docs/LONG_CONTEXT.md) · cartões: [models/aelyn-hybrid-1.md](models/aelyn-hybrid-1.md), [models/merlyn-lh-1.md](models/merlyn-lh-1.md).
 
 ## 🏰 O painel: Aetheria Realm

@@ -94,7 +94,8 @@ def main(argv=None) -> int:
     pr.add_argument("--target", choices=["claude", "codex"])
     pr.add_argument("--dest")
     cl = sub.add_parser("claude", help="consumo de tokens do Claude Code (hook Stop, lido do transcript)")
-    cl.add_argument("action", choices=["report", "backfill", "install-hook", "uninstall-hook"])
+    cl.add_argument("action", choices=["report", "backfill", "install-hook", "uninstall-hook", "autocompact"])
+    cl.add_argument("--tokens", type=int, help="autocompact: compactar a conversa perto deste tamanho (mín. 100000); sem o valor, volta ao padrão do Claude Code")
     cl.add_argument("--all-projects", action="store_true")
     ag = sub.add_parser("agents", help="consumo por agente e modelo (Claude Code, Codex, Ollama local e cloud, Antigravity)")
     ag.add_argument("action", choices=["report", "collect", "verify"])
@@ -187,6 +188,8 @@ def main(argv=None) -> int:
             _p(AU.backfill(all_projects=a.all_projects))
         elif a.action == "install-hook":
             _p(I.claude_hook(True))
+        elif a.action == "autocompact":
+            _p(I.claude_autocompact(a.tokens))
         else:
             _p(I.claude_hook(False))
         return 0

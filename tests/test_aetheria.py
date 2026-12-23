@@ -404,10 +404,10 @@ def test_claude_hook_install_is_idempotent_and_preserves_others(tmp_path, monkey
     (home / ".claude" / "settings.json").write_text(json.dumps(other), encoding="utf-8")
     monkeypatch.setattr(I, "HOME", home)
     monkeypatch.setattr(I, "BK", tmp_path / "bk")
-    assert I.claude_hook(True)["alterado"] == ["+Stop", "+SessionEnd"] and I.claude_hook(True)["alterado"] == []
+    assert I.claude_hook(True)["alterado"] == ["+PostToolUse", "+Stop", "+SessionEnd", "+SessionStart"] and I.claude_hook(True)["alterado"] == []
     s = json.loads((home / ".claude" / "settings.json").read_text(encoding="utf-8"))
     assert s["model"] == "x" and s["hooks"]["Stop"][0]["hooks"][0]["command"] == "outro-hook" and len(s["hooks"]["Stop"]) == 2
-    assert I.claude_hook(False)["alterado"] == ["-Stop", "-SessionEnd"]
+    assert I.claude_hook(False)["alterado"] == ["-PostToolUse", "-Stop", "-SessionEnd", "-SessionStart"]
     s = json.loads((home / ".claude" / "settings.json").read_text(encoding="utf-8"))
     assert len(s["hooks"]["Stop"]) == 1 and s["hooks"]["Stop"][0]["hooks"][0]["command"] == "outro-hook"
 

@@ -32,6 +32,7 @@ FROZEN_LH = LH / "05_MODELS" / "STATIC_LH_FROZEN.json"
 PROJECTS = Path.home() / ".claude" / "projects"
 HANDOFFS = AETH / "registry" / "handoffs"
 LH_SESSIONS = AETH / "registry" / "lh_sessions"
+EVENTS = ENGINE_ROOT / "telemetry" / "raw"      # horizon_AAAAMMDD.jsonl: só números (nunca texto), lido pelo painel
 DEFAULT_TH = {"full_below": 30000, "prepare_until": 60000, "selective_until": 100000}
 MAX_REQUEST_CHARS = 30000         # pedido muito longo (ex.: prompt anexado) é cortado no handoff, com aviso e ponteiro para o transcript
 MAX_LEDGER_CHARS = 80000          # ≈ 20k tokens de pedidos; o resto fica no transcript
@@ -43,6 +44,39 @@ RECO = {"FULL": "Continue normalmente: o contexto ainda é pequeno.",
 
 def utc() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def record(event: dict) -> None:
+    """Registra um uso do HORIZON para o painel. Falha de telemetria nunca derruba a função."""
+    try:
+        EVENTS.mkdir(parents=True, exist_ok=True)
+        ts = utc()
+        with open(EVENTS / f"horizon_{ts[:10].replace('-', '')}.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts_utc": ts, **event}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def activity() -> dict:
+    """Usos do HORIZON, hoje (dia local) e no total. A memória de sessão tem economia contrafactual por pergunta; o handoff mostra só o
+    tamanho do contexto antes e do texto gerado: a economia dele depende de o usuário abrir a sessão nova, então não é somada."""
+    from .live import local_day
+    ev = []
+    for p in sorted(EVENTS.glob("horizon_*.jsonl")):
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            try:
+                ev.append(json.loads(ln))
+            except ValueError:
+                continue
+
+    def agg(rows: list[dict]) -> dict:
+        ask = [r for r in rows if r.get("event") == "session_ask"]
+        full, sent = sum(r["full_tokens"] for r in ask), sum(r["sent_tokens"] for r in ask)
+        return {"handoffs": sum(r.get("event") == "handoff" for r in rows), "session_asks": len(ask), "tokens_full_history_cf": full, "tokens_sent": sent,
+                "tokens_saved_cf": full - sent, "saving_pct_cf": round(100 * (1 - sent / full), 1) if full else None}
+    today = local_day()
+    return {"today": agg([r for r in ev if local_day(r["ts_utc"]) == today]), "all_time": agg(ev),
+            "last_handoffs": [r for r in reversed(ev) if r.get("event") == "handoff"][:5]}
 
 
 def _sha(p: Path) -> str:
@@ -111,24 +145,30 @@ def _usage(o: dict) -> dict | None:
     return {"active": act, "model": m.get("model"), "id": m.get("id")}
 
 
+def _parse_usage(raw: bytes) -> dict | None:
+    try:
+        return _usage(json.loads(raw))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _scan(path: Path, from_end: bool, nbytes: int = 600_000) -> dict | None:
-    """Primeira (do início) ou última (do fim) chamada do assistente com usage, lendo só um pedaço do arquivo."""
-    size = path.stat().st_size
+    """Primeira ou última chamada do assistente com usage. Lê só o necessário, mas nunca desiste antes de percorrer o arquivo: um anexo
+    grande pode empurrar a 1.ª chamada para além de qualquer pedaço fixo (e sem o piso a zona sairia errada)."""
     with open(path, "rb") as f:
-        if from_end:
-            f.seek(max(0, size - nbytes))
-        data = f.read(nbytes)
-    lines = data.decode("utf-8", "replace").splitlines()
-    if from_end and size > nbytes:
-        lines = lines[1:]          # primeira linha pode estar cortada
-    for ln in (reversed(lines) if from_end else lines):
-        try:
-            u = _usage(json.loads(ln))
-        except Exception:  # noqa: BLE001
-            continue
-        if u:
-            return u
-    return None
+        if not from_end:
+            return next((u for u in map(_parse_usage, f) if u), None)
+        size = path.stat().st_size
+        while True:
+            start = max(0, size - nbytes)
+            f.seek(start)
+            lines = f.read(size - start).splitlines()
+            if start:
+                lines = lines[1:]          # a primeira linha pode estar cortada
+            u = next((u for u in map(_parse_usage, reversed(lines)) if u), None)
+            if u or not start:
+                return u
+            nbytes *= 4
 
 
 def status(session_id: str | None = None, cwd: str | Path | None = None, transcript_path: str | None = None) -> dict:
@@ -149,36 +189,43 @@ def status(session_id: str | None = None, cwd: str | Path | None = None, transcr
             "evidence": "16CRH (piloto, 3 pares com troca): −44 % tokens do provedor; custo de tabela não distinguível do ruído; qualidade sem diferença observada"}
 
 
-def _user_requests(path: Path) -> list[dict]:
+_NOISE = re.compile(r"<(system-reminder|ide_opened_file|ide_selection|local-command-caveat|command-name|command-message|command-args|local-command-stdout|task-notification)>.*?</\1>", re.S)
+
+
+def request_text(o: dict) -> str | None:
+    """Texto do pedido do usuário numa linha do transcript, sem avisos do IDE nem saída de comandos locais; None se não for um pedido."""
+    if o.get("type") != "user" or o.get("isSidechain") or o.get("isMeta") or o.get("isCompactSummary"):
+        return None
+    c = (o.get("message") or {}).get("content")
+    if isinstance(c, list):
+        if any(isinstance(b, dict) and b.get("type") == "tool_result" for b in c):
+            return None
+        parts = []
+        for b in c:
+            if not isinstance(b, dict):
+                continue
+            if b.get("type") == "text":
+                parts.append(b.get("text", ""))
+            elif b.get("type") == "document":     # prompt/arquivo anexado: é parte do pedido do usuário
+                src = b.get("source") or {}
+                data = src.get("data") if isinstance(src.get("data"), str) else ""
+                parts.append(f"[documento anexado: {b.get('title') or 'sem título'}]\n{data}" if data else f"[documento anexado: {b.get('title') or 'sem título'} — conteúdo não textual]")
+        c = "\n".join(parts)
+    if not isinstance(c, str):
+        return None
+    t = _NOISE.sub("", c).strip()
+    return None if not t or t.startswith(("Caveat:", "[Request interrupted")) else t
+
+
+def user_requests(path: Path) -> list[str]:
     out = []
     for ln in path.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
-            o = json.loads(ln)
-        except Exception:  # noqa: BLE001
+            t = request_text(json.loads(ln))
+        except ValueError:
             continue
-        if o.get("type") != "user" or o.get("isSidechain") or o.get("isMeta"):
-            continue
-        c = (o.get("message") or {}).get("content")
-        if isinstance(c, list):
-            if any(isinstance(b, dict) and b.get("type") == "tool_result" for b in c):
-                continue
-            parts = []
-            for b in c:
-                if not isinstance(b, dict):
-                    continue
-                if b.get("type") == "text":
-                    parts.append(b.get("text", ""))
-                elif b.get("type") == "document":     # prompt/arquivo anexado: é parte do pedido do usuário
-                    src = b.get("source") or {}
-                    data = src.get("data") if isinstance(src.get("data"), str) else ""
-                    parts.append(f"[documento anexado: {b.get('title') or 'sem título'}]\n{data}" if data else f"[documento anexado: {b.get('title') or 'sem título'} — conteúdo não textual]")
-            c = "\n".join(parts)
-        if not isinstance(c, str):
-            continue
-        t = re.sub(r"<(system-reminder|ide_opened_file)>.*?</\1>", "", c, flags=re.S).strip()
-        if not t or t.startswith(("<command-", "<local-command", "Caveat:", "<task-notification>")):
-            continue
-        out.append(t)
+        if t:
+            out.append(t)
     return out
 
 
@@ -241,7 +288,7 @@ def handoff(session_id: str | None = None, cwd: str | Path | None = None, transc
     st = status(transcript_path=str(p))
     repo = Path(repo or cwd or ".").resolve()
     reqs, cut, total = [], 0, 0
-    for i, t in enumerate(_user_requests(p), 1):
+    for i, t in enumerate(user_requests(p), 1):
         if len(t) > MAX_REQUEST_CHARS:
             t, cut = t[:MAX_REQUEST_CHARS] + f"\n[… pedido cortado pelo AETHERIA em {MAX_REQUEST_CHARS} caracteres; íntegra no transcript {p.name}]", cut + 1
         if total + len(t) > MAX_LEDGER_CHARS:
@@ -271,9 +318,12 @@ def handoff(session_id: str | None = None, cwd: str | Path | None = None, transc
            "requests_cut": cut, "files_listed": min(60, len(files)), "how_to_use": "abra uma sessão nova (/clear) e cole o texto como primeira mensagem",
            "frozen": v["version"]}
     if save:
+        record({"event": "handoff", "session": p.stem[:8], "zone": st.get("zone"), "active_context_tokens": st.get("active_context_tokens"),
+                "handoff_tokens_estimate": out["tokens_estimate_chars4"]})
         HANDOFFS.mkdir(parents=True, exist_ok=True)
         f = HANDOFFS / f"{utc().replace(':', '')}_{p.stem[:8]}.md"
-        f.write_text(text, encoding="utf-8")
+        from morsm_ai.telemetry.redact import redact
+        f.write_text(redact(text)[0], encoding="utf-8")          # o arquivo fica em disco: segredos colados nos pedidos são redigidos
         out["saved_to"] = str(f)
     return out
 
@@ -340,6 +390,7 @@ class LHSessions:
                "memory": {"hot_tokens": b["hot_tokens"], "warm_tokens": b["warm_tokens"], "retrieval_tokens": b["retrieval_tokens"], "retrieval_count": b["retrieval_count"],
                           "critical_facts": b["critical_fact_count"], "actions": sorted({d["action"] for d in b["decisions"]})},
                "decision_ms": round((time.perf_counter() - t0) * 1000, 1)}
+        record({"event": "session_ask", "session": sid[:8], "full_tokens": full, "sent_tokens": b["logical_in"]})
         answer = None
         if run_llm:
             from morsm_ai.long_horizon.adapters import OllamaAdapter

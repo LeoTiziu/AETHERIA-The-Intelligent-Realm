@@ -1,6 +1,6 @@
 """Aetheria Realm — servidor do painel interativo (mundo mágico). Somente leitura, somente 127.0.0.1, sem dependências externas no navegador.
 
-Rotas: / (estático em AETHERIA/realm/) e /api/{live,feed,overview,models,archetypes,adaptive,actions,studies,security}.
+Rotas: / (estático em AETHERIA/realm/) e /api/{live,context,feed,overview,models,archetypes,adaptive,actions,studies,security}.
 Fontes: telemetria local (ao vivo), warehouse de resultados (estudos) e catálogo de modelos. Nenhum número é inventado no front-end.
 """
 from __future__ import annotations
@@ -125,6 +125,15 @@ def usage() -> dict:
     return AU.report()
 
 
+def context() -> dict:
+    """Cada pedido e cada conversa recente, com retrabalho, otimização automática e usos do HORIZON. A prévia do pedido é lida do transcript
+    local na hora (redigida) e não é gravada."""
+    from . import activity as AC
+    from . import auto
+    from . import horizon as HZ
+    return {**AC.overview(), "auto": auto.summary(), "activity": HZ.activity()}
+
+
 def _collector(every: int = 20) -> None:
     """Coleta Claude Code, Codex e Antigravity em segundo plano enquanto o painel está aberto (idempotente; falha nunca derruba o painel)."""
     import time
@@ -137,7 +146,7 @@ def _collector(every: int = 20) -> None:
         time.sleep(every)
 
 
-ROUTES = {"claude": lambda q: claude(), "usage": lambda q: usage(), "live": lambda q: live(), "feed": lambda q: feed(int(q.get("n", ["40"])[0]), q.get("origin", [None])[0]), "overview": lambda q: overview(),
+ROUTES = {"context": lambda q: context(), "claude": lambda q: claude(), "usage": lambda q: usage(), "live": lambda q: live(), "feed": lambda q: feed(int(q.get("n", ["40"])[0]), q.get("origin", [None])[0]), "overview": lambda q: overview(),
           "models": lambda q: models(), "results": lambda q: model_results(), "archetypes": lambda q: archetypes(q.get("study", ["14CONF"])[0]),
           "adaptive": lambda q: adaptive(), "actions": lambda q: actions(), "security": lambda q: security()}
 

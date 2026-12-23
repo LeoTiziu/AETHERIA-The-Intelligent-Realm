@@ -232,7 +232,7 @@ function map() {
 /* ---------------- ao vivo ---------------- */
 const seen = new Set();
 function feedLine(r) {
-  const ts = (r.ts_utc || "").slice(11, 19), sv = r.saving_pct != null ? `−${NF(r.saving_pct, 1)}%` : "—";
+  const ts = r.ts_utc ? new Date(r.ts_utc).toLocaleTimeString("pt-BR") : "", sv = r.saving_pct == null ? "—" : r.saving_pct < 0.05 ? "enviado sem perda" : `−${NF(r.saving_pct, 1)}%`;
   return `<div class="term-line"><span class="x">${ts}</span> › <span class="a">${AGENT_ICON[r.agent] || "✨"} ${r.agent}</span> · <span class="m">${r.model}</span> · ${r.selected_action || "?"} · ${K(r.t0)} → ${K(r.t1)} tokens <span class="s">${sv}</span>${r.quality_value != null ? ` · ${r.quality_value >= 1 ? "✓ certo" : "✗ errado"}` : ""}</div>`;
 }
 async function liveTick(first = false) {
@@ -247,6 +247,8 @@ async function liveTick(first = false) {
   $("#agents").innerHTML = (Object.keys(A).length ? Object.entries(A) : [["aguardando", { requests: 0, tokens_saved_cf: 0, saving_pct_cf: null }]]).map(([a, v], i) => `
     <div class="agent" style="--d:${i * .08}s"><div class="ico">${AGENT_ICON[a] || "✨"}</div><div><b>${a}</b> <span class="muted">· hoje ${NF(T[a]?.requests || 0)} · total ${NF(v.requests)} req</span>
       <div class="meter"><i style="width:${Math.min(100, v.saving_pct_cf || 0)}%"></i></div></div><div style="text-align:right"><b>${PCT(v.saving_pct_cf)}</b><div class="muted">${K(v.tokens_saved_cf)} poupados</div></div></div>`).join("");
+  if (S.live && !S.live.today?.total?.requests) $("#agents").insertAdjacentHTML("afterbegin", `<div class="agent"><div class="ico">💤</div><div><b>Nenhum pedido direto hoje</b>
+    <div class="muted">Esta lista é só do que passa pela compressão da MERLYN (“use o aetheria”). A otimização automática e os seus pedidos estão nas tabelas acima.</div></div></div>`);
   $("#foot").textContent = `atualizado ${new Date().toLocaleTimeString("pt-BR")} · versão ${S.overview?.version || ""}`;
 }
 
@@ -270,12 +272,32 @@ function receipts(F) {
   const show = rows.filter(r => (r.saved || 0) > 0 || prot.includes(r)).slice(0, 12);
   $("#receipts").innerHTML = show.length ? show.map((r, i) => { const q = receiptQuality(r), m = MODEL_OF[r.policy] || r.model, won = (r.saved || 0) > 0;
     return `<div class="receipt ${won ? "won" : "safe"}" style="--d:${i * .05}s;--c:${COLORS[m] || BRAND.arcane}">
-      <div class="rc-top"><span>${AGENT_ICON[r.agent] || "✨"} ${AGENT_NAME[r.agent] || r.agent}</span><span class="rc-model">${m}</span><span class="muted">${(r.ts_utc || "").slice(11, 16)}</span></div>
+      <div class="rc-top"><span>${AGENT_ICON[r.agent] || "✨"} ${AGENT_NAME[r.agent] || r.agent}</span><span class="rc-model">${m}</span><span class="muted">${r.ts_utc ? new Date(r.ts_utc).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""}</span></div>
       <div class="rc-save">${won ? `−${K(r.saved)} <small>tokens</small>` : `${ICON("safe")} <small>protegida</small>`}</div>
       <div class="rc-pct">${won ? `${NF(r.saving_pct, 0)} % menos contexto` : "nenhuma informação perdida"}</div>
       <div class="rc-q ${q.cls}"><b>${q.big}</b> ${q.txt}</div>
       <div class="muted rc-foot">${K(r.t0)} → ${K(r.t1)} tokens${r.llm ? ` · ${r.llm}` : ""}${r.decision_time_ms != null ? ` · decidido em ${NF(r.decision_time_ms, 0)} ms` : ""}</div></div>`; }).join("")
     : `<div class="muted">Assim que uma mensagem passar pelo AETHERIA (MCP, CLI ou API), o recibo aparece aqui.</div>`;
+}
+
+/* ---------------- cada pedido, cada conversa ---------------- */
+const ZONE = { FULL: "🟢 pequeno", PREPARE: "🟡 crescendo", SELECTIVE: "🟠 grande", PRESSURE: "🔴 muito grande" };
+const ESC = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const REWORK = { reread: "releitura", rerun: "comando repetido", retry_failed: "falha repetida" };
+const put = (sel, html) => { const e = $(sel); if (e && e._html !== html) { e._html = html; e.innerHTML = html; } };   // só redesenha o que mudou
+async function contextTick() {
+  const r = await api("context"); if (!r) return; S.ctx = r;
+  const T = r.auto.today, A = r.auto.all_time, H = r.activity, day = new Date().toDateString(), hm = u => new Date(u).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const mine = r.prompts.filter(p => new Date(p.ts_utc).toDateString() === day), rw = mine.reduce((a, p) => a + p.rework_events, 0);
+  const items = [[NF(mine.length), "pedidos seus hoje"], [NF(mine.reduce((a, p) => a + p.calls, 0)), "chamadas ao modelo nesses pedidos"], [NF(T.checked), "saídas verificadas hoje (automático)"],
+    [K(T.tokens_saved), `tokens poupados hoje sem perda (estimado)`], [NF(rw), "retrabalhos hoje"]];
+  put("#auto-counters", items.map((it, i) => `<div class="counter" style="--i:${i}"><b>${it[0]}</b><small>${it[1]}</small></div>`).join(""));
+  put("#prompts", r.prompts.length ? `<table class="t"><tr><th>quando</th><th>pedido</th><th>chamadas</th><th>novos</th><th>relidos</th><th>saída</th><th>contexto</th><th>retrabalho</th><th>poupado</th></tr>${r.prompts.map(p =>
+    `<tr><td>${hm(p.ts_utc)}</td><td title="sessão ${p.session} · ${ESC(p.model)}">${ESC(p.text)}</td><td>${NF(p.calls)}</td><td>${K(p.fresh)}</td><td>${K(p.cache_read)}</td><td>${K(p.output)}</td><td>${K(p.context)}</td>
+     <td title="${Object.entries(p.rework).filter(x => x[1]).map(x => `${x[1]} ${REWORK[x[0]]}`).join(", ")}">${p.rework_events ? `${NF(p.rework_events)} · ${K(p.rework_tokens)}` : "0"}</td><td>${p.auto.checked ? K(p.auto.tokens_saved) : "—"}</td></tr>`).join("")}</table>` : `<div class="muted">Nenhum pedido nas últimas 48 h.</div>`);
+  put("#context", (r.sessions.length ? `<table class="t"><tr><th>agente</th><th>conversa</th><th>modelo</th><th>pedidos</th><th>chamadas</th><th>contexto</th><th>tamanho</th><th>retrabalho</th><th>última vez</th></tr>${r.sessions.map(s =>
+    `<tr><td>${AGENT_ICON[s.agent] || "✨"} ${AGENT_NAME[s.agent] || s.agent}</td><td title="${s.session}">${ESC((s.title || s.session).slice(0, 40))}</td><td>${ESC(s.model)}</td><td>${NF(s.requests)}</td><td>${NF(s.calls)}</td><td>${K(s.context)}</td><td>${ZONE[s.zone] || "—"}</td><td>${s.rework_events == null ? "—" : !s.rework_events ? "0" : `${NF(s.rework_events)} · ${K(s.rework_tokens)}`}</td><td>${hm(s.last_utc)}</td></tr>`).join("")}</table>` : `<div class="muted">Nenhuma conversa nas últimas 48 h.</div>`)
+    + `<p class="muted" style="margin-top:12px">Automático desde a ativação: ${NF(A.checked)} saídas verificadas, ${NF(A.optimized)} otimizadas, ${K(A.tokens_saved)} tokens poupados sem perda (estimado). Handoffs gerados: ${NF(H.all_time.handoffs)}.${H.all_time.session_asks ? ` Memória de sessão (LLM local): ${NF(H.all_time.session_asks)} perguntas, ${K(H.all_time.tokens_saved_cf)} tokens poupados.` : ""}</p>`);
 }
 
 /* ---------------- consumo dos agentes e modelos ---------------- */
@@ -326,10 +348,10 @@ function reveal() { const io = new IntersectionObserver(es => es.forEach(e => e.
   hero();
   const [overview, models_, results, adaptive, actions, security, live] = await Promise.all(["overview", "models", "results", "adaptive", "actions", "security", "live"].map(n => api(n)));
   Object.assign(S, { overview, models: models_, results, adaptive, actions, security, live });
-  counters(); guardians(); map(); models(); timeline(); await liveTick(true); await claudeUsage(); reveal();
+  counters(); guardians(); map(); models(); timeline(); await liveTick(true); await claudeUsage(); await contextTick(); reveal();
   $$("#studyToggle button").forEach(b => b.onclick = () => { $$("#studyToggle button").forEach(x => x.classList.toggle("on", x === b)); models(b.dataset.s); });
   $("#fullNums")?.addEventListener("change", () => models());
-  let tick = 0; setInterval(async () => { await liveTick(); await claudeUsage(); await refreshAll(++tick % 6 === 0); }, 5000);
+  let tick = 0; setInterval(async () => { await liveTick(); await claudeUsage(); await contextTick(); await refreshAll(++tick % 6 === 0); }, 5000);
   const deep = () => { const m = location.hash.match(/^#grimorio-(merlyn|forge|aelyn)(?:-(\d))?$/); if (m) openWin(m[1], +(m[2] || 0)); };
   addEventListener("hashchange", deep); deep();
 })();

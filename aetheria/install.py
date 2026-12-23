@@ -93,19 +93,35 @@ def claude_statusline() -> dict:
     return {"statusline": "instalada", "backup": str(b)}
 
 
+CLAUDE_EVENTS = {"PostToolUse": "Bash|PowerShell|Grep|Glob|WebFetch|WebSearch|Task|Agent|mcp__.*", "Stop": None, "SessionEnd": None, "SessionStart": "compact|clear"}
+
+
+def claude_autocompact(tokens: int | None) -> dict:
+    """Teto de contexto por conversa: o Claude Code compacta sozinho perto dele (configuração oficial `autoCompactWindow`). None remove."""
+    p = HOME / ".claude" / "settings.json"
+    cfg = json.loads(p.read_text(encoding="utf-8-sig"))
+    if tokens is not None and tokens < 100_000:
+        raise ValueError("o Claude Code aceita no mínimo 100000")
+    b, old = backup(p, "claude_settings_autocompact"), cfg.pop("autoCompactWindow", None)
+    if tokens is not None:
+        cfg["autoCompactWindow"] = tokens
+    p.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"autoCompactWindow": tokens, "anterior": old, "backup": str(b)}
+
+
 def claude_hook(enable: bool = True) -> dict:
-    """Acrescenta (ou remove) o hook Stop/SessionEnd do AETHERIA em ~/.claude/settings.json, sem tocar nos hooks existentes."""
+    """Acrescenta (ou remove) os hooks do AETHERIA em ~/.claude/settings.json, sem tocar nos hooks existentes (ver aetheria/hook.py)."""
     p = HOME / ".claude" / "settings.json"
     cfg = json.loads(p.read_text(encoding="utf-8-sig"))
     cmd = f"\"{PY.as_posix()}\" \"{(AETH / 'aetheria' / 'hook.py').as_posix()}\""
     b = backup(p, "claude_settings_hook")
     changed = []
-    for ev in ("Stop", "SessionEnd"):
+    for ev, matcher in CLAUDE_EVENTS.items():
         groups = cfg.setdefault("hooks", {}).setdefault(ev, [])
         mine = lambda g: any("aetheria" in (h.get("command") or "") and "hook.py" in (h.get("command") or "") for h in g.get("hooks", []))  # noqa: E731
         has = any(mine(g) for g in groups)
         if enable and not has:
-            groups.append({"hooks": [{"type": "command", "command": cmd, "timeout": 15, "shell": "bash"}]})
+            groups.append({**({"matcher": matcher} if matcher else {}), "hooks": [{"type": "command", "command": cmd, "timeout": 15, "shell": "bash"}]})
             changed.append(f"+{ev}")
         if not enable and has:
             cfg["hooks"][ev] = [g for g in groups if not mine(g)]

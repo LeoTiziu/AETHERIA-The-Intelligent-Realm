@@ -16,6 +16,11 @@ from aetheria import mcp_server as MS  # noqa: E402
 from aetheria import models as MD  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _events_fora_da_telemetria_real(tmp_path, monkeypatch):
+    monkeypatch.setattr(H, "EVENTS", tmp_path / "events")
+
+
 def u(i, cr, cc, o=5):
     return {"input_tokens": i, "cache_read_input_tokens": cr, "cache_creation_input_tokens": cc, "output_tokens": o}
 
@@ -127,3 +132,45 @@ def test_statusline_shows_zone(tmp_path):
     r = subprocess.run([sys.executable, str(AETH / "aetheria" / "statusline.py")], input=json.dumps({"transcript_path": str(p)}), capture_output=True, text=True,
                        encoding="utf-8", timeout=120)
     assert "PRESSURE" in r.stdout and "aeth handoff" in r.stdout
+
+
+def test_handoff_and_session_ask_are_recorded_for_the_panel_without_text(tmp_path, monkeypatch):
+    monkeypatch.setattr(H, "HANDOFFS", tmp_path / "handoffs")
+    monkeypatch.setattr(H, "LH_SESSIONS", tmp_path / "lh")
+    assert H.activity()["all_time"]["handoffs"] == 0
+    repo = git_repo(tmp_path)
+    H.handoff(transcript_path=str(transcript(tmp_path, repo, 140000)), repo=repo)
+    S = H.LHSessions()
+    S.start("p1")
+    S.add("p1", "segredo_do_usuario = 1\n" * 50, path="a.py")
+    r = S.ask("p1", "what?")
+    a = H.activity()
+    assert a["today"]["handoffs"] == 1 and a["last_handoffs"][0]["active_context_tokens"] == 140000
+    assert a["today"]["session_asks"] == 1 and a["today"]["tokens_saved_cf"] == r["usage"]["tokens_saved_cf"]
+    raw = "".join(f.read_text(encoding="utf-8") for f in H.EVENTS.glob("horizon_*.jsonl"))
+    assert "segredo_do_usuario" not in raw and "schema.sql" not in raw
+
+
+def test_today_is_the_local_day(monkeypatch):
+    """Uma chamada às 23:30 locais de ontem não pode contar como hoje, mesmo que em UTC já seja outro dia."""
+    from datetime import datetime, timedelta, timezone
+
+    from aetheria import agent_usage as AU
+    from aetheria import live as LV
+    mid = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
+    iso = lambda d: d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")  # noqa: E731
+    before, after = iso(mid - timedelta(minutes=30)), iso(mid + timedelta(seconds=1))
+    assert LV.local_day(after) == LV.local_day() != LV.local_day(before)
+    assert before < LV.day_start_utc() < after
+    rows = [{"agent": "claude-code", "session": "s", "msg": m, "ts_utc": t, "model": "x", "provider_input_tokens": 1, "provider_output_tokens": 1} for m, t in (("a", before), ("b", after))]
+    monkeypatch.setattr(AU, "load", lambda days=None: rows)
+    r = AU.report()
+    assert r["today"]["calls"] == 1 and r["by_agent"][0]["today"]["calls"] == 1 and r["all_time"]["calls"] == 2
+
+
+def test_zone_is_right_when_big_attachments_surround_the_calls(tmp_path):
+    p = transcript(tmp_path, tmp_path, 140000)
+    big = json.dumps({"type": "user", "message": {"content": "x" * 1_700_000}})
+    p.write_text(big + "\n" + p.read_text(encoding="utf-8") + big + "\n", encoding="utf-8")
+    st = H.status(transcript_path=str(p))
+    assert st["floor_tokens"] == 34002 and st["active_context_tokens"] == 140000 and st["zone"] == "PRESSURE"

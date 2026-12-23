@@ -58,7 +58,7 @@ if page == "🔴 Ao vivo (agentes)":
         r = LV.report()
         st.title("🔴 Aetheria Observatory — ao vivo")
         st.caption(f"Atualiza a cada 5 s · uso real (origem real_world) · {r['note']}")
-        for lab, key in (("Hoje (UTC)", "today"), ("Desde a ativação", "all_time")):
+        for lab, key in (("Hoje", "today"), ("Desde a ativação", "all_time")):
             t = r[key]["total"]
             c = st.columns(4)
             c[0].metric(f"{lab}: requisições", t["requests"])
